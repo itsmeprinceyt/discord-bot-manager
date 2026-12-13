@@ -89,8 +89,8 @@ export default function EditBalanceModal({
   if (!isOpen || !bot) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/90 border border-stone-800 rounded-xl max-w-md w-full">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-md w-full">
         {/* Header */}
         <div className="flex items-center justify-between  px-6 py-3 border-b border-stone-800">
           <h2 className="text-xl font-medium text-white">
@@ -122,7 +122,7 @@ export default function EditBalanceModal({
               }}
               min="0"
               step="1"
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 cursor-text"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 cursor-text"
               placeholder="Enter new balance"
               required
               disabled={loading}

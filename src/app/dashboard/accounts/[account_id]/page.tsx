@@ -72,7 +72,7 @@ function BotCard({ bot }: { bot: BotInfo }) {
   const hasTraded = !!bot.last_crosstraded_at;
 
   return (
-    <div className="group relative bg-stone-950 border border-stone-800 rounded-lg p-5 hover:border-stone-600 transition-all duration-300 hover:shadow-lg hover:shadow-black/40 overflow-hidden">
+    <div className="glass group relative bg-stone-950 border border-stone-800 rounded-lg p-5 hover:border-stone-600 transition-all duration-300 hover:shadow-lg hover:shadow-black/40 overflow-hidden">
       {/* Bot header */}
       <div className="flex items-start justify-between mb-4">
         <h3 className="text-sm font-semibold text-white leading-tight">
@@ -546,7 +546,7 @@ export default function GameAccountManager() {
                 ))}
               </div>
             ) : (
-              <div className="bg-black/30 border border-stone-800 border-dashed rounded-xl p-8 flex flex-col items-center justify-center gap-3">
+              <div className="glass bg-black/30 border border-stone-800 border-dashed rounded-xl p-8 flex flex-col items-center justify-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-stone-900 flex items-center justify-center">
                   <BotIcon className="h-6 w-6 text-stone-600" />
                 </div>
@@ -565,14 +565,14 @@ export default function GameAccountManager() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Account Details */}
             <div className="lg:col-span-1">
-              <div className="bg-stone-950 border border-stone-800 rounded-xl p-6">
+              <div className="glass bg-stone-950 border border-stone-800 rounded-xl p-6">
                 <h2 className="text-xl font-medium text-white mb-6">
                   Account Details
                 </h2>
 
                 <div className="space-y-4">
                   {/* Account UID */}
-                  <div className="bg-black/30 border border-stone-800 rounded-lg p-4 space-y-2">
+                  <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 space-y-2">
                     <div className="flex items-center gap-3 mb-2">
                       <User className="h-4 w-4 text-stone-500" />
                       <span className="text-sm text-stone-400">
@@ -594,7 +594,7 @@ export default function GameAccountManager() {
                   </div>
 
                   {/* Dates */}
-                  <div className="bg-black/30 border border-stone-800 rounded-lg p-4 space-y-4">
+                  <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 space-y-4">
                     <div className="flex items-center gap-3 mb-2">
                       <Calendar className="h-4 w-4 text-stone-500" />
                       <span className="text-sm text-stone-400">
@@ -617,7 +617,7 @@ export default function GameAccountManager() {
                   </div>
 
                   {/* Account Status */}
-                  <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+                  <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
                     <div className="flex items-center gap-3 mb-3">
                       <Shield className="h-4 w-4 text-emerald-500" />
                       <span className="text-sm text-stone-400">
@@ -647,7 +647,7 @@ export default function GameAccountManager() {
 
             {/* Account Options */}
             <div className="lg:col-span-2">
-              <div className="bg-stone-950 border border-stone-800 rounded-xl p-6">
+              <div className="glass bg-stone-950 border border-stone-800 rounded-xl p-6">
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-xl font-medium text-white">
                     Account Options
@@ -662,7 +662,7 @@ export default function GameAccountManager() {
                       <Link
                         key={index}
                         href={option.href}
-                        className={`group bg-black/30 border border-stone-800 rounded-lg p-5 ${option.hoverBorderColor} ${option.hoverBgColor} transition-all duration-200 cursor-pointer`}
+                        className={`glass group bg-black/30 border border-stone-800 rounded-lg p-5 ${option.hoverBorderColor} ${option.hoverBgColor} transition-all duration-200 cursor-pointer`}
                       >
                         <div className="flex items-center justify-between mb-4">
                           <div
@@ -692,8 +692,8 @@ export default function GameAccountManager() {
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-          <div className="bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
+        <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+          <div className="glass bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-red-900/20 rounded-lg">
@@ -771,8 +771,8 @@ export default function GameAccountManager() {
 
       {/* Edit Account Modal */}
       {showEditModal && (
-        <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-          <div className="bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
+        <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+          <div className="glass bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-900/20 rounded-lg">

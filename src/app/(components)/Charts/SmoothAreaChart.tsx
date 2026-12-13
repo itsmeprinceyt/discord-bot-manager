@@ -51,7 +51,7 @@ export default function SmoothAreaChart({
 
   const values = useMemo(
     () => data.map((point) => Math.max(point.value, 0)),
-    [data]
+    [data],
   );
 
   const maxValue = Math.max(...values, 0);
@@ -66,7 +66,7 @@ export default function SmoothAreaChart({
     (point) => ({
       x: point.x + PADDING.left,
       y: point.y + PADDING.top,
-    })
+    }),
   );
 
   const splitIndex =
@@ -129,7 +129,7 @@ export default function SmoothAreaChart({
           height={height}
           role="img"
           aria-label={ariaLabel}
-          className="block"
+          className="smooth-chart block"
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -199,9 +199,7 @@ export default function SmoothAreaChart({
 
           {data.map((point, index) => {
             const showLabel =
-              index % stride === 0 ||
-              index === 0 ||
-              index === data.length - 1;
+              index % stride === 0 || index === 0 || index === data.length - 1;
 
             if (!showLabel) return null;
 
@@ -250,7 +248,7 @@ export default function SmoothAreaChart({
 
       {hoveredData && hoveredPoint && (
         <div
-          className="pointer-events-none absolute z-10 w-36 rounded-lg border border-stone-700 bg-stone-900 p-2.5 shadow-xl"
+          className="glass-menu pointer-events-none absolute z-10 w-36 rounded-lg border p-2.5"
           style={{ left: tooltipLeft, top: tooltipTop }}
         >
           <p className="text-[11px] text-stone-400">
@@ -267,4 +265,3 @@ export default function SmoothAreaChart({
     </div>
   );
 }
-

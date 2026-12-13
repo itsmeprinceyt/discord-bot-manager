@@ -154,7 +154,7 @@ export default function UsersWithBotsPage() {
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-1 bg-stone-900/30 text-stone-400 rounded-full border border-stone-800 text-xs">
+      <span className="glass inline-flex items-center gap-1 px-2 py-1 bg-stone-900/30 text-stone-400 rounded-full border border-stone-800 text-xs">
         <User size={12} />
         User
       </span>
@@ -229,7 +229,7 @@ export default function UsersWithBotsPage() {
             <select
               value={pagination.limit}
               onChange={handleLimitChange}
-              className="px-3 py-1 bg-black/30 border border-stone-800 rounded-lg text-white text-sm focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
+              className="glass px-3 py-1 bg-black/30 border border-stone-800 rounded-lg text-white text-sm focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
             >
               {ITEMS_PER_PAGE_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -248,7 +248,7 @@ export default function UsersWithBotsPage() {
             <p className="text-red-400">Error: {error}</p>
             <button
               onClick={handleRefresh}
-              className="mt-2 px-4 py-2 bg-red-800 hover:bg-red-700 rounded text-sm transition-colors"
+              className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500/40 rounded text-sm transition-colors"
             >
               Retry
             </button>
@@ -459,8 +459,8 @@ export default function UsersWithBotsPage() {
 
         {/* Bot Accounts Modal */}
         {selectedUser && (
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div className="bg-stone-950 border border-stone-800 rounded-xl w-full max-w-4xl max-h-[80vh] overflow-hidden">
+          <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+            <div className="glass bg-stone-950 border border-stone-800 rounded-xl w-full max-w-4xl max-h-[80vh] overflow-hidden">
               {/* Modal Header */}
               <div className="flex items-center justify-between p-6 border-b border-stone-800">
                 <div>
@@ -494,7 +494,7 @@ export default function UsersWithBotsPage() {
                     {selectedUser.bot_accounts.map((account) => (
                       <div
                         key={account.id}
-                        className="bg-black/30 border border-stone-800 rounded-lg overflow-hidden"
+                        className="glass bg-black/30 border border-stone-800 rounded-lg overflow-hidden"
                       >
                         {/* Bot Account Header */}
                         <div
@@ -546,7 +546,7 @@ export default function UsersWithBotsPage() {
                                 {account.selected_bots.map((bot) => (
                                   <div
                                     key={bot.id}
-                                    className="bg-stone-900/50 border border-stone-800 rounded-lg p-3"
+                                    className="glass bg-stone-900/50 border border-stone-800 rounded-lg p-3"
                                   >
                                     <div className="flex flex-col gap-2">
                                       <div className="flex items-center justify-between">

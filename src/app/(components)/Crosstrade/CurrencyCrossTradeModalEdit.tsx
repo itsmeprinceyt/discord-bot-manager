@@ -312,8 +312,8 @@ export default function CurrencyCrossTradeEditModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/95 border border-stone-800 rounded-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/95 border border-stone-800 rounded-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-stone-800">
           <div className="flex items-center gap-3">
@@ -334,7 +334,7 @@ export default function CurrencyCrossTradeEditModal({
 
         <div className="p-6 space-y-5">
           {/* Locked info banner */}
-          <div className="p-3 bg-stone-900/60 border border-stone-700 rounded-lg flex items-start gap-2">
+          <div className="glass p-3 bg-stone-900/60 border border-stone-700 rounded-lg flex items-start gap-2">
             <Lock className="h-4 w-4 text-stone-500 mt-0.5 shrink-0" />
             <div className="text-xs text-stone-500 space-y-0.5">
               <p>
@@ -362,7 +362,7 @@ export default function CurrencyCrossTradeEditModal({
               Crosstrade Date <span className="text-red-400">*</span>
             </label>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-500 pointer-events-none" />
+              <Calendar className="absolute left-3 top-1/2 z-10 -translate-y-1/2 h-4 w-4 text-stone-500 pointer-events-none" />
               <input
                 type="datetime-local"
                 value={crosstradeDate}
@@ -382,7 +382,7 @@ export default function CurrencyCrossTradeEditModal({
           {/* Two-column bot/amount section */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Giving Side */}
-            <div className="bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-3">
+            <div className="glass bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-red-400"></div>
                 <span className="text-xs font-medium text-stone-400 uppercase tracking-wider">
@@ -396,7 +396,7 @@ export default function CurrencyCrossTradeEditModal({
               <div className="space-y-1.5">
                 <label className="text-xs text-stone-500">Bot</label>
                 {fetchingFromBots ? (
-                  <div className="flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
+                  <div className="glass flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-stone-500" />
                     <span className="text-sm text-stone-500">Loading...</span>
                   </div>
@@ -405,7 +405,7 @@ export default function CurrencyCrossTradeEditModal({
                     <select
                       value={selectedFromBotId}
                       onChange={(e) => setSelectedFromBotId(e.target.value)}
-                      className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
+                      className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
                     >
                       {fromBots.map((bot) => (
                         <option key={bot.id} value={bot.id}>
@@ -433,13 +433,13 @@ export default function CurrencyCrossTradeEditModal({
                   onChange={(e) => handleFromAmountChange(e.target.value)}
                   placeholder="Enter amount"
                   maxLength={String(CURRENCY_LIMIT).length}
-                  className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                  className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Receiving Side */}
-            <div className="bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-3">
+            <div className="glass bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-green-400"></div>
                 <span className="text-xs font-medium text-stone-400 uppercase tracking-wider">
@@ -453,7 +453,7 @@ export default function CurrencyCrossTradeEditModal({
               <div className="space-y-1.5">
                 <label className="text-xs text-stone-500">Bot</label>
                 {fetchingToBots ? (
-                  <div className="flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
+                  <div className="glass flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-stone-500" />
                     <span className="text-sm text-stone-500">Loading...</span>
                   </div>
@@ -462,7 +462,7 @@ export default function CurrencyCrossTradeEditModal({
                     <select
                       value={selectedToBotId}
                       onChange={(e) => setSelectedToBotId(e.target.value)}
-                      className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
+                      className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
                     >
                       {toBots.map((bot) => (
                         <option key={bot.id} value={bot.id}>
@@ -489,7 +489,7 @@ export default function CurrencyCrossTradeEditModal({
                   value={toAmount}
                   onChange={(e) => handleToAmountChange(e.target.value)}
                   placeholder="Enter amount"
-                  className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                  className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
                 />
               </div>
             </div>
@@ -507,10 +507,10 @@ export default function CurrencyCrossTradeEditModal({
                 onChange={(e) => setTradedWith(e.target.value)}
                 maxLength={36}
                 placeholder="User ID of the buyer"
-                className="w-full p-2.5 bg-stone-900/50 border rounded-lg text-white text-sm focus:outline-none focus:border-stone-500"
+                className="glass w-full p-2.5 bg-stone-900/50 border rounded-lg text-white text-sm focus:outline-none focus:border-stone-500"
               />
               {showBuyerIdSuggestion && (
-                <div className="mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
+                <div className="glass mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
                   <button
                     type="button"
                     onClick={() =>
@@ -541,14 +541,14 @@ export default function CurrencyCrossTradeEditModal({
                 onChange={(e) => setTradeWithName(e.target.value)}
                 maxLength={50}
                 placeholder="Display name of the buyer"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
               {filteredBuyerNameSuggestions.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-2">
                   {filteredBuyerNameSuggestions.map((s) => (
                     <div
                       key={s.traded_with}
-                      className="flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
+                      className="glass flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
                     >
                       <button
                         type="button"
@@ -588,7 +588,7 @@ export default function CurrencyCrossTradeEditModal({
                 onChange={(e) => setTradeLink(e.target.value)}
                 maxLength={100}
                 placeholder="Primary trade link"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
             </div>
             <div className="space-y-1.5">
@@ -601,7 +601,7 @@ export default function CurrencyCrossTradeEditModal({
                 onChange={(e) => setTradeLinkSecond(e.target.value)}
                 maxLength={100}
                 placeholder="Secondary trade link"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
             </div>
           </div>
@@ -615,7 +615,7 @@ export default function CurrencyCrossTradeEditModal({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               maxLength={250}
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               placeholder="Additional notes about this trade"
             />
           </div>

@@ -166,8 +166,8 @@ export default function BulkEditBalanceModal({
   const hasChanges = editedCount > 0;
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/90 border border-stone-800 rounded-xl max-w-4xl w-full flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-4xl w-full flex flex-col max-h-[90vh]">
         {/* Header - Fixed */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-stone-800 shrink-0">
           <div>
@@ -228,7 +228,7 @@ export default function BulkEditBalanceModal({
                         <label className="block text-xs text-stone-400 mb-1">
                           Current Balance
                         </label>
-                        <div className="flex items-baseline gap-1 p-2.5 bg-stone-900/30 border border-stone-800 rounded-lg">
+                        <div className="glass flex items-baseline gap-1 p-2.5 bg-stone-900/30 border border-stone-800 rounded-lg">
                           <span
                             className={`text-lg font-bold ${currencyColor}`}
                           >

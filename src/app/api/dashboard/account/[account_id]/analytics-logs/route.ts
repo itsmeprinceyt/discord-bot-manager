@@ -61,21 +61,27 @@ export async function GET(
 
     const [crosstrades] = await pool.execute<any[]>(
       `SELECT 
-        id,
-        crosstrade_date,
-        currency,
-        amount_received,
-        rate,
-        conversion_rate,
-        net_amount,
-        traded_with,
-        trade_link,
-        note,
-        transaction_id,
-        sold_currencies,
-        sb.currency_name AS bot_currency_name
+        ct.id,
+        ct.crosstrade_date,
+        ct.currency,
+        ct.amount_received,
+        ct.rate,
+        ct.conversion_rate,
+        ct.net_amount,
+        ct.traded_with,
+        ct.trade_with_name,
+        ct.trade_link,
+        ct.crosstrade_via,
+        ct.traded,
+        ct.paid,
+        ct.note,
+        ct.transaction_id,
+        ct.sold_currencies,
+        sb.currency_name AS bot_currency_name,
+        ba.name AS bot_account_name
        FROM crosstrades ct
        JOIN selected_bot sb ON ct.selected_bot_id = sb.id
+       JOIN bot_accounts ba ON ct.bot_account_id = ba.id
        WHERE ct.user_id = ? AND ct.bot_account_id = ?
        ORDER BY ct.crosstrade_date DESC`,
       [session.user.id, accountId],

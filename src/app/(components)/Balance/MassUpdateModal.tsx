@@ -257,8 +257,8 @@ export default function MassUpdateModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/90 border border-stone-800 rounded-xl max-w-4xl w-full flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-4xl w-full flex flex-col max-h-[90vh]">
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
           {/* Header - Fixed */}
           <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-stone-800 shrink-0">
@@ -314,7 +314,7 @@ export default function MassUpdateModal({
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 bg-stone-900 border border-stone-800 rounded-full text-xs text-stone-400">
+                          <span className="glass px-2 py-0.5 bg-stone-900 border border-stone-800 rounded-full text-xs text-stone-400">
                             {account.bots.length}{" "}
                             {account.bots.length === 1 ? "bot" : "bots"}
                           </span>
@@ -368,7 +368,7 @@ export default function MassUpdateModal({
                                   <label className="block text-xs text-stone-400 mb-1">
                                     Current Balance
                                   </label>
-                                  <div className="flex items-baseline gap-1 p-2.5 bg-stone-900/30 border border-stone-800 rounded-lg">
+                                  <div className="glass flex items-baseline gap-1 p-2.5 bg-stone-900/30 border border-stone-800 rounded-lg">
                                     <span
                                       className={`text-lg font-bold ${currencyColor}`}
                                     >

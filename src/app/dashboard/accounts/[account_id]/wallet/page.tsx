@@ -231,7 +231,7 @@ export default function AccountWalletPage() {
             return (
               <div
                 key={bot.id}
-                className="bg-black/30 border border-stone-800 p-4 rounded-xl hover:border-stone-700 transition-colors"
+                className="glass bg-black/30 border border-stone-800 p-4 rounded-xl hover:border-stone-700 transition-colors"
               >
                 <h3 className="text-lg font-medium text-white">{bot.name}</h3>
                 <p className="text-stone-500 text-xs mb-4 truncate">
@@ -293,7 +293,7 @@ export default function AccountWalletPage() {
 
         {/* Empty State */}
         {walletData.length === 0 && (
-          <div className="bg-black/30 border border-stone-800 rounded-xl p-12 text-center">
+          <div className="glass bg-black/30 border border-stone-800 rounded-xl p-12 text-center">
             <AlertCircle className="h-16 w-16 text-stone-600 mx-auto mb-4" />
             <h3 className="text-xl font-medium text-stone-300 mb-2">
               No bots found

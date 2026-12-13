@@ -435,7 +435,7 @@ export default function AddBotForm() {
 
         {/* Add New Bot Form */}
         <div className="mx-auto mb-6">
-          <div className="p-6 bg-black/30 border border-stone-800 rounded-lg">
+          <div className="glass p-6 bg-black/30 border border-stone-800 rounded-lg">
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Bot Name Field */}
               <div className="space-y-2">
@@ -740,7 +740,7 @@ export default function AddBotForm() {
               {bots.map((bot) => (
                 <div
                   key={bot.id}
-                  className="bg-stone-950 border border-stone-800 rounded-xl p-5 hover:border-stone-700 transition-colors"
+                  className="glass bg-stone-950 border border-stone-800 rounded-xl p-5 hover:border-stone-700 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">

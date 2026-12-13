@@ -8,13 +8,17 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { X, Loader2, Plus, Trash2 } from "lucide-react";
+import { X, Loader2, Plus, Trash2, AlertTriangle, Pencil, Save } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import PageWrapper from "../../(components)/PageWrapper";
 import Loader from "../../(components)/Loader";
 import MarkdownRenderer from "../../(components)/MarkdownRenderer";
-import { BLUE_Button, STONE_Button } from "../../../utils/CSS/Button.util";
+import {
+  BLUE_Button,
+  RED_Button,
+  STONE_Button,
+} from "../../../utils/CSS/Button.util";
 
 interface Note {
   id: string;
@@ -172,10 +176,13 @@ export default function TodoPage() {
   const [fetching, setFetching] = useState<boolean>(true);
   const [creating, setCreating] = useState<boolean>(false);
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
+  const [noteMode, setNoteMode] = useState<"view" | "edit">("edit");
   const [draftTitle, setDraftTitle] = useState<string>("");
   const [draftNote, setDraftNote] = useState<string>("");
   const [saving, setSaving] = useState<boolean>(false);
   const [dirty, setDirty] = useState<boolean>(false);
+  const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
+  const [deleting, setDeleting] = useState<boolean>(false);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [cardHeights, setCardHeights] = useState<Record<string, number>>({});
@@ -362,11 +369,12 @@ export default function TodoPage() {
     return () => clearInterval(interval);
   }, [openNoteId, persistNote]);
 
-  const handleOpenNote = (n: Note) => {
+  const handleOpenNote = (n: Note, mode: "view" | "edit" = "edit") => {
     setOpenNoteId(n.id);
     setDraftTitle(n.title || "");
     setDraftNote(n.note);
     setDirty(false);
+    setNoteMode(mode);
   };
 
   const handleCloseNote = async () => {
@@ -386,6 +394,7 @@ export default function TodoPage() {
     setDraftTitle("");
     setDraftNote("");
     setDirty(false);
+    setNoteMode("edit");
   };
 
   const handleCreateNote = async () => {
@@ -408,7 +417,7 @@ export default function TodoPage() {
     }
   };
 
-  const handleDeleteNote = async (id: string) => {
+  const handleDeleteNote = async (id: string): Promise<boolean> => {
     const ok = await deleteNoteFromServer(id);
     if (ok && openNoteId === id) {
       setOpenNoteId(null);
@@ -416,6 +425,21 @@ export default function TodoPage() {
       setDraftNote("");
       setDirty(false);
     }
+    return ok;
+  };
+
+  const handleSaveNote = async () => {
+    if (!openNoteId) return;
+    await persistNote(openNoteId, draftTitle, draftNote, false);
+    setNoteMode("view");
+  };
+
+  const confirmDeleteNote = async () => {
+    if (!noteToDelete) return;
+    setDeleting(true);
+    const ok = await handleDeleteNote(noteToDelete.id);
+    setDeleting(false);
+    if (ok) setNoteToDelete(null);
   };
 
   const persistOrder = useCallback(async (order: string[]) => {
@@ -493,7 +517,7 @@ export default function TodoPage() {
         <button
           onClick={handleCreateNote}
           disabled={creating}
-          className="w-full max-w-2xl mx-auto flex items-center gap-3 px-4 py-3 bg-stone-900/40 border border-stone-800 hover:border-stone-700 rounded-lg text-stone-400 text-sm transition-colors cursor-pointer mb-8 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="glass w-full max-w-2xl mx-auto flex items-center gap-3 px-4 py-3 bg-stone-900/40 border border-stone-800 hover:border-stone-700 rounded-lg text-stone-400 text-sm transition-colors cursor-pointer mb-8 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {creating ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -523,10 +547,10 @@ export default function TodoPage() {
                     isDragging={draggingId === n.id}
                     isDragOver={dragOverId === n.id}
                     onMeasure={handleMeasure}
-                    onOpen={() => handleOpenNote(n)}
+                    onOpen={() => handleOpenNote(n, "view")}
                     onDelete={(e) => {
                       e.stopPropagation();
-                      handleDeleteNote(n.id);
+                      setNoteToDelete(n);
                     }}
                     onDragStart={(e) => handleDragStart(e, n.id)}
                     onDragOver={(e) => handleDragOver(e, n.id)}
@@ -540,14 +564,75 @@ export default function TodoPage() {
           </div>
         )}
 
-        {openNote && (
+        {openNote && noteMode === "view" && (
           <div
-            className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 md:p-8"
+            className="fixed inset-0 z-50 bg-black/80 p-10 flex items-center justify-center"
             onClick={handleCloseNote}
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full h-full max-w-4xl bg-stone-950 border border-stone-800 rounded-xl flex flex-col overflow-hidden"
+              className="glass w-full h-full bg-stone-950 border border-stone-800 rounded-xl flex flex-col overflow-hidden"
+            >
+              <div className="flex items-center justify-between px-5 py-4 border-b border-stone-800 gap-4">
+                <h2 className="text-lg font-medium text-white truncate flex-1 min-w-0">
+                  {draftTitle.trim() || "Untitled note"}
+                </h2>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {saving && (
+                    <span className="text-xs text-stone-500 flex items-center gap-1">
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                      Saving
+                    </span>
+                  )}
+                  <button
+                    onClick={() => setNoteToDelete(openNote)}
+                    aria-label="Delete"
+                    title="Delete"
+                    className={`h-10 w-10 flex items-center justify-center ${STONE_Button} text-stone-400 hover:text-red-400 rounded-lg transition-colors cursor-pointer`}
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={() => setNoteMode("edit")}
+                    aria-label="Edit"
+                    title="Edit"
+                    className={`h-10 w-10 flex items-center justify-center ${BLUE_Button} text-white rounded-lg transition-colors cursor-pointer`}
+                  >
+                    <Pencil className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={handleCloseNote}
+                    aria-label="Close"
+                    title="Close"
+                    className={`h-10 w-10 flex items-center justify-center ${BLUE_Button} text-white rounded-lg transition-colors cursor-pointer`}
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-5">
+                {draftNote.trim() ? (
+                  <MarkdownRenderer content={draftNote} />
+                ) : (
+                  <p className="text-stone-600 text-sm italic">
+                    Nothing to preview yet...
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {openNote && noteMode === "edit" && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 md:p-8"
+            onClick={handleCloseNote}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="glass w-full h-full max-w-4xl bg-stone-950 border border-stone-800 rounded-xl flex flex-col overflow-hidden"
             >
               <div className="flex items-start justify-between px-5 py-4 border-b border-stone-800 gap-4">
                 <div className="flex-1 min-w-0">
@@ -581,17 +666,28 @@ export default function TodoPage() {
                     </span>
                   )}
                   <button
-                    onClick={() => openNoteId && handleDeleteNote(openNoteId)}
-                    className={`px-3 py-1.5 ${STONE_Button} text-stone-400 hover:text-red-400 rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}
+                    onClick={() => setNoteToDelete(openNote)}
+                    aria-label="Delete"
+                    title="Delete"
+                    className={`h-10 w-10 flex items-center justify-center ${STONE_Button} text-stone-400 hover:text-red-400 rounded-lg transition-colors cursor-pointer`}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={handleSaveNote}
+                    aria-label="Save"
+                    title="Save"
+                    className={`h-10 w-10 flex items-center justify-center ${BLUE_Button} text-white rounded-lg transition-colors cursor-pointer`}
+                  >
+                    <Save className="h-5 w-5" />
                   </button>
                   <button
                     onClick={handleCloseNote}
-                    className={`px-3 py-1.5 ${BLUE_Button} text-white rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}
+                    aria-label="Close"
+                    title="Close"
+                    className={`h-10 w-10 flex items-center justify-center ${BLUE_Button} text-white rounded-lg transition-colors cursor-pointer`}
                   >
-                    <X className="h-4 w-4" />
-                    Close
+                    <X className="h-5 w-5" />
                   </button>
                 </div>
               </div>
@@ -630,6 +726,91 @@ export default function TodoPage() {
                       Nothing to preview yet...
                     </p>
                   )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Delete Confirmation Modal */}
+        {noteToDelete && (
+          <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-60">
+            <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-md w-full p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-red-900/20 rounded-lg">
+                    <AlertTriangle className="h-5 w-5 text-red-400" />
+                  </div>
+                  <h2 className="text-xl font-medium text-white">
+                    Delete Note
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setNoteToDelete(null)}
+                  className="p-2 hover:bg-stone-900 rounded-lg transition-colors cursor-pointer"
+                  disabled={deleting}
+                >
+                  <X className="h-5 w-5 text-stone-400" />
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                <div className="p-4 bg-red-900/10 border border-red-800/50 rounded-lg">
+                  <p className="text-red-200 text-center font-medium">
+                    Are you sure you want to delete this note?
+                  </p>
+                </div>
+
+                <div className="p-4 bg-stone-900/30 rounded-lg">
+                  <p className="text-stone-300 text-center">
+                    You are about to delete the note:
+                  </p>
+                  <p className="text-white text-center font-medium text-lg mt-2 wrap-break-word">
+                    {noteToDelete.title?.trim() || "Untitled note"}
+                  </p>
+                  {noteToDelete.note.trim() && (
+                    <p className="text-stone-400 text-xs text-center mt-2 wrap-break-word">
+                      {noteToDelete.note.trim().slice(0, 80)}
+                      {noteToDelete.note.trim().length > 80 ? "…" : ""}
+                    </p>
+                  )}
+                  <p className="text-stone-400 text-xs text-center mt-2">
+                    This action cannot be undone. The note will be permanently
+                    removed.
+                  </p>
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setNoteToDelete(null)}
+                    disabled={deleting}
+                    className={`flex-1 p-3 ${STONE_Button} text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer`}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={confirmDeleteNote}
+                    disabled={deleting}
+                    className={`flex-1 p-3 ${
+                      deleting
+                        ? "bg-red-900/50 cursor-not-allowed"
+                        : `${RED_Button} cursor-pointer`
+                    } text-white rounded-lg font-medium flex items-center justify-center gap-2`}
+                  >
+                    {deleting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Deleting...
+                      </>
+                    ) : (
+                      <>
+                        <Trash2 className="h-4 w-4" />
+                        Delete Note
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </div>

@@ -386,9 +386,9 @@ export default function CustomVoteModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/80" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-lg bg-stone-950 border border-stone-800 rounded-xl shadow-2xl overflow-hidden">
+      <div className="glass relative z-10 w-full max-w-lg bg-stone-950 border border-stone-800 rounded-xl shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between p-5 border-b border-stone-800">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-purple-600/20">
@@ -599,7 +599,7 @@ export default function CustomVoteModal({
             className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               disabled || noBots || loadingAccounts
                 ? "bg-purple-600/40 text-purple-300/60 cursor-not-allowed"
-                : "bg-purple-600 hover:bg-purple-700 text-white cursor-pointer"
+                : "bg-purple-600 hover:bg-purple-500 border border-purple-500/40 text-white cursor-pointer"
             }`}
           >
             {voting ? (

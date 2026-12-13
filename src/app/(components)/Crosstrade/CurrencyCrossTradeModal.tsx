@@ -394,8 +394,8 @@ export default function CurrencyCrossTradeModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/95 border border-stone-800 rounded-xl w-full max-w-4xl max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/95 border border-stone-800 rounded-xl w-full max-w-4xl max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-stone-800">
           <h2 className="text-xl font-medium text-white">
@@ -416,7 +416,7 @@ export default function CurrencyCrossTradeModal({
               Crosstrade Date <span className="text-red-400">*</span>
             </label>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-500 pointer-events-none" />
+              <Calendar className="absolute left-3 top-1/2 z-10 -translate-y-1/2 h-4 w-4 text-stone-500 pointer-events-none" />
               <input
                 type="datetime-local"
                 value={crosstradeDate}
@@ -439,7 +439,7 @@ export default function CurrencyCrossTradeModal({
           {/* Two-panel trade area */}
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-4 mb-2">
             {/* LEFT — Giving Side */}
-            <div className="bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-4">
+            <div className="glass bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-4">
               <div className="flex items-center gap-2 mb-1">
                 <div className="w-2 h-2 rounded-full bg-red-400"></div>
                 <span className="text-xs font-medium text-stone-400 uppercase tracking-wider">
@@ -459,7 +459,7 @@ export default function CurrencyCrossTradeModal({
                         setSelectedFromBot(null);
                     }}
                     disabled={fetchingAccounts}
-                    className={`w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer ${STONE_Button}`}
+                    className={`glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer ${STONE_Button}`}
                   >
                     {fetchingAccounts ? (
                       <option>Loading...</option>
@@ -486,7 +486,7 @@ export default function CurrencyCrossTradeModal({
               <div className="space-y-1.5">
                 <label className="text-xs text-stone-500">Bot</label>
                 {fetchingFromBots ? (
-                  <div className="flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
+                  <div className="glass flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-stone-500" />
                     <span className="text-sm text-stone-500">
                       Loading bots...
@@ -503,7 +503,7 @@ export default function CurrencyCrossTradeModal({
                         setFromAmount("");
                         setBypassFromBalance("");
                       }}
-                      className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
+                      className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
                     >
                       <option value="">Select a bot</option>
                       {fromBots
@@ -541,7 +541,7 @@ export default function CurrencyCrossTradeModal({
                     onChange={(e) => handleFromAmountChange(e.target.value)}
                     placeholder="Enter amount"
                     maxLength={String(CURRENCY_LIMIT).length}
-                    className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                    className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
                   />
                   <div className="flex justify-between text-xs">
                     <span className="text-stone-500">Available:</span>
@@ -596,13 +596,13 @@ export default function CurrencyCrossTradeModal({
 
             {/* Center arrow */}
             <div className="flex items-center justify-center lg:pt-16">
-              <div className="p-3 bg-stone-900 border border-stone-700 rounded-full">
+              <div className="glass p-3 bg-stone-900 border border-stone-700 rounded-full">
                 <ArrowRight className="h-5 w-5 text-stone-400" />
               </div>
             </div>
 
             {/* RIGHT — Receiving Side */}
-            <div className="bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-4">
+            <div className="glass bg-stone-900/40 border border-stone-700 rounded-xl p-4 space-y-4">
               <div className="flex items-center gap-2 mb-1">
                 <div className="w-2 h-2 rounded-full bg-green-400"></div>
                 <span className="text-xs font-medium text-stone-400 uppercase tracking-wider">
@@ -622,7 +622,7 @@ export default function CurrencyCrossTradeModal({
                         setSelectedToBot(null);
                     }}
                     disabled={fetchingAccounts}
-                    className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
+                    className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
                   >
                     {fetchingAccounts ? (
                       <option>Loading...</option>
@@ -649,7 +649,7 @@ export default function CurrencyCrossTradeModal({
               <div className="space-y-1.5">
                 <label className="text-xs text-stone-500">Bot</label>
                 {fetchingToBots ? (
-                  <div className="flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
+                  <div className="glass flex items-center gap-2 p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg">
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-stone-500" />
                     <span className="text-sm text-stone-500">
                       Loading bots...
@@ -666,7 +666,7 @@ export default function CurrencyCrossTradeModal({
                         setToAmount("");
                         setBypassToBalance("");
                       }}
-                      className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
+                      className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none appearance-none cursor-pointer"
                     >
                       <option value="">Select a bot</option>
                       {toBots
@@ -703,7 +703,7 @@ export default function CurrencyCrossTradeModal({
                     value={toAmount}
                     onChange={(e) => handleToAmountChange(e.target.value)}
                     placeholder="Enter amount"
-                    className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                    className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
                   />
                   <div className="flex justify-between text-xs">
                     <span className="text-stone-500">Current balance:</span>
@@ -770,7 +770,7 @@ export default function CurrencyCrossTradeModal({
             selectedToBot &&
             fromAmountNum > 0 &&
             toAmountNum > 0 && (
-              <div className="my-4 p-4 bg-stone-900/50 border border-stone-700 rounded-lg">
+              <div className="glass my-4 p-4 bg-stone-900/50 border border-stone-700 rounded-lg">
                 <p className="text-xs text-stone-500 mb-2 uppercase tracking-wider">
                   Trade Summary
                 </p>
@@ -820,10 +820,10 @@ export default function CurrencyCrossTradeModal({
                 onChange={(e) => setTradedWith(e.target.value)}
                 maxLength={36}
                 placeholder="User ID of the buyer"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
               {showBuyerIdSuggestion && (
-                <div className="mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
+                <div className="glass mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
                   <button
                     type="button"
                     onClick={() =>
@@ -854,14 +854,14 @@ export default function CurrencyCrossTradeModal({
                 onChange={(e) => setTradeWithName(e.target.value)}
                 maxLength={50}
                 placeholder="Display name of the buyer"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
               {filteredBuyerNameSuggestions.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-2">
                   {filteredBuyerNameSuggestions.map((s) => (
                     <div
                       key={s.traded_with}
-                      className="flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
+                      className="glass flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
                     >
                       <button
                         type="button"
@@ -901,7 +901,7 @@ export default function CurrencyCrossTradeModal({
                 onChange={(e) => setTradeLink(e.target.value)}
                 maxLength={100}
                 placeholder="Primary trade link"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
             </div>
             <div className="space-y-1.5">
@@ -914,7 +914,7 @@ export default function CurrencyCrossTradeModal({
                 onChange={(e) => setTradeLinkSecond(e.target.value)}
                 maxLength={100}
                 placeholder="Secondary trade link"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               />
             </div>
           </div>
@@ -928,7 +928,7 @@ export default function CurrencyCrossTradeModal({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               maxLength={250}
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white text-sm focus:outline-none"
               placeholder="Additional notes about this trade"
             />
           </div>

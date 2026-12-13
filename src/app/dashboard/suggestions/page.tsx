@@ -534,7 +534,7 @@ export default function SuggestionsPage() {
 
         {/* Filters Panel */}
         {showFilters && (
-          <div className="mb-6 bg-stone-950 border border-stone-800 rounded-xl px-4">
+          <div className="glass mb-6 bg-stone-950 border border-stone-800 rounded-xl px-4">
             <div className="flex items-center justify-between my-4">
               <h3 className="text-lg font-medium text-stone-400">
                 Filter Suggestions
@@ -567,7 +567,7 @@ export default function SuggestionsPage() {
                     )
                   }
                   disabled={availableBots.length === 0}
-                  className="w-full bg-stone-900 border border-stone-700 rounded-lg px-3 py-2 text-white text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="glass w-full bg-stone-900 border border-stone-700 rounded-lg px-3 py-2 text-white text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="">
                     {availableBots.length === 0
@@ -590,7 +590,7 @@ export default function SuggestionsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortBy)}
-                  className="w-full bg-stone-900 border border-stone-700 rounded-lg px-3 py-2 text-white text-sm cursor-pointer"
+                  className="glass w-full bg-stone-900 border border-stone-700 rounded-lg px-3 py-2 text-white text-sm cursor-pointer"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -606,14 +606,14 @@ export default function SuggestionsPage() {
                   Minimum Balance (optional)
                 </label>
                 <div className="relative">
-                  <Coins className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-500 pointer-events-none" />
+                  <Coins className="absolute left-3 top-1/2 z-10 -translate-y-1/2 h-4 w-4 text-stone-500 pointer-events-none" />
                   <input
                     type="number"
                     min={0}
                     value={minBalance}
                     onChange={(e) => setMinBalance(e.target.value)}
                     placeholder="e.g. 200"
-                    className="w-full bg-stone-900 border border-stone-700 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder-stone-600 focus:outline-none focus:border-stone-600"
+                    className="glass w-full bg-stone-900 border border-stone-700 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder-stone-600 focus:outline-none focus:border-stone-600"
                   />
                 </div>
               </div>
@@ -637,7 +637,7 @@ export default function SuggestionsPage() {
             message="Try lowering the minimum balance or picking a different bot."
           />
         ) : (
-          <div className="bg-stone-950 border border-stone-800 rounded-xl overflow-hidden select-text">
+          <div className="glass bg-stone-950 border border-stone-800 rounded-xl overflow-hidden select-text">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>

@@ -64,7 +64,7 @@ function Tooltip({
     <div className="relative group flex items-center justify-center">
       {children}
 
-      <div className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-stone-950 px-3 py-1.5 text-xs text-white opacity-0 shadow-lg transition-all duration-150 group-hover:opacity-100 group-hover:-translate-y-1 border border-stone-900">
+      <div className="glass pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-stone-950 px-3 py-1.5 text-xs text-white opacity-0 shadow-lg transition-all duration-150 group-hover:opacity-100 group-hover:-translate-y-1 border border-stone-900">
         {label}
       </div>
     </div>
@@ -364,7 +364,7 @@ export default function ManageAccounts() {
 
         {/* Total Accounts Card */}
         <div className="mb-6">
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="p-2 rounded-lg bg-blue-600/20">
                 <Gamepad2 className="text-blue-400 h-5 w-5" />
@@ -383,7 +383,7 @@ export default function ManageAccounts() {
             {/* Dropdown Header */}
             <button
               onClick={toggleTodos}
-              className="w-full flex items-center justify-between p-4 bg-stone-950 border border-stone-800 rounded-lg hover:border-stone-700 transition-colors cursor-pointer group"
+              className="glass w-full flex items-center justify-between p-4 bg-stone-950 border border-stone-800 rounded-lg hover:border-stone-700 transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-stone-600/20 group-hover:bg-stone-600/30 transition-colors">
@@ -424,11 +424,11 @@ export default function ManageAccounts() {
                       <div
                         key={account.id}
                         id={`todo-card-${account.id}`}
-                        className="w-full bg-stone-950 border border-stone-800 rounded-lg p-4 transition-all duration-200"
+                        className="glass w-full bg-stone-950 border border-stone-800 rounded-lg p-4 transition-all duration-200"
                       >
                         <div className="flex flex-wrap gap-4 items-start justify-between mb-3">
                           <div className="flex items-center gap-3">
-                            <div className="bg-stone-900 border border-stone-800 text-stone-300 rounded-full font-bold w-10 h-10 flex items-center justify-center">
+                            <div className="glass bg-stone-900 border border-stone-800 text-stone-300 rounded-full font-bold w-10 h-10 flex items-center justify-center">
                               {account?.name?.charAt(0).toUpperCase()}
                             </div>
                             <div>
@@ -447,7 +447,7 @@ export default function ManageAccounts() {
                             onClick={() =>
                               handleTodoClick(account.id, account.name)
                             }
-                            className="p-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs transition-colors cursor-pointer flex items-center justify-center gap-1"
+                            className="p-3 py-1.5 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white rounded text-xs transition-colors cursor-pointer flex items-center justify-center gap-1"
                           >
                             <NotebookPen size={12} />
                             Edit Todo
@@ -457,7 +457,7 @@ export default function ManageAccounts() {
                         {/* Todo Content */}
                         <div className="">
                           <p className="text-xs text-stone-400 mb-1">Notes:</p>
-                          <div className="bg-black/50 border border-stone-800 rounded p-3 max-h-32 overflow-y-auto mt-3">
+                          <div className="glass bg-black/50 border border-stone-800 rounded p-3 max-h-32 overflow-y-auto mt-3">
                             <MarkdownRenderer content={account.todo || ""} />
                           </div>
                         </div>
@@ -473,7 +473,7 @@ export default function ManageAccounts() {
         {/* Search Bar */}
         <div className="mb-8">
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div className="absolute inset-y-0 left-0 z-10 pl-3 flex items-center pointer-events-none">
               <Search className="h-5 w-5 text-stone-500" />
             </div>
             <input
@@ -482,7 +482,7 @@ export default function ManageAccounts() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search accounts by name..."
               maxLength={30}
-              className="w-full pl-10 pr-4 py-3 bg-black/30 border border-stone-800 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors"
+              className="glass w-full pl-10 pr-4 py-3 bg-black/30 border border-stone-800 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors"
             />
             {searchQuery && (
               <button
@@ -583,7 +583,7 @@ export default function ManageAccounts() {
                             <div className="w-full border-t border-stone-800"></div>
                           </div>
                           <div className="relative flex justify-center">
-                            <span className="px-4 py-1 bg-black text-xs font-medium text-stone-500 border border-stone-800 rounded-full">
+                            <span className="glass px-4 py-1 bg-black text-xs font-medium text-stone-500 border border-stone-800 rounded-full">
                               All Accounts
                             </span>
                           </div>
@@ -696,8 +696,8 @@ export default function ManageAccounts() {
 
         {/* Add Account Modal */}
         {showAddModal && (
-          <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-            <div className="bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
+          <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+            <div className="glass bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-blue-900/20 rounded-lg">
@@ -844,8 +844,8 @@ export default function ManageAccounts() {
 
         {/* Delete Confirmation Modal */}
         {showDeleteModal && accountToDelete && (
-          <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-            <div className="bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
+          <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+            <div className="glass bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-red-900/20 rounded-lg">
@@ -961,11 +961,11 @@ const AccountCard = ({
   };
 
   return (
-    <div className="flex flex-col bg-stone-950 border border-stone-800 rounded-xl overflow-hidden hover:border-stone-700 transition-all duration-200 hover:shadow-lg hover:shadow-black/40">
+    <div className="glass flex flex-col bg-stone-950 border border-stone-800 rounded-xl overflow-hidden hover:border-stone-700 transition-all duration-200 hover:shadow-lg hover:shadow-black/40">
       {/* ── TIER 1: Account Identity ── */}
       <div className="p-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="bg-stone-900 border border-stone-800 text-stone-300 rounded-full font-bold w-10 h-10 flex items-center justify-center shrink-0 text-sm">
+          <div className="glass bg-stone-900 border border-stone-800 text-stone-300 rounded-full font-bold w-10 h-10 flex items-center justify-center shrink-0 text-sm">
             {account?.name?.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -995,7 +995,7 @@ const AccountCard = ({
             return (
               <div
                 key={bot.name}
-                className={`bg-black/50 border rounded-lg overflow-hidden border-stone-800/70 `}
+                className={`glass bg-black/50 border rounded-lg overflow-hidden border-stone-800/70 `}
               >
                 {/* ── Always-visible header row ── */}
                 <button
@@ -1120,7 +1120,7 @@ const AccountCard = ({
           })}
         </div>
       ) : (
-        <div className="mx-4 mb-3 px-3 py-4 bg-black/30 border border-stone-800/50 border-dashed rounded-lg flex items-center justify-center">
+        <div className="glass mx-4 mb-3 px-3 py-4 bg-black/30 border border-stone-800/50 border-dashed rounded-lg flex items-center justify-center">
           <p className="text-stone-600 text-xs">No bots configured</p>
         </div>
       )}

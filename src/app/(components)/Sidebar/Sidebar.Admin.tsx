@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSidebarStateCustom } from "../../../hooks/useSideBarStateCustom";
+import { GLASS_SIDEBAR } from "../UI/Glass.util";
 
 const adminNavItems = [
   {
@@ -67,7 +68,7 @@ export default function AdminSidebar() {
       {/* Mobile Toggle Button */}
       <button
         onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="lg:hidden fixed bottom-4 left-4 z-50 p-2 bg-black border border-stone-800 rounded text-white cursor-pointer"
+        className={`lg:hidden fixed bottom-4 left-4 z-50 p-2 border border-stone-800 rounded text-white cursor-pointer ${GLASS_SIDEBAR}`}
         aria-label={isMobileOpen ? "Close sidebar" : "Open sidebar"}
       >
         {isMobileOpen ? (
@@ -77,12 +78,21 @@ export default function AdminSidebar() {
         )}
       </button>
 
+      {/* Mobile backdrop: the blur fades in and out with the drawer */}
+      <div
+        onClick={() => setIsMobileOpen(false)}
+        aria-hidden="true"
+        className={`lg:hidden fixed inset-0 z-30 bg-black/80 transition-opacity duration-300 ease-out ${
+          isMobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
       {/* Sidebar */}
       <div
         className={`
         ${
           isRailCollapsed ? "w-16" : "w-64"
-        } min-h-screen bg-black border-r border-stone-800 p-2
+        } min-h-screen border-r p-2 ${GLASS_SIDEBAR}
         transition-all duration-300
         fixed lg:relative z-40
         ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
@@ -91,7 +101,7 @@ export default function AdminSidebar() {
         {/* Toggle Button */}
         <button
           onClick={setIsCollapsed}
-          className="hidden lg:flex absolute top-4 -right-3 bg-black border border-stone-800 rounded-full p-1 text-stone-400 hover:text-white hover:border-stone-700 transition-colors cursor-pointer"
+          className={`hidden lg:flex absolute top-4 -right-3 border border-stone-800 rounded-full p-1 text-stone-400 hover:text-white hover:border-stone-700 transition-colors cursor-pointer ${GLASS_SIDEBAR}`}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {isCollapsed ? (
@@ -127,7 +137,7 @@ export default function AdminSidebar() {
 
                 {/* Tooltip for collapsed state */}
                 {isRailCollapsed && (
-                  <div className="absolute left-full ml-2 px-2 py-1 bg-black border border-stone-800 rounded text-xs text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  <div className="glass absolute left-full ml-2 px-2 py-1 bg-black border border-stone-800 rounded text-xs text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                     {item.title}
                   </div>
                 )}
@@ -140,14 +150,6 @@ export default function AdminSidebar() {
           })}
         </nav>
       </div>
-
-      {/* Overlay for mobile */}
-      {isMobileOpen && (
-        <div
-          className="lg:hidden fixed inset-0 bg-black/50 z-30"
-          onClick={() => setIsMobileOpen(false)}
-        />
-      )}
     </>
   );
 }

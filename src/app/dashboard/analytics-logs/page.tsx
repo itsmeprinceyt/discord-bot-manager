@@ -357,7 +357,7 @@ export default function AnalyticsLogs() {
             <p className="text-red-400">Error: {error}</p>
             <button
               onClick={fetchAnalytics}
-              className="mt-2 px-4 py-2 bg-red-800 hover:bg-red-700 rounded text-sm transition-colors"
+              className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500/40 rounded text-sm transition-colors"
             >
               Retry
             </button>
@@ -371,7 +371,7 @@ export default function AnalyticsLogs() {
     return (
       <PageWrapper withSidebar sidebarRole="user">
         <div className="min-h-screen p-4 md:p-6">
-          <div className="text-center py-12 bg-black/30 border border-stone-800 rounded-lg">
+          <div className="glass text-center py-12 bg-black/30 border border-stone-800 rounded-lg">
             <BarChart3 className="h-12 w-12 text-stone-600 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-white mb-2">
               No Analytics Data
@@ -473,7 +473,7 @@ export default function AnalyticsLogs() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">Total Trades</span>
               <BarChart3 className="h-4 w-4 text-blue-400" />
@@ -482,7 +482,7 @@ export default function AnalyticsLogs() {
               {formatAnalyticsNumber(analytics.summary.total_trades)}
             </p>
           </div>
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">Total Net USD</span>
               <DollarSign className="h-4 w-4 text-green-400" />
@@ -494,7 +494,7 @@ export default function AnalyticsLogs() {
               )}
             </p>
           </div>
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">Total Net INR</span>
               <IndianRupee className="h-4 w-4 text-yellow-400" />
@@ -503,7 +503,7 @@ export default function AnalyticsLogs() {
               {formatAnalyticsCurrency(analytics.summary.total_inr_amount)}
             </p>
           </div>
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">
                 Combined INR (All Trades)
@@ -518,7 +518,7 @@ export default function AnalyticsLogs() {
 
         {/* Lifetime Earnings */}
         {lifetimeChart && (
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
             <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
               <div>
                 <h2 className="text-lg font-medium text-white flex items-center gap-2">
@@ -555,7 +555,7 @@ export default function AnalyticsLogs() {
 
         {/* Currency Distribution and Trade Statistics */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-sm font-medium text-white">
                 <PieChartIcon className="h-4 w-4 text-stone-400" />
@@ -564,7 +564,7 @@ export default function AnalyticsLogs() {
                   : "Currency Distribution"}{" "}
                 (INR Value)
               </h3>
-              <div className="flex items-center rounded-lg border border-stone-800 bg-stone-900/50 p-0.5">
+              <div className="glass-pill inline-flex items-center gap-0.5 rounded-xl border p-1">
                 {(
                   [
                     { mode: "currency", label: "Currency" },
@@ -575,9 +575,9 @@ export default function AnalyticsLogs() {
                     key={option.mode}
                     type="button"
                     onClick={() => setDistributionMode(option.mode)}
-                    className={`cursor-pointer select-none rounded-md px-2.5 py-1 text-xs transition-colors ${
+                    className={`cursor-pointer select-none rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
                       distributionMode === option.mode
-                        ? "bg-stone-800 text-white"
+                        ? "bg-stone-700 text-white"
                         : "text-stone-400 hover:text-stone-200"
                     }`}
                   >
@@ -660,7 +660,7 @@ export default function AnalyticsLogs() {
             )}
           </div>
 
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <h3 className="text-sm font-medium text-white mb-4 flex items-center gap-2">
               <Target className="h-4 w-4 text-stone-400" />
               Trade Performance Metrics
@@ -766,7 +766,7 @@ export default function AnalyticsLogs() {
         </div>
 
         {/* Yearly Breakdown */}
-        <div className="bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
+        <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
             <h2 className="text-lg font-medium text-white flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-stone-400" />
@@ -874,7 +874,7 @@ export default function AnalyticsLogs() {
                 </div>
               </div>
 
-              <div className="xl:col-span-3 rounded-lg border border-stone-800 bg-black/20 p-4">
+              <div className="glass xl:col-span-3 rounded-lg border border-stone-800 bg-black/20 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
                   <div>
                     <p className="text-xs text-stone-400">
@@ -908,7 +908,7 @@ export default function AnalyticsLogs() {
         </div>
 
         {/* Monthly Breakdown */}
-        <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+        <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
             <h2 className="text-lg font-medium text-white flex items-center gap-2">
               <Calendar className="h-4 w-4 text-stone-400" />
@@ -987,7 +987,7 @@ export default function AnalyticsLogs() {
                   </div>
                 </div>
 
-                <div className="xl:col-span-3 rounded-lg border border-stone-800 bg-black/20 p-4">
+                <div className="glass xl:col-span-3 rounded-lg border border-stone-800 bg-black/20 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
                     <div>
                       <p className="text-xs text-stone-400">

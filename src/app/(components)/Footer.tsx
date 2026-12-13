@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { RepoLink, YouTubeLink } from "../../utils/Website/Contact.util";
 import { BLUE_Text_Hover } from "../../utils/CSS/Button.util";
+import { GLASS_NAV } from "./UI/Glass.util";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-stone-800 bg-black mt-auto">
+    <footer className={`w-full border-t ${GLASS_NAV} mt-auto`}>
       <div className="mx-auto px-4 py-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-center md:text-left">

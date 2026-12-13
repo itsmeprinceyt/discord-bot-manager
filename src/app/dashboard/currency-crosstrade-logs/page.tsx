@@ -201,7 +201,7 @@ export default function CurrencyCrossTradeLogsPage() {
   };
 
   const selectClass =
-    "w-full bg-stone-900 border border-stone-700 rounded-lg px-3 py-2 text-white text-sm cursor-pointer";
+    "glass w-full bg-stone-900 border border-stone-700 rounded-lg px-3 py-2 text-white text-sm cursor-pointer";
 
   return (
     <PageWrapper withSidebar sidebarRole="user">
@@ -254,13 +254,13 @@ export default function CurrencyCrossTradeLogsPage() {
           {/* Search Bar - Always Visible */}
           <div className="mb-4">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+              <Search className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               <input
                 type="text"
                 placeholder="Search by Buyer ID or Buyer Name..."
                 value={searchInput}
                 onChange={(e) => handleFilterChange("search", e.target.value)}
-                className="w-full bg-stone-950 border border-stone-800 rounded-lg pl-10 pr-4 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500/50 transition-colors"
+                className="glass w-full bg-stone-950 border border-stone-800 rounded-lg pl-10 pr-4 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500/50 transition-colors"
               />
               {searchInput && (
                 <button
@@ -279,7 +279,7 @@ export default function CurrencyCrossTradeLogsPage() {
 
         {/* Filters Panel */}
         {showFilters && (
-          <div className="mb-6 bg-stone-950 border border-stone-800 rounded-xl px-4">
+          <div className="glass mb-6 bg-stone-950 border border-stone-800 rounded-xl px-4">
             <div className="flex items-center justify-between my-4">
               <h3 className="text-lg font-medium text-stone-400">
                 Filter Trades
@@ -588,7 +588,7 @@ export default function CurrencyCrossTradeLogsPage() {
                 </div>
 
                 {/* Table */}
-                <div className="bg-stone-950 border border-stone-800 rounded-xl overflow-hidden select-text">
+                <div className="glass bg-stone-950 border border-stone-800 rounded-xl overflow-hidden select-text">
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
@@ -754,7 +754,7 @@ export default function CurrencyCrossTradeLogsPage() {
                                   <div className="p-6 border-t border-stone-800 animate-slideDown">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
                                       {/* Note */}
-                                      <div className="space-y-4 bg-black/20 p-3 rounded-lg border border-stone-800">
+                                      <div className="glass space-y-4 bg-black/20 p-3 rounded-lg border border-stone-800">
                                         <h4 className="text-sm font-medium text-stone-300">
                                           Note
                                         </h4>

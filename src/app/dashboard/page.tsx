@@ -9,6 +9,7 @@ import {
   History,
   CoinsIcon,
   AlertTriangle,
+  SlidersHorizontal,
 } from "lucide-react";
 import axios from "axios";
 import PageWrapper from "../(components)/PageWrapper";
@@ -188,7 +189,7 @@ export default function UserDashboard() {
             <p className="text-red-400">Error: {error}</p>
             <button
               onClick={() => fetchDashboardData()}
-              className="mt-2 px-4 py-2 bg-red-800 hover:bg-red-700 rounded text-sm transition-colors"
+              className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500/40 rounded text-sm transition-colors"
             >
               Retry
             </button>
@@ -230,7 +231,7 @@ export default function UserDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
               {/* Total Accounts Card */}
               <Link href={"accounts"} className="block h-full">
-                <div className="bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors h-full">
+                <div className="glass bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors h-full">
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-2 rounded-lg bg-blue-600/20">
                       <User className="text-blue-400 h-5 w-5" />
@@ -245,7 +246,7 @@ export default function UserDashboard() {
 
               {/* Total Trades Card */}
               <Link href={"crosstrade-logs"} className="block h-full">
-                <div className="bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors h-full">
+                <div className="glass bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors h-full">
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-2 rounded-lg bg-green-600/20">
                       <TrendingUp className="text-green-400 h-5 w-5" />
@@ -259,7 +260,7 @@ export default function UserDashboard() {
               </Link>
 
               {/* Auto Vote Card */}
-              <div className="bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors h-full">
+              <div className="glass bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors h-full">
                 <div className="flex items-start justify-between mb-4">
                   <div className="p-2 rounded-lg bg-purple-600/20">
                     <CoinsIcon className="text-purple-400 h-5 w-5" />
@@ -269,7 +270,7 @@ export default function UserDashboard() {
                 <p className="text-stone-400 text-sm mb-3">
                   Add rewards to all bots
                 </p>
-                <div className="flex flex-wrap gap-5">
+                <div className="flex items-stretch gap-2">
                   <button
                     onClick={handleAutoVote}
                     disabled={autoVoteLoading || isBanned}
@@ -278,7 +279,7 @@ export default function UserDashboard() {
                         ? "bg-red-900/50 cursor-not-allowed text-red-300"
                         : autoVoteLoading
                           ? "bg-purple-600/50 cursor-not-allowed text-purple-300"
-                          : "bg-purple-600 hover:bg-purple-700 text-white cursor-pointer"
+                          : "bg-purple-600 hover:bg-purple-500 border border-purple-500/40 text-white cursor-pointer"
                     } rounded-lg text-sm transition-colors flex items-center justify-center gap-2`}
                   >
                     {autoVoteLoading ? (
@@ -296,23 +297,24 @@ export default function UserDashboard() {
                   <button
                     onClick={() => setCustomVoteOpen(true)}
                     disabled={autoVoteLoading || isBanned}
-                    className={`flex-1 px-4 py-2 ${
+                    aria-label="Custom vote"
+                    title="Custom vote"
+                    className={`shrink-0 self-stretch aspect-square px-4 py-0 ${
                       isBanned
                         ? "bg-red-900/50 cursor-not-allowed text-red-300"
                         : autoVoteLoading
                           ? "bg-purple-600/50 cursor-not-allowed text-purple-300"
-                          : "bg-purple-600 hover:bg-purple-700 text-white cursor-pointer"
-                    } rounded-lg text-sm transition-colors flex items-center justify-center gap-2`}
+                          : "bg-purple-600 hover:bg-purple-500 border border-purple-500/40 text-white cursor-pointer"
+                    } rounded-lg transition-colors flex items-center justify-center`}
                   >
-                    <CoinsIcon className="h-4 w-4" />
-                    Custom Vote
+                    <SlidersHorizontal className="h-4 w-4" />
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Recent Activity */}
-            <div className="bg-black/30 border border-stone-800 rounded-lg p-4 sm:p-6 select-text relative">
+            <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 sm:p-6 select-text relative">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
                 <h2 className="flex items-center gap-3 text-lg sm:text-xl font-medium text-white">
                   Recent Activity
@@ -335,7 +337,7 @@ export default function UserDashboard() {
                     return (
                       <div
                         key={log.id}
-                        className="flex items-center justify-between p-3 sm:p-4 bg-stone-900/30 rounded border border-stone-800 hover:border-stone-700 transition-colors"
+                        className="glass flex items-center justify-between p-3 sm:p-4 bg-stone-900/30 rounded border border-stone-800 hover:border-stone-700 transition-colors"
                       >
                         <div className="flex items-start space-x-3 w-full">
                           <div

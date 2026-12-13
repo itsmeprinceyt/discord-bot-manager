@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   TrendingUp,
   DollarSign,
@@ -14,17 +14,16 @@ import {
   Target,
   Zap,
   Clock,
+  Activity,
   ArrowLeft,
 } from "lucide-react";
 import Link from "next/link";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import axios from "axios";
-import toast from "react-hot-toast";
-import { useParams } from "next/navigation";
 import getAxiosErrorMessage from "../../../../../utils/Variables/getAxiosError.util";
+import toast from "react-hot-toast";
 import { formatDateTime } from "../../../../../utils/main.util";
-import { formatCurrencyAmount } from "../../../../../utils/Variables/crosstradeDisplay.util";
-import Loader from "../../../../(components)/Loader";
+import { useParams } from "next/navigation";
 import PageWrapper from "../../../../(components)/PageWrapper";
 import AnalyticsTooltip from "../../../../(components)/Analytics/AnalyticsTooltip";
 import {
@@ -37,15 +36,236 @@ import {
   getSelectedMonthData,
   getSelectedYearData,
 } from "../../../../(components)/Analytics/analytics.util";
-import {
-  BLUE_Button,
-  BLUE_Text,
-  STONE_Button,
-} from "../../../../../utils/CSS/Button.util";
-import {
+import Loader from "../../../../(components)/Loader";
+import { BLUE_Button, BLUE_Text, STONE_Button } from "../../../../../utils/CSS/Button.util";
+import SmoothAreaChart, {
+  type ChartPoint,
+} from "../../../../(components)/Charts/SmoothAreaChart";
+import DetailedTradeList from "../../../../(components)/Analytics/DetailedTradeList";
+import type {
   AnalyticsData,
   AnalyticsResponse,
+  MonthlyAnalytics,
+  PieChartDataPoint,
+  YearlyAnalytics,
 } from "../../../../../types/DTO/Account.Analytics.DTO";
+
+const ACCOUNT_COLORS = [
+  "#4ade80",
+  "#fbbf24",
+  "#60a5fa",
+  "#f472b6",
+  "#a78bfa",
+  "#22d3ee",
+  "#fb923c",
+  "#f87171",
+];
+
+const MONTH_SHORT = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+const MONTH_LONG = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** Always twelve points: a month without trades still gets a zero. */
+function buildYearChartData(
+  yearData: YearlyAnalytics,
+  monthly: MonthlyAnalytics[],
+): ChartPoint[] {
+  return MONTH_SHORT.map((label, index) => {
+    const monthCode = `${yearData.year}-${String(index + 1).padStart(2, "0")}`;
+    const match = monthly.find((item) => item.month_code === monthCode);
+    const tradeCount = match?.trade_count ?? 0;
+
+    return {
+      label,
+      value: match?.total_combined_inr ?? 0,
+      title: `${MONTH_LONG[index]} ${yearData.year}`,
+      detail:
+        tradeCount > 0
+          ? `${tradeCount} ${tradeCount === 1 ? "trade" : "trades"}`
+          : "No trades",
+    };
+  });
+}
+
+/**
+ * Every day of the selected month, including the ones still in the future:
+ * those stay at zero and are drawn as a dashed tail instead of disappearing.
+ */
+function buildMonthChartData(monthData: MonthlyAnalytics): {
+  series: ChartPoint[];
+  futureFromIndex: number | null;
+} {
+  const monthIndex = Number(monthData.month_code.slice(5, 7)) - 1;
+  const daysInMonth = new Date(monthData.year, monthIndex + 1, 0).getDate();
+  const totals = new Array<number>(daysInMonth).fill(0);
+  const counts = new Array<number>(daysInMonth).fill(0);
+
+  monthData.trades.forEach((trade) => {
+    const parsed = new Date(trade.date);
+    if (Number.isNaN(parsed.getTime())) return;
+
+    const dayIndex = parsed.getDate() - 1;
+    if (dayIndex < 0 || dayIndex >= daysInMonth) return;
+
+    totals[dayIndex] += trade.combined_inr_value ?? 0;
+    counts[dayIndex] += 1;
+  });
+
+  const series = totals.map((value, index) => ({
+    label: String(index + 1),
+    value: Number(value.toFixed(2)),
+    title: `${index + 1} ${monthData.month} ${monthData.year}`,
+    detail:
+      counts[index] > 0
+        ? `${counts[index]} ${counts[index] === 1 ? "trade" : "trades"}`
+        : "No trades",
+  }));
+
+  const today = new Date();
+  const isCurrentMonth =
+    today.getFullYear() === monthData.year && today.getMonth() === monthIndex;
+
+  return {
+    series,
+    futureFromIndex: isCurrentMonth ? Math.max(today.getDate() - 1, 0) : null,
+  };
+}
+
+/** Bucket sizes for the lifetime graph: 1 / 3 / 6 / 12 months. */
+const LIFETIME_BUCKETS = [
+  { months: 1, maxSpan: 24 },
+  { months: 3, maxSpan: 48 },
+  { months: 6, maxSpan: 96 },
+  { months: 12, maxSpan: Infinity },
+];
+
+const parseMonthCode = (code: string): { year: number; month: number } => {
+  const [yearText, monthText] = code.split("-");
+  return { year: Number(yearText), month: Number(monthText) - 1 };
+};
+
+const twoDigitYear = (year: number): string => String(year).slice(-2);
+
+/**
+ * Lifetime graph: spans the first to the last crosstrade and picks its own
+ * granularity, so a young account reads month by month while a multi-year
+ * account collapses into quarters, half years or years.
+ */
+function buildLifetimeChartData(monthly: MonthlyAnalytics[]): {
+  series: ChartPoint[];
+  months: number;
+  bucketMonths: number;
+  bucketLabel: string;
+  firstLabel: string;
+  lastLabel: string;
+  total: number;
+  trades: number;
+} | null {
+  if (monthly.length === 0) return null;
+
+  const sorted = [...monthly].sort((a, b) =>
+    a.month_code.localeCompare(b.month_code),
+  );
+  const first = parseMonthCode(sorted[0].month_code);
+  const last = parseMonthCode(sorted[sorted.length - 1].month_code);
+  const months = (last.year - first.year) * 12 + (last.month - first.month) + 1;
+  const bucketMonths =
+    LIFETIME_BUCKETS.find((bucket) => months <= bucket.maxSpan)?.months ?? 12;
+  const bucketCount = Math.ceil(months / bucketMonths);
+
+  const totalsByOffset = new Map<number, { value: number; trades: number }>();
+  sorted.forEach((month) => {
+    const parsed = parseMonthCode(month.month_code);
+    const offset =
+      (parsed.year - first.year) * 12 + (parsed.month - first.month);
+    const entry = totalsByOffset.get(offset) ?? { value: 0, trades: 0 };
+    entry.value += month.total_combined_inr;
+    entry.trades += month.trade_count;
+    totalsByOffset.set(offset, entry);
+  });
+
+  const series = Array.from({ length: bucketCount }, (_, index) => {
+    const startOffset = index * bucketMonths;
+    const endOffset = Math.min(startOffset + bucketMonths - 1, months - 1);
+    let value = 0;
+    let trades = 0;
+
+    for (let offset = startOffset; offset <= endOffset; offset++) {
+      const entry = totalsByOffset.get(offset);
+      if (!entry) continue;
+      value += entry.value;
+      trades += entry.trades;
+    }
+
+    const start = new Date(first.year, first.month + startOffset, 1);
+    const end = new Date(first.year, first.month + endOffset, 1);
+    const startMonth = MONTH_SHORT[start.getMonth()];
+    const endMonth = MONTH_SHORT[end.getMonth()];
+    const sameYear = start.getFullYear() === end.getFullYear();
+
+    const title =
+      startOffset === endOffset
+        ? `${MONTH_LONG[start.getMonth()]} ${start.getFullYear()}`
+        : sameYear
+          ? `${startMonth} – ${endMonth} ${start.getFullYear()}`
+          : `${startMonth} ${start.getFullYear()} – ${endMonth} ${end.getFullYear()}`;
+
+    return {
+      label:
+        bucketMonths >= 12
+          ? String(start.getFullYear())
+          : `${startMonth} '${twoDigitYear(start.getFullYear())}`,
+      value: Number(value.toFixed(2)),
+      title,
+      detail:
+        trades > 0
+          ? `${trades} ${trades === 1 ? "trade" : "trades"}`
+          : "No trades",
+    };
+  });
+
+  return {
+    series,
+    months,
+    bucketMonths,
+    bucketLabel:
+      bucketMonths === 12
+        ? "1 year"
+        : `${bucketMonths} ${bucketMonths === 1 ? "month" : "months"}`,
+    firstLabel: `${MONTH_SHORT[first.month]} ${first.year}`,
+    lastLabel: `${MONTH_SHORT[last.month]} ${last.year}`,
+    total: Number(
+      series.reduce((sum, point) => sum + point.value, 0).toFixed(2),
+    ),
+    trades: sorted.reduce((sum, month) => sum + month.trade_count, 0),
+  };
+}
 
 export default function AccountAnalyticsLogs() {
   const params = useParams();
@@ -57,6 +277,9 @@ export default function AccountAnalyticsLogs() {
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"summary" | "detailed">("summary");
+  const [distributionMode, setDistributionMode] = useState<
+    "currency" | "account"
+  >("currency");
 
   const fetchAnalytics = useCallback(async (): Promise<void> => {
     try {
@@ -75,10 +298,7 @@ export default function AccountAnalyticsLogs() {
         }
       }
     } catch (err: unknown) {
-      const message = getAxiosErrorMessage(
-        err,
-        "Error fetching analytics data",
-      );
+      const message = getAxiosErrorMessage(err, "Error fetching analytics data");
       toast.error(message);
       setError(message);
     } finally {
@@ -89,6 +309,35 @@ export default function AccountAnalyticsLogs() {
   useEffect(() => {
     if (accountId) fetchAnalytics();
   }, [accountId, fetchAnalytics]);
+
+  const getAccountPieChartData = (): PieChartDataPoint[] => {
+    if (!analytics) return [];
+    const totals = new Map<string, number>();
+    analytics.monthly_analytics.forEach((month) => {
+      month.trades.forEach((trade) => {
+        const name = trade.bot_account_name?.trim() || "Unknown account";
+        totals.set(
+          name,
+          (totals.get(name) ?? 0) + (trade.combined_inr_value ?? 0),
+        );
+      });
+    });
+    const grandTotal = Array.from(totals.values()).reduce(
+      (sum, value) => sum + value,
+      0,
+    );
+    return Array.from(totals.entries())
+      .filter(([, value]) => value > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, value], index) => ({
+        name,
+        label: name,
+        value,
+        percentage: grandTotal > 0 ? (value / grandTotal) * 100 : 0,
+        currency: "INR",
+        color: ACCOUNT_COLORS[index % ACCOUNT_COLORS.length],
+      }));
+  };
 
   if (loading) {
     return (
@@ -108,7 +357,7 @@ export default function AccountAnalyticsLogs() {
             <p className="text-red-400">Error: {error}</p>
             <button
               onClick={fetchAnalytics}
-              className="mt-2 px-4 py-2 bg-red-800 hover:bg-red-700 rounded text-sm transition-colors"
+              className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500/40 rounded text-sm transition-colors"
             >
               Retry
             </button>
@@ -154,7 +403,7 @@ export default function AccountAnalyticsLogs() {
             </div>
           </div>
 
-          <div className="text-center py-12 bg-black/30 border border-stone-800 rounded-lg">
+          <div className="glass text-center py-12 bg-black/30 border border-stone-800 rounded-lg">
             <BarChart3 className="h-12 w-12 text-stone-600 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-white mb-2">
               No Analytics Data
@@ -170,7 +419,34 @@ export default function AccountAnalyticsLogs() {
 
   const selectedMonthData = getSelectedMonthData(analytics, selectedMonth);
   const selectedYearData = getSelectedYearData(analytics, selectedYear);
-  const pieChartData = getPieChartData(analytics);
+
+  const yearChartData = selectedYearData
+    ? buildYearChartData(selectedYearData, analytics?.monthly_analytics ?? [])
+    : [];
+
+  const monthChart = selectedMonthData
+    ? buildMonthChartData(selectedMonthData)
+    : null;
+
+  const lifetimeChart = buildLifetimeChartData(
+    analytics?.monthly_analytics ?? [],
+  );
+
+  const yearPeak = yearChartData.reduce<ChartPoint | null>(
+    (peak, point) => (point.value > (peak?.value ?? 0) ? point : peak),
+    null,
+  );
+
+  const monthPeak = monthChart
+    ? monthChart.series.reduce<ChartPoint | null>(
+        (peak, point) => (point.value > (peak?.value ?? 0) ? point : peak),
+        null,
+      )
+    : null;
+  const currencyPieData = getPieChartData(analytics);
+  const accountPieData = getAccountPieChartData();
+  const pieChartData =
+    distributionMode === "account" ? accountPieData : currencyPieData;
   const additionalStats = getAdditionalStats(analytics);
 
   return (
@@ -240,7 +516,7 @@ export default function AccountAnalyticsLogs() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">Total Trades</span>
               <BarChart3 className="h-4 w-4 text-blue-400" />
@@ -249,19 +525,16 @@ export default function AccountAnalyticsLogs() {
               {formatAnalyticsNumber(analytics.summary.total_trades)}
             </p>
           </div>
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">Total Net USD</span>
               <DollarSign className="h-4 w-4 text-green-400" />
             </div>
             <p className="text-2xl font-medium text-white">
-              {formatAnalyticsCurrency(
-                analytics.summary.total_usd_amount,
-                "USD",
-              )}
+              {formatAnalyticsCurrency(analytics.summary.total_usd_amount, "USD")}
             </p>
           </div>
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">Total Net INR</span>
               <IndianRupee className="h-4 w-4 text-yellow-400" />
@@ -270,7 +543,7 @@ export default function AccountAnalyticsLogs() {
               {formatAnalyticsCurrency(analytics.summary.total_inr_amount)}
             </p>
           </div>
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-stone-400 text-xs">
                 Combined INR (All Trades)
@@ -283,73 +556,151 @@ export default function AccountAnalyticsLogs() {
           </div>
         </div>
 
+        {/* Lifetime Earnings */}
+        {lifetimeChart && (
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
+              <div>
+                <h2 className="text-lg font-medium text-white flex items-center gap-2">
+                  <Activity className="h-4 w-4 text-stone-400" />
+                  Lifetime Earnings
+                </h2>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  {lifetimeChart.firstLabel} – {lifetimeChart.lastLabel} ·{" "}
+                  {lifetimeChart.months}{" "}
+                  {lifetimeChart.months === 1 ? "month" : "months"} ·{" "}
+                  {lifetimeChart.trades}{" "}
+                  {lifetimeChart.trades === 1 ? "trade" : "trades"}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs text-stone-400">All time</p>
+                <p className="text-lg font-medium text-white">
+                  {formatAnalyticsCurrency(lifetimeChart.total)}
+                </p>
+              </div>
+            </div>
+
+            <SmoothAreaChart
+              data={lifetimeChart.series}
+              height={220}
+              minLabelWidth={48}
+              formatValue={(value) => formatAnalyticsCurrency(value)}
+              formatAxis={(value) => formatCompactCurrency(value)}
+              ariaLabel={`Lifetime earnings from ${lifetimeChart.firstLabel} to ${lifetimeChart.lastLabel}`}
+              emptyText="No trades logged yet"
+            />
+          </div>
+        )}
+
         {/* Currency Distribution and Trade Statistics */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
-            <h3 className="text-sm font-medium text-white mb-4 flex items-center gap-2">
-              <PieChartIcon className="h-4 w-4 text-stone-400" />
-              Currency Distribution (INR Value)
-            </h3>
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={pieChartData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                    stroke="none"
-                    strokeWidth={0}
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-sm font-medium text-white">
+                <PieChartIcon className="h-4 w-4 text-stone-400" />
+                {distributionMode === "account"
+                  ? "Account Distribution"
+                  : "Currency Distribution"}{" "}
+                (INR Value)
+              </h3>
+              <div className="glass-pill inline-flex items-center gap-0.5 rounded-xl border p-1">
+                {(
+                  [
+                    { mode: "currency", label: "Currency" },
+                    { mode: "account", label: "Account" },
+                  ] as const
+                ).map((option) => (
+                  <button
+                    key={option.mode}
+                    type="button"
+                    onClick={() => setDistributionMode(option.mode)}
+                    className={`cursor-pointer select-none rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                      distributionMode === option.mode
+                        ? "bg-stone-700 text-white"
+                        : "text-stone-400 hover:text-stone-200"
+                    }`}
                   >
-                    {pieChartData.map((entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={entry.color}
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {pieChartData.length === 0 ? (
+              <div className="flex h-64 items-center justify-center text-sm text-stone-500">
+                No data to plot yet.
+              </div>
+            ) : (
+              <>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={pieChartData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={60}
+                        outerRadius={80}
+                        paddingAngle={5}
+                        dataKey="value"
                         stroke="none"
+                        strokeWidth={0}
+                      >
+                        {pieChartData.map((entry, index) => (
+                          <Cell
+                            key={`cell-${index}`}
+                            fill={entry.color}
+                            stroke="none"
+                          />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        content={<AnalyticsTooltip />}
+                        isAnimationActive={false}
+                        animationDuration={0}
+                        offset={12}
+                        wrapperStyle={{
+                          outline: "none",
+                          pointerEvents: "none",
+                          zIndex: 40,
+                        }}
                       />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    content={<AnalyticsTooltip />}
-                    wrapperStyle={{ outline: "none" }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="flex justify-center gap-6 mt-4">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                <span className="text-xs text-stone-400">
-                  USD Converted: {pieChartData[0].percentage.toFixed(1)}%
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-                <span className="text-xs text-stone-400">
-                  Direct INR: {pieChartData[1].percentage.toFixed(1)}%
-                </span>
-              </div>
-            </div>
-            <div className="mt-4 pt-4 border-t border-stone-800">
-              <div className="flex justify-between text-xs">
-                <span className="text-stone-400">USD Converted to INR:</span>
-                <span className="text-green-400 font-medium">
-                  {formatAnalyticsCurrency(pieChartData[0].value)}
-                </span>
-              </div>
-              <div className="flex justify-between text-xs mt-2">
-                <span className="text-stone-400">Direct INR:</span>
-                <span className="text-amber-400 font-medium">
-                  {formatAnalyticsCurrency(pieChartData[1].value)}
-                </span>
-              </div>
-            </div>
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+                  {pieChartData.map((entry) => (
+                    <div key={entry.name} className="flex items-center gap-2">
+                      <div
+                        className="h-3 w-3 rounded-full"
+                        style={{ backgroundColor: entry.color }}
+                      />
+                      <span className="text-xs text-stone-400">
+                        {entry.label}: {entry.percentage.toFixed(1)}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 space-y-2 border-t border-stone-800 pt-4">
+                  {pieChartData.map((entry) => (
+                    <div
+                      key={entry.name}
+                      className="flex justify-between gap-3 text-xs"
+                    >
+                      <span className="truncate text-stone-400">
+                        {entry.label}:
+                      </span>
+                      <span className="font-medium text-stone-200">
+                        {formatAnalyticsCurrency(entry.value)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
             <h3 className="text-sm font-medium text-white mb-4 flex items-center gap-2">
               <Target className="h-4 w-4 text-stone-400" />
               Trade Performance Metrics
@@ -455,7 +806,7 @@ export default function AccountAnalyticsLogs() {
         </div>
 
         {/* Yearly Breakdown */}
-        <div className="bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
+        <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
             <h2 className="text-lg font-medium text-white flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-stone-400" />
@@ -477,73 +828,35 @@ export default function AccountAnalyticsLogs() {
           </div>
 
           {selectedYearData && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Trades
-                  </span>
-                  <span className="text-white font-medium">
-                    {selectedYearData.trade_count}
-                  </span>
+            <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 items-start">
+              <div className="xl:col-span-2 space-y-3">
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      Trades
+                    </span>
+                    <span className="text-white font-medium">
+                      {selectedYearData.trade_count}
+                    </span>
+                  </div>
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      USD Trades
+                    </span>
+                    <span className="text-green-400 font-medium">
+                      {selectedYearData.usd_trades_count}
+                    </span>
+                  </div>
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      INR Trades
+                    </span>
+                    <span className="text-amber-400 font-medium">
+                      {selectedYearData.inr_trades_count}
+                    </span>
+                  </div>
                 </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    USD Trades
-                  </span>
-                  <span className="text-green-400 font-medium">
-                    {selectedYearData.usd_trades_count}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    INR Trades
-                  </span>
-                  <span className="text-amber-400 font-medium">
-                    {selectedYearData.inr_trades_count}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    NET USD
-                  </span>
-                  <span className="text-white font-medium">
-                    {formatAnalyticsCurrency(
-                      selectedYearData.total_usd_amount,
-                      "USD",
-                    )}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Converted USD
-                  </span>
-                  <span className="text-white font-medium">
-                    {formatAnalyticsCurrency(
-                      selectedYearData.total_usd_converted_to_inr,
-                    )}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Direct INR
-                  </span>
-                  <span className="text-white font-medium">
-                    {formatAnalyticsCurrency(selectedYearData.total_inr_amount)}
-                  </span>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Combined INR (Total Value)
-                  </span>
-                  <span className="text-white font-medium text-lg">
-                    {formatAnalyticsCurrency(
-                      selectedYearData.total_combined_inr,
-                    )}
-                  </span>
-                </div>
+
                 <div className="bg-stone-900/50 rounded-lg p-3">
                   <span className="text-stone-400 text-xs block mb-1">
                     Average Trade Value (INR)
@@ -554,13 +867,88 @@ export default function AccountAnalyticsLogs() {
                     )}
                   </span>
                 </div>
+
+                <div className="bg-stone-900/50 rounded-lg p-3">
+                  <span className="text-stone-400 text-xs block mb-1">
+                    Combined INR (Total Value)
+                  </span>
+                  <span className="text-white font-medium text-lg">
+                    {formatAnalyticsCurrency(
+                      selectedYearData.total_combined_inr,
+                    )}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      NET USD
+                    </span>
+                    <span className="text-white font-medium">
+                      {formatAnalyticsCurrency(
+                        selectedYearData.total_usd_amount,
+                        "USD",
+                      )}
+                    </span>
+                  </div>
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      Converted USD
+                    </span>
+                    <span className="text-white font-medium">
+                      {formatAnalyticsCurrency(
+                        selectedYearData.total_usd_converted_to_inr,
+                      )}
+                    </span>
+                  </div>
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      Direct INR
+                    </span>
+                    <span className="text-white font-medium">
+                      {formatAnalyticsCurrency(
+                        selectedYearData.total_inr_amount,
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass xl:col-span-3 rounded-lg border border-stone-800 bg-black/20 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
+                  <div>
+                    <p className="text-xs text-stone-400">
+                      Monthly Income · {selectedYearData.year}
+                    </p>
+                    <p className="text-lg font-medium text-white">
+                      {formatAnalyticsCurrency(
+                        selectedYearData.total_combined_inr,
+                      )}
+                    </p>
+                  </div>
+                  {yearPeak && yearPeak.value > 0 && (
+                    <p className="text-xs text-stone-500">
+                      Peak: {yearPeak.title} ·{" "}
+                      {formatAnalyticsCurrency(yearPeak.value)}
+                    </p>
+                  )}
+                </div>
+
+                <SmoothAreaChart
+                  data={yearChartData}
+                  height={230}
+                  formatValue={(value) => formatAnalyticsCurrency(value)}
+                  formatAxis={(value) => formatCompactCurrency(value)}
+                  ariaLabel={`Monthly income for ${selectedYearData.year}`}
+                  emptyText="No trades logged this year"
+                />
               </div>
             </div>
           )}
         </div>
 
         {/* Monthly Breakdown */}
-        <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+        <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
             <h2 className="text-lg font-medium text-white flex items-center gap-2">
               <Calendar className="h-4 w-4 text-stone-400" />
@@ -583,151 +971,103 @@ export default function AccountAnalyticsLogs() {
 
           {selectedMonthData && (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Trades
-                  </span>
-                  <span className="text-white font-medium">
-                    {selectedMonthData.trade_count}
-                  </span>
+              <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 items-start">
+                <div className="xl:col-span-2 space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-stone-900/50 rounded-lg p-3">
+                      <span className="text-stone-400 text-xs block mb-1">
+                        Trades
+                      </span>
+                      <span className="text-white font-medium">
+                        {selectedMonthData.trade_count}
+                      </span>
+                    </div>
+                    <div className="bg-stone-900/50 rounded-lg p-3">
+                      <span className="text-stone-400 text-xs block mb-1">
+                        NET USD
+                      </span>
+                      <span className="text-white font-medium">
+                        {formatAnalyticsCurrency(
+                          selectedMonthData.total_usd_amount,
+                          "USD",
+                        )}
+                      </span>
+                    </div>
+                    <div className="bg-stone-900/50 rounded-lg p-3">
+                      <span className="text-stone-400 text-xs block mb-1">
+                        Converted USD
+                      </span>
+                      <span className="text-white font-medium">
+                        {formatAnalyticsCurrency(
+                          selectedMonthData.total_usd_converted_to_inr,
+                        )}
+                      </span>
+                    </div>
+                    <div className="bg-stone-900/50 rounded-lg p-3">
+                      <span className="text-stone-400 text-xs block mb-1">
+                        INR
+                      </span>
+                      <span className="text-white font-medium">
+                        {formatAnalyticsCurrency(
+                          selectedMonthData.total_inr_amount,
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="bg-stone-900/50 rounded-lg p-3">
+                    <span className="text-stone-400 text-xs block mb-1">
+                      Combined INR (Total Value)
+                    </span>
+                    <span className="text-white font-medium text-lg">
+                      {formatAnalyticsCurrency(
+                        selectedMonthData.total_combined_inr,
+                      )}
+                    </span>
+                  </div>
                 </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    NET USD
-                  </span>
-                  <span className="text-white font-medium">
-                    {formatAnalyticsCurrency(
-                      selectedMonthData.total_usd_amount,
-                      "USD",
+
+                <div className="glass xl:col-span-3 rounded-lg border border-stone-800 bg-black/20 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
+                    <div>
+                      <p className="text-xs text-stone-400">
+                        Daily Income · {selectedMonthData.month}{" "}
+                        {selectedMonthData.year}
+                      </p>
+                      <p className="text-lg font-medium text-white">
+                        {formatAnalyticsCurrency(
+                          selectedMonthData.total_combined_inr,
+                        )}
+                      </p>
+                    </div>
+                    {monthPeak && monthPeak.value > 0 && (
+                      <p className="text-xs text-stone-500">
+                        Peak: {monthPeak.title} ·{" "}
+                        {formatAnalyticsCurrency(monthPeak.value)}
+                      </p>
                     )}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Converted USD
-                  </span>
-                  <span className="text-white font-medium">
-                    {formatAnalyticsCurrency(
-                      selectedMonthData.total_usd_converted_to_inr,
-                    )}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3">
-                  <span className="text-stone-400 text-xs block mb-1">INR</span>
-                  <span className="text-white font-medium">
-                    {formatAnalyticsCurrency(
-                      selectedMonthData.total_inr_amount,
-                    )}
-                  </span>
-                </div>
-                <div className="bg-stone-900/50 rounded-lg p-3 col-span-2 sm:col-span-4">
-                  <span className="text-stone-400 text-xs block mb-1">
-                    Combined INR (Total Value)
-                  </span>
-                  <span className="text-white font-medium text-lg">
-                    {formatAnalyticsCurrency(
-                      selectedMonthData.total_combined_inr,
-                    )}
-                  </span>
+                  </div>
+
+                  {monthChart && (
+                    <SmoothAreaChart
+                      data={monthChart.series}
+                      height={230}
+                      futureFromIndex={monthChart.futureFromIndex ?? undefined}
+                      formatValue={(value) => formatAnalyticsCurrency(value)}
+                      formatAxis={(value) => formatCompactCurrency(value)}
+                      ariaLabel={`Daily income for ${selectedMonthData.month} ${selectedMonthData.year}`}
+                      emptyText="No trades logged this month"
+                    />
+                  )}
                 </div>
               </div>
 
               {viewMode === "detailed" && (
-                <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
-                  {selectedMonthData.trades.map((trade) => (
-                    <div
-                      key={trade.id}
-                      className="bg-stone-900/30 border border-stone-800 rounded-lg p-3 hover:border-stone-700 transition-colors"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-stone-500">
-                            {formatDateTime(trade.date)}
-                          </span>
-                          <span
-                            className={`text-xs px-2 py-0.5 rounded ${
-                              trade.currency === "usd"
-                                ? "bg-green-900/30 text-green-400"
-                                : "bg-amber-900/30 text-amber-400"
-                            }`}
-                          >
-                            {trade.currency.toUpperCase()}
-                          </span>
-                        </div>
-                        <span className="text-sm font-medium text-white">
-                          {formatAnalyticsCurrency(
-                            trade.net_amount,
-                            trade.currency === "usd" ? "USD" : "INR",
-                          )}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                        {trade.conversion_rate && (
-                          <div>
-                            <span className="text-stone-500">Rate:</span>
-                            <span className="ml-1 text-stone-300">
-                              {trade.conversion_rate}
-                            </span>
-                          </div>
-                        )}
-                        {trade.usd_converted_to_inr && (
-                          <div>
-                            <span className="text-stone-500">USD → INR:</span>
-                            <span className="ml-1 text-stone-300">
-                              {formatAnalyticsCurrency(
-                                trade.usd_converted_to_inr,
-                              )}
-                            </span>
-                          </div>
-                        )}
-                        {trade.traded_with && (
-                          <div>
-                            <span className="text-stone-500">With:</span>
-                            <span className="ml-1 text-stone-300">
-                              {trade.traded_with}
-                            </span>
-                          </div>
-                        )}
-                        {trade.rate && (
-                          <div>
-                            <span className="text-stone-500">Rate:</span>
-                            <span className="ml-1 text-stone-300">
-                              {trade.rate}
-                            </span>
-                          </div>
-                        )}
-                        {trade.sold_currencies != null && (
-                          <div>
-                            <span className="text-stone-500">Sold:</span>
-                            <span className="ml-1 text-stone-300">
-                              {formatCurrencyAmount(
-                                trade.sold_currencies,
-                                trade.bot_currency_name,
-                              )}
-                            </span>
-                          </div>
-                        )}
-                        {trade.transaction_id && (
-                          <div className="min-w-0">
-                            <span className="text-stone-500">Txn:</span>
-                            <span
-                              className="ml-1 inline-block max-w-48 truncate align-bottom font-mono text-stone-300"
-                              title={trade.transaction_id}
-                            >
-                              {trade.transaction_id}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      {trade.note && (
-                        <p className="text-xs text-stone-600 mt-2 italic">
-                          {trade.note}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                <DetailedTradeList
+                  trades={selectedMonthData.trades}
+                  formatCurrency={formatAnalyticsCurrency}
+                  formatNumber={formatAnalyticsNumber}
+                />
               )}
             </div>
           )}
@@ -739,9 +1079,10 @@ export default function AccountAnalyticsLogs() {
             <Info className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
             <p className="text-xs text-stone-400">
               <span className="text-blue-400 font-medium">Note:</span> This
-              analytics data only reflects cross-trades recorded for this
-              specific account. Ensure all trades are properly logged for
-              accurate tracking.
+              analytics data is based only on cross-trades recorded within this
+              platform. Any deals conducted outside the platform or not entered
+              into the system will not be reflected in these statistics. Please
+              ensure all your trades are properly logged for accurate tracking.
             </p>
           </div>
         </div>

@@ -82,7 +82,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before first paint to avoid a flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('gmp-theme')==='light'){document.documentElement.classList.add('light');document.documentElement.dataset.theme='light';}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="select-none">
         <LazyMotion features={domAnimation}>
           <SessionProviderNextAuth>

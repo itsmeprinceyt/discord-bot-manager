@@ -1,12 +1,31 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Theme
+   Default look = dark (unchanged palette).
+   html.light   = light theme, switched by the navbar toggle.
+   Only class names are re-mapped, no component is rebuilt.
+   ============================================================ */
+
 html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+}
+
+html.light {
+    color-scheme: light;
 }
 
 body {
     text-rendering: optimizeLegibility;
+    background-color: #000000;
+    color: #fafaf9;
+}
+
+html.light body {
+    background-color: #f5f4f1;
+    color: #1c1917;
 }
 
 @keyframes slideDown {
@@ -25,6 +44,427 @@ body {
     animation: slideDown 0.2s ease-out;
 }
 
+/* ============================================================
+   Glass surfaces
+   Soft blur and a thin edge highlight. No shadow, no animation.
+   Use these classes (or the constants in
+   (components)/UI/Glass.util.ts) instead of copying the rules.
+   ============================================================ */
+
+.glass {
+    background-color: rgb(255 255 255 / 0.03);
+    background-image: linear-gradient(160deg,
+            rgb(255 255 255 / 0.07),
+            rgb(255 255 255 / 0.015) 55%,
+            rgb(255 255 255 / 0.05));
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+    backdrop-filter: blur(18px) saturate(150%);
+}
+
+.glass-card {
+    background-color: rgb(255 255 255 / 0.04);
+    border-color: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-nav {
+    background-color: rgb(8 8 8 / 0.55);
+    border-color: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(20px) saturate(150%);
+}
+
+.glass-sidebar {
+    background-color: rgb(8 8 8 / 0.6);
+    border-color: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(20px) saturate(150%);
+}
+
+.glass-pill {
+    background-color: rgb(255 255 255 / 0.05);
+    border-color: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(12px) saturate(140%);
+}
+
+html.light .glass,
+html.light .glass-card {
+    background-color: rgb(255 255 255 / 0.55);
+    background-image: linear-gradient(160deg,
+            rgb(255 255 255 / 0.95),
+            rgb(255 255 255 / 0.5));
+    border-color: rgb(28 25 23 / 0.08);
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+html.light .glass-nav {
+    background-color: rgb(255 255 255 / 0.65);
+    border-color: rgb(28 25 23 / 0.1);
+}
+
+html.light .glass-sidebar {
+    background-color: rgb(255 255 255 / 0.6);
+    border-color: rgb(28 25 23 / 0.1);
+}
+
+html.light .glass-pill {
+    background-color: rgb(255 255 255 / 0.6);
+    border-color: rgb(28 25 23 / 0.1);
+}
+
+
+/* A backdrop-filter makes an element a backdrop root, so any tooltip
+   inside it can never blur what is behind the panel. Chart cards do not
+   need their own blur, so they opt out and the tooltip keeps its own. */
+.glass:has(.recharts-wrapper),
+.glass:has(.smooth-chart) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Menus and popover panels: a dense dark sheet so text behind the
+   panel never shows through, plus blur for the glass feel. */
+.glass-menu {
+    background-color: rgb(0 0 0 / 0.8);
+    background-image: none;
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+    -webkit-backdrop-filter: blur(32px) saturate(140%);
+    backdrop-filter: blur(32px) saturate(140%);
+}
+
+html.light .glass-menu {
+    background-color: rgb(255 255 255 / 0.88);
+    border-color: rgb(28 25 23 / 0.1);
+    box-shadow: 0 24px 48px -16px rgb(28 25 23 / 0.18);
+}
+
+/* Page backdrop. Was an inline style in PageWrapper. */
+.page-backdrop {
+    background: radial-gradient(125% 125% at 50% 10%, #000000 40%, #010133 100%);
+}
+
+html.light .page-backdrop {
+    background: radial-gradient(125% 125% at 50% 10%, #f8f7f4 40%, #e7e4f4 100%);
+}
+
+/* Full-page dark gradients (privacy policy, terms) must follow the
+   theme, otherwise dark text sits on a dark sheet in light mode. */
+html.light [class~="bg-linear-to-b"][class~="from-stone-950"],
+html.light [class~="bg-linear-to-t"][class~="from-stone-950"],
+html.light [class~="bg-linear-to-br"][class~="from-stone-950"] {
+    background-image: linear-gradient(to bottom, #f8f7f4, #ffffff);
+}
+
+/* Card and panel surfaces get a light glass blur everywhere,
+   without touching each component. Only bordered panels get it: a
+   full-screen overlay has no border, so it stays a plain dim sheet. */
+[class~="bg-black/90"][class~="border"],
+[class~="bg-black/95"][class~="border"],
+[class~="bg-black/70"][class~="border"],
+[class~="bg-black/50"][class~="border"],
+[class~="bg-black/40"][class~="border"],
+[class~="bg-black/30"][class~="border"],
+[class~="bg-black/20"][class~="border"],
+[class~="bg-black"][class~="border"],
+[class~="bg-stone-950"][class~="border"],
+[class~="bg-stone-900"][class~="border"],
+[class~="bg-stone-900/80"][class~="border"],
+[class~="bg-stone-900/70"][class~="border"],
+[class~="bg-stone-900/60"][class~="border"],
+[class~="bg-stone-900/50"][class~="border"],
+[class~="bg-stone-900/40"][class~="border"],
+[class~="bg-stone-900/30"][class~="border"] {
+    backdrop-filter: blur(14px) saturate(130%);
+}
+
+/* ============================================================
+   Light theme colour map
+   Attribute selectors keep the escaped Tailwind names readable
+   and match the exact class token only.
+   ============================================================ */
+
+/* Surfaces */
+html.light [class~="bg-black"] {
+    background-color: rgb(255 255 255 / 0.7);
+}
+
+html.light [class~="bg-black/90"],
+html.light [class~="bg-black/95"] {
+    background-color: rgb(255 255 255 / 0.92);
+}
+
+html.light [class~="bg-black/70"],
+html.light [class~="bg-black/50"] {
+    background-color: rgb(255 255 255 / 0.75);
+}
+
+html.light [class~="bg-black/40"],
+html.light [class~="bg-black/30"],
+html.light [class~="bg-black/20"] {
+    background-color: rgb(255 255 255 / 0.55);
+}
+
+html.light [class~="bg-stone-950"] {
+    background-color: #ffffff;
+}
+
+html.light [class~="bg-stone-900"],
+html.light [class~="bg-stone-900/80"],
+html.light [class~="bg-stone-900/70"],
+html.light [class~="bg-stone-900/60"],
+html.light [class~="bg-stone-900/50"],
+html.light [class~="bg-stone-900/40"],
+html.light [class~="bg-stone-900/30"],
+html.light [class~="bg-stone-900/20"] {
+    background-color: rgb(255 255 255 / 0.6);
+}
+
+html.light [class~="bg-stone-800"],
+html.light [class~="bg-stone-800/80"],
+html.light [class~="bg-stone-800/50"],
+html.light [class~="bg-stone-800/30"],
+html.light [class~="bg-stone-800/20"] {
+    background-color: rgb(28 25 23 / 0.06);
+}
+
+html.light [class~="bg-stone-700"],
+html.light [class~="bg-stone-700/50"] {
+    background-color: rgb(28 25 23 / 0.1);
+}
+
+html.light [class~="bg-stone-600"],
+html.light [class~="bg-stone-600/30"],
+html.light [class~="bg-stone-600/20"] {
+    background-color: rgb(28 25 23 / 0.16);
+}
+
+/* Text */
+html.light [class~="text-white"] {
+    color: #171412;
+}
+
+html.light [class~="text-stone-100"],
+html.light [class~="text-stone-200"] {
+    color: #292524;
+}
+
+html.light [class~="text-stone-300"] {
+    color: #44403c;
+}
+
+html.light [class~="text-stone-400"] {
+    color: #57534e;
+}
+
+html.light [class~="text-stone-500"] {
+    color: #78716c;
+}
+
+html.light [class~="text-stone-600"] {
+    color: #8f8982;
+}
+
+html.light [class~="text-stone-700"] {
+    color: #a8a29e;
+}
+
+html.light [class~="placeholder-stone-500"]::placeholder,
+html.light [class~="placeholder-stone-600"]::placeholder {
+    color: #a8a29e;
+}
+
+/* Accent text reads better a few steps darker on a light surface */
+html.light [class~="text-blue-400"] {
+    color: #1d4ed8;
+}
+
+html.light [class~="text-green-400"] {
+    color: #15803d;
+}
+
+html.light [class~="text-emerald-400"] {
+    color: #047857;
+}
+
+html.light [class~="text-amber-400"],
+html.light [class~="text-yellow-400"] {
+    color: #a16207;
+}
+
+/* Amber note panels: a solid light fill with dark text, so the note
+   stays readable on a white page. */
+html.light [class~="bg-amber-950/20"],
+html.light [class~="bg-amber-950/30"],
+html.light [class~="bg-amber-900/20"],
+html.light [class~="bg-amber-900/30"] {
+    background-color: #fef3c7;
+}
+
+html.light [class~="border-amber-900/40"],
+html.light [class~="border-amber-900/50"] {
+    border-color: rgb(180 83 9 / 0.35);
+}
+
+html.light [class~="text-amber-500"],
+html.light [class~="text-amber-500/90"] {
+    color: #78350f;
+}
+
+html.light [class~="text-orange-400"] {
+    color: #c2410c;
+}
+
+html.light [class~="text-red-400"] {
+    color: #b91c1c;
+}
+
+html.light [class~="text-red-300"],
+html.light [class~="text-red-200"] {
+    color: #b91c1c;
+}
+
+html.light [class~="text-purple-400"] {
+    color: #7e22ce;
+}
+
+html.light [class~="text-pink-400"] {
+    color: #be185d;
+}
+
+html.light [class~="text-cyan-400"] {
+    color: #0e7490;
+}
+
+/* Keep white text on solid coloured buttons and badges */
+html.light [class~="bg-blue-500"] [class~="text-white"],
+html.light [class~="bg-blue-600"] [class~="text-white"],
+html.light [class~="bg-blue-700"] [class~="text-white"],
+html.light [class~="bg-blue-800"] [class~="text-white"],
+html.light [class~="bg-blue-900"] [class~="text-white"],
+html.light [class~="bg-red-500"] [class~="text-white"],
+html.light [class~="bg-red-600"] [class~="text-white"],
+html.light [class~="bg-red-700"] [class~="text-white"],
+html.light [class~="bg-red-800"] [class~="text-white"],
+html.light [class~="bg-green-500"] [class~="text-white"],
+html.light [class~="bg-green-600"] [class~="text-white"],
+html.light [class~="bg-green-700"] [class~="text-white"],
+html.light [class~="bg-amber-500"] [class~="text-white"],
+html.light [class~="bg-amber-600"] [class~="text-white"],
+html.light [class~="bg-orange-500"] [class~="text-white"],
+html.light [class~="bg-purple-500"] [class~="text-white"],
+html.light [class~="bg-purple-600"] [class~="text-white"],
+html.light [class~="bg-stone-600"] [class~="text-white"],
+html.light [class~="bg-stone-700"] [class~="text-white"],
+html.light [class~="bg-blue-800"][class~="text-white"],
+html.light [class~="bg-blue-600"][class~="text-white"],
+html.light [class~="bg-blue-500"][class~="text-white"],
+html.light [class~="bg-blue-600"] [class~="text-white"],
+html.light [class~="bg-blue-500"] [class~="text-white"],
+html.light [class~="bg-red-800"][class~="text-white"],
+html.light [class~="bg-red-700"][class~="text-white"],
+html.light [class~="bg-green-600"][class~="text-white"],
+html.light [class~="bg-amber-500"][class~="text-white"],
+html.light [class~="bg-stone-600"][class~="text-white"],
+html.light [class~="bg-stone-700"][class~="text-white"],
+html.light [class~="bg-amber-500"][class~="text-white"],
+html.light [class~="bg-purple-500"][class~="text-white"],
+html.light [class~="bg-purple-600"][class~="text-white"],
+html.light [class~="bg-purple-700"][class~="text-white"],
+html.light [class~="bg-purple-600"] [class~="text-white"],
+html.light [class~="bg-blue-700"][class~="text-white"],
+html.light [class~="bg-blue-700"] [class~="text-white"],
+html.light [class~="bg-red-600"][class~="text-white"],
+html.light [class~="bg-red-600"] [class~="text-white"],
+html.light [class~="bg-green-500"][class~="text-white"],
+html.light [class~="bg-emerald-500"][class~="text-white"],
+html.light [class~="bg-emerald-600"][class~="text-white"],
+html.light [class~="bg-emerald-600"] [class~="text-white"],
+html.light [class~="bg-orange-600"][class~="text-white"],
+html.light [class~="bg-orange-600"] [class~="text-white"],
+html.light [class~="bg-amber-600"][class~="text-white"],
+html.light [class~="bg-amber-600"] [class~="text-white"],
+html.light [class~="bg-cyan-600"][class~="text-white"],
+html.light [class~="bg-pink-600"][class~="text-white"] {
+    color: #ffffff;
+}
+
+/* Borders */
+html.light [class~="border-stone-900"],
+html.light [class~="border-stone-800"],
+html.light [class~="border-stone-800/80"],
+html.light [class~="border-stone-800/70"],
+html.light [class~="border-stone-800/50"] {
+    border-color: rgb(28 25 23 / 0.1);
+}
+
+html.light [class~="border-stone-700"],
+html.light [class~="border-stone-700/60"],
+html.light [class~="border-stone-700/50"] {
+    border-color: rgb(28 25 23 / 0.16);
+}
+
+html.light [class~="border-stone-600"] {
+    border-color: rgb(28 25 23 / 0.24);
+}
+
+/* Divide utilities colour the children, so the light rule must
+   reach the children too, not the wrapper. */
+html.light [class~="divide-stone-800"] > :not(:last-child),
+html.light [class~="divide-stone-900"] > :not(:last-child) {
+    border-color: rgb(28 25 23 / 0.1);
+}
+
+/* Hover states */
+html.light [class~="hover:bg-stone-950"]:hover,
+html.light [class~="hover:bg-stone-900"]:hover,
+html.light [class~="hover:bg-stone-800"]:hover,
+html.light [class~="hover:bg-stone-800/80"]:hover,
+html.light [class~="hover:bg-stone-800/50"]:hover,
+html.light [class~="hover:bg-stone-800/30"]:hover {
+    background-color: rgb(28 25 23 / 0.08);
+}
+
+html.light [class~="hover:bg-blue-950"]:hover,
+html.light [class~="hover:bg-blue-900"]:hover {
+    background-color: rgb(30 64 175 / 0.1);
+}
+
+html.light [class~="hover:bg-red-950"]:hover,
+html.light [class~="hover:bg-red-900"]:hover {
+    background-color: rgb(153 27 27 / 0.1);
+}
+
+html.light [class~="hover:text-white"]:hover {
+    color: #171412;
+}
+
+html.light [class~="hover:text-stone-200"]:hover {
+    color: #292524;
+}
+
+html.light [class~="hover:border-stone-700"]:hover,
+html.light [class~="hover:border-stone-900"]:hover {
+    border-color: rgb(28 25 23 / 0.2);
+}
+
+/* Chart grid lines: dark strokes are too heavy on a light page */
+html.light .smooth-chart line[stroke="#292524"] {
+    stroke: #e7e5e4;
+}
+
+html.light .smooth-chart line[stroke="#3f3f46"] {
+    stroke: #d6d3d1;
+}
+
+html.light .smooth-chart line[stroke="#57534e"] {
+    stroke: #a8a29e;
+}
+
+html.light .smooth-chart circle[stroke="#0c0a09"] {
+    stroke: #ffffff;
+}
+
+/* Scrollbars */
 ::-webkit-scrollbar {
     width: 4px;
     height: 4px;
@@ -46,4 +486,160 @@ body {
 * {
     scrollbar-width: thin;
     scrollbar-color: #313131 #000000;
+}
+
+html.light ::-webkit-scrollbar-track {
+    background: #f5f4f1;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+}
+
+html.light * {
+    scrollbar-color: #d6d3d1 #f5f4f1;
+}
+
+/* ============================================================
+   Component skin
+   Styled through element names and existing class tokens, so no
+   page markup has to change. Form controls come last so they win
+   over the panel rule.
+   ============================================================ */
+
+/* Panels and cards: rounder corners and a thin inner highlight
+   in place of a heavy shadow. */
+[class~="bg-black/20"][class~="border"],
+[class~="bg-black/30"][class~="border"],
+[class~="bg-black/40"][class~="border"],
+[class~="bg-black/50"][class~="border"],
+[class~="bg-stone-900/30"][class~="border"],
+[class~="bg-stone-900/40"][class~="border"],
+[class~="bg-stone-900/50"][class~="border"],
+[class~="bg-stone-900/60"][class~="border"],
+[class~="bg-stone-950"][class~="border"] {
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* Tables: quiet header bar and a readable hover row. */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead {
+    background-color: rgb(255 255 255 / 0.04);
+}
+
+th {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #a8a29e;
+}
+
+tbody tr {
+    transition: background-color 150ms ease;
+}
+
+html.light thead {
+    background-color: rgb(28 25 23 / 0.04);
+}
+
+html.light th {
+    color: #57534e;
+}
+
+/* Form controls: soft glass fill, rounded corners, blue focus ring. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class~="bg-transparent"]),
+select:not([class~="bg-transparent"]),
+textarea:not([class~="bg-transparent"]) {
+    border-radius: 0.75rem;
+    background-color: rgb(255 255 255 / 0.04);
+    border-color: rgb(255 255 255 / 0.12);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class~="bg-transparent"]):hover,
+select:not([class~="bg-transparent"]):hover,
+textarea:not([class~="bg-transparent"]):hover {
+    border-color: rgb(255 255 255 / 0.22);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class~="bg-transparent"]):focus,
+select:not([class~="bg-transparent"]):focus,
+textarea:not([class~="bg-transparent"]):focus {
+    outline: none;
+    background-color: rgb(255 255 255 / 0.06);
+    border-color: rgb(96 165 250 / 0.8);
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 0.18);
+}
+
+html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class~="bg-transparent"]),
+html.light select:not([class~="bg-transparent"]),
+html.light textarea:not([class~="bg-transparent"]) {
+    background-color: #ffffff;
+    border-color: rgb(28 25 23 / 0.14);
+}
+
+html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class~="bg-transparent"]):hover,
+html.light select:not([class~="bg-transparent"]):hover,
+html.light textarea:not([class~="bg-transparent"]):hover {
+    border-color: rgb(28 25 23 / 0.26);
+}
+
+html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class~="bg-transparent"]):focus,
+html.light select:not([class~="bg-transparent"]):focus,
+html.light textarea:not([class~="bg-transparent"]):focus {
+    background-color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.16);
+}
+
+/* The bare `rounded` token (4px) looks dated next to the new panels.
+   Only the exact token matches, so pills and circles are untouched. */
+[class~="rounded"] {
+    border-radius: 0.6rem;
+}
+
+/* Buttons: the same glass light as the "Show per page" select,
+   laid over the solid fill so every coloured button matches. */
+button[class~="bg-blue-600"],
+a[class~="bg-blue-600"],
+button[class~="bg-red-600"],
+a[class~="bg-red-600"],
+button[class~="bg-emerald-600"],
+a[class~="bg-emerald-600"],
+button[class~="bg-green-600"],
+a[class~="bg-green-600"],
+button[class~="bg-purple-600"],
+a[class~="bg-purple-600"],
+button[class~="bg-amber-500"],
+a[class~="bg-amber-500"],
+button[class~="bg-orange-600"],
+a[class~="bg-orange-600"],
+button[class~="bg-stone-900"],
+a[class~="bg-stone-900"],
+button[class~="bg-stone-800"],
+a[class~="bg-stone-800"] {
+    background-image: linear-gradient(160deg,
+            rgb(255 255 255 / 0.18),
+            rgb(255 255 255 / 0.04) 55%,
+            rgb(255 255 255 / 0.1));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+/* Keyboard focus stays visible on clickable items. */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid rgb(96 165 250 / 0.7);
+    outline-offset: 2px;
+}
+
+::selection {
+    background-color: rgb(37 99 235 / 0.35);
 }
