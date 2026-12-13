@@ -938,8 +938,8 @@ export default function CrossTradeAddEditModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/90 border border-stone-800 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-6 border-b border-stone-800">
           <div className="flex items-center gap-3">
             <h2 className="text-xl font-medium text-white">
@@ -968,7 +968,7 @@ export default function CrossTradeAddEditModal({
               <select
                 value={accountId}
                 onChange={(e) => onAccountChange?.(e.target.value)}
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-pointer"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-pointer"
               >
                 {accounts.map((account) => (
                   <option key={account.id} value={account.id}>
@@ -1045,7 +1045,7 @@ export default function CrossTradeAddEditModal({
                 Select Bot <span className="text-red-400">*</span>
               </label>
               {loadingBots ? (
-                <div className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg flex items-center gap-2 text-stone-400">
+                <div className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg flex items-center gap-2 text-stone-400">
                   <Loader2 className="h-4 w-4 animate-spin shrink-0" />
                   <span className="text-sm">Loading bots...</span>
                 </div>
@@ -1054,7 +1054,7 @@ export default function CrossTradeAddEditModal({
                   name="selected_bot_id"
                   value={formData.selected_bot_id || ""}
                   onChange={handleInputChange}
-                  className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-pointer"
+                  className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-pointer"
                   required
                 >
                   <option value="" disabled>
@@ -1072,7 +1072,7 @@ export default function CrossTradeAddEditModal({
 
           {!isEditing && !loadingBots && resolvedBots.length > 0 && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-stone-900/50 border border-stone-700 rounded-lg">
+              <div className="glass flex items-center justify-between p-3 bg-stone-900/50 border border-stone-700 rounded-lg">
                 <div className="flex items-center gap-3">
                   <Wallet className="h-5 w-5 text-stone-400" />
                   <div>
@@ -1110,7 +1110,7 @@ export default function CrossTradeAddEditModal({
               </div>
 
               {showWalletDeduction && (
-                <div className="space-y-3 p-3 bg-stone-900/50 border border-stone-700 rounded-lg">
+                <div className="glass space-y-3 p-3 bg-stone-900/50 border border-stone-700 rounded-lg">
                   {loadingWalletInfo ? (
                     <div className="flex items-center gap-2 text-stone-400">
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -1139,7 +1139,7 @@ export default function CrossTradeAddEditModal({
                             type="text"
                             value={deductAmount}
                             onChange={handleDeductAmountChange}
-                            className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none"
+                            className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none"
                             placeholder="Enter amount"
                           />
                           <p className="text-xs text-stone-500">
@@ -1249,7 +1249,7 @@ export default function CrossTradeAddEditModal({
               Crosstrade Date <span className="text-red-400">*</span>
             </label>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+              <Calendar className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               <input
                 type="datetime-local"
                 name="crosstrade_date"
@@ -1283,7 +1283,7 @@ export default function CrossTradeAddEditModal({
                 value={formData.sold_currencies}
                 onChange={handleSoldCurrenciesChange}
                 placeholder="Currency amount sold"
-                className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none focus:border-blue-600"
+                className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none focus:border-blue-600"
               />
               <p className="text-xs text-stone-500">
                 Updates only this value — the wallet balance is not touched.
@@ -1300,7 +1300,7 @@ export default function CrossTradeAddEditModal({
               name="crosstrade_via"
               value={formData.crosstrade_via}
               onChange={handleInputChange}
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-pointer"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-pointer"
               required
             >
               {formData.currency === "inr" ? (
@@ -1328,7 +1328,7 @@ export default function CrossTradeAddEditModal({
               onChange={handleInputChange}
               maxLength={100}
               placeholder="Payment reference (optional)"
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none focus:border-blue-600"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none focus:border-blue-600"
             />
             <p className="text-xs text-stone-500">
               {formData.transaction_id.length}/100
@@ -1341,9 +1341,9 @@ export default function CrossTradeAddEditModal({
             </label>
             <div className="relative">
               {formData.currency === "inr" ? (
-                <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+                <IndianRupee className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               ) : (
-                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+                <DollarSign className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               )}
               <input
                 type="number"
@@ -1468,9 +1468,9 @@ export default function CrossTradeAddEditModal({
             </label>
             <div className="relative">
               {formData.currency === "inr" ? (
-                <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+                <IndianRupee className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               ) : (
-                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+                <DollarSign className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               )}
               <input
                 type="number"
@@ -1526,7 +1526,7 @@ export default function CrossTradeAddEditModal({
             )}
 
             {showBuyerIdSuggestion && (
-              <div className="mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
+              <div className="glass mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
                 <button
                   type="button"
                   onClick={() =>
@@ -1561,7 +1561,7 @@ export default function CrossTradeAddEditModal({
               value={formData.trade_with_name}
               onChange={handleInputChange}
               maxLength={50}
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-text"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none cursor-text"
               placeholder="Display name of the buyer (optional)"
             />
             {filteredBuyerNameSuggestions.length > 0 && (
@@ -1569,7 +1569,7 @@ export default function CrossTradeAddEditModal({
                 {filteredBuyerNameSuggestions.map((s) => (
                   <div
                     key={s.traded_with}
-                    className="flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
+                    className="glass flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
                   >
                     <button
                       type="button"
@@ -1724,7 +1724,7 @@ export default function CrossTradeAddEditModal({
               value={formData.note}
               onChange={handleInputChange}
               rows={3}
-              className="w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none resize-none"
+              className="glass w-full p-2.5 bg-stone-900/50 border border-stone-700 rounded-lg text-white focus:outline-none resize-none"
               placeholder="Additional notes about this trade"
             />
           </div>
@@ -1733,7 +1733,7 @@ export default function CrossTradeAddEditModal({
             <button
               type="button"
               onClick={onClose}
-              className={`flex-1 p-3 ${STONE_Button} text-stone-300 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
+              className={`flex-1 p-3 ${STONE_Button} text-stone-300 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
               disabled={loading}
             >
               Cancel

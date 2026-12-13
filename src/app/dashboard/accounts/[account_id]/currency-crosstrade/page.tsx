@@ -18,6 +18,7 @@ import {
   Calendar,
   Edit,
   CircleDashed,
+  AlertTriangle,
 } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -48,7 +49,10 @@ export default function CurrencyCrossTradeManager() {
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [trades, setTrades] = useState<CurrencyCrossTrade[]>([]);
   const [expandedTradeId, setExpandedTradeId] = useState<string | null>(null);
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [tradeToDelete, setTradeToDelete] = useState<CurrencyCrossTrade | null>(
+    null,
+  );
+  const [deleting, setDeleting] = useState<boolean>(false);
   const [isCurrencyTradeModalOpen, setIsCurrencyTradeModalOpen] =
     useState<boolean>(false);
   const [accountName, setAccountName] = useState<string>("");
@@ -98,19 +102,21 @@ export default function CurrencyCrossTradeManager() {
     fetchTrades();
   };
 
-  const handleDeleteTrade = async (crosstrade_id: string) => {
+  const confirmDeleteTrade = async () => {
+    if (!tradeToDelete) return;
+    setDeleting(true);
     try {
       const loadingToast = toast.loading("Deleting currency crosstrade...");
 
       const response = await axios.delete(
-        `/api/dashboard/account/${account_id}/currency-crosstrade/${crosstrade_id}`,
+        `/api/dashboard/account/${account_id}/currency-crosstrade/${tradeToDelete.id}`,
       );
 
       toast.dismiss(loadingToast);
 
       if (response.data.success) {
         toast.success("Currency crosstrade deleted successfully!");
-        setDeleteConfirmId(null);
+        setTradeToDelete(null);
 
         await fetchTrades();
       }
@@ -119,7 +125,9 @@ export default function CurrencyCrossTradeManager() {
       toast.error(
         getAxiosErrorMessage(error, "Failed to delete currency crosstrade"),
       );
-      setDeleteConfirmId(null);
+      setTradeToDelete(null);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -207,7 +215,7 @@ export default function CurrencyCrossTradeManager() {
         {/* Stats Summary */}
         {!loading && trades.length > 0 && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-6">
-            <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
+            <div className="glass bg-stone-900/50 border border-stone-800 rounded-lg p-4">
               <p className="text-stone-400 text-sm">Total Trades</p>
               <p className="text-2xl font-medium text-white">{trades.length}</p>
             </div>
@@ -232,7 +240,7 @@ export default function CurrencyCrossTradeManager() {
                 </p>
               </div>
             ) : (
-              <div className="bg-stone-950 border border-stone-800 rounded-xl overflow-hidden select-text">
+              <div className="glass bg-stone-950 border border-stone-800 rounded-xl overflow-hidden select-text">
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
@@ -398,7 +406,7 @@ export default function CurrencyCrossTradeManager() {
                                 <div className="p-6 border-t border-stone-800">
                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
                                     {/* Note */}
-                                    <div className="space-y-4 bg-black/20 p-3 rounded-lg border border-stone-800">
+                                    <div className="glass space-y-4 bg-black/20 p-3 rounded-lg border border-stone-800">
                                       <h4 className="text-sm font-medium text-stone-300">
                                         Note
                                       </h4>
@@ -477,36 +485,13 @@ export default function CurrencyCrossTradeManager() {
                                           Edit
                                         </button>
 
-                                        {deleteConfirmId === trade.id ? (
-                                          <div className="flex items-center gap-2">
-                                            <button
-                                              onClick={() =>
-                                                handleDeleteTrade(trade.id)
-                                              }
-                                              className={`px-3 py-1.5 ${RED_Button} text-white text-sm rounded transition-colors cursor-pointer flex items-center gap-2`}
-                                            >
-                                              Confirm Delete
-                                            </button>
-                                            <button
-                                              onClick={() =>
-                                                setDeleteConfirmId(null)
-                                              }
-                                              className={`px-3 py-1.5 ${STONE_Button} text-white text-sm rounded transition-colors cursor-pointer flex items-center gap-2`}
-                                            >
-                                              Cancel
-                                            </button>
-                                          </div>
-                                        ) : (
-                                          <button
-                                            onClick={() =>
-                                              setDeleteConfirmId(trade.id)
-                                            }
-                                            className={`px-3 py-1.5 ${RED_Button} text-white text-sm rounded transition-colors cursor-pointer flex items-center gap-2`}
-                                          >
-                                            <X className="h-3 w-3" />
-                                            Delete
-                                          </button>
-                                        )}
+                                        <button
+                                          onClick={() => setTradeToDelete(trade)}
+                                          className={`px-3 py-1.5 ${RED_Button} text-white text-sm rounded transition-colors cursor-pointer flex items-center gap-2`}
+                                        >
+                                          <X className="h-3 w-3" />
+                                          Delete
+                                        </button>
                                       </div>
                                     </div>
                                   </div>
@@ -524,6 +509,76 @@ export default function CurrencyCrossTradeManager() {
           </>
         )}
       </div>
+      {tradeToDelete && (
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-60">
+          <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-md w-full p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-red-900/20 rounded-lg">
+                  <AlertTriangle className="h-5 w-5 text-red-400" />
+                </div>
+                <h2 className="text-xl font-medium text-white">
+                  Delete Currency Cross Trade
+                </h2>
+              </div>
+              <button
+                onClick={() => setTradeToDelete(null)}
+                className="p-2 hover:bg-stone-900 rounded-lg transition-colors cursor-pointer"
+                disabled={deleting}
+              >
+                <X className="h-5 w-5 text-stone-400" />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div className="p-4 bg-red-900/10 border border-red-800/50 rounded-lg">
+                <p className="text-red-200 text-center font-medium">
+                  Are you sure you want to delete this currency cross trade?
+                </p>
+              </div>
+
+              <div className="p-4 bg-stone-900/30 rounded-lg">
+                <p className="text-stone-400 text-xs text-center mt-2">
+                  This action cannot be undone.
+                </p>
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setTradeToDelete(null)}
+                  disabled={deleting}
+                  className={`flex-1 p-3 ${STONE_Button} text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer`}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmDeleteTrade}
+                  disabled={deleting}
+                  className={`flex-1 p-3 ${
+                    deleting
+                      ? "bg-red-900/50 cursor-not-allowed"
+                      : `${RED_Button} cursor-pointer`
+                  } text-white rounded-lg font-medium flex items-center justify-center gap-2`}
+                >
+                  {deleting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Deleting...
+                    </>
+                  ) : (
+                    <>
+                      <X className="h-4 w-4" />
+                      Delete
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </PageWrapper>
   );
 }

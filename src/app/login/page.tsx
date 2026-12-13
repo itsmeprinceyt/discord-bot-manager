@@ -72,7 +72,7 @@ export default function LoginPage() {
   return (
     <PageWrapper>
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
+        <div className="glass max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-medium text-white mb-2">Login</h2>
             <p className="text-stone-400 text-sm">
@@ -101,7 +101,7 @@ export default function LoginPage() {
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  className="w-full p-3 bg-stone-900/50 border border-stone-700 rounded text-white placeholder-stone-500 focus:outline-none focus:border-blue-600"
+                  className="glass w-full p-3 bg-stone-900/50 border border-stone-700 rounded text-white placeholder-stone-500 focus:outline-none focus:border-blue-600"
                   placeholder="Email or username"
                 />
               </div>
@@ -113,7 +113,7 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full p-3 bg-stone-900/50 border border-stone-700 rounded text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 pr-10 cursor-text"
+                  className="glass w-full p-3 bg-stone-900/50 border border-stone-700 rounded text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 pr-10 cursor-text"
                   placeholder="Password"
                 />
                 <button

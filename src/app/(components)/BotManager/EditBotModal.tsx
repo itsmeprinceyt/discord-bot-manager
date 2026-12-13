@@ -27,7 +27,7 @@ interface BotEditFormValues {
 type FieldErrors = Partial<Record<keyof BotEditFormValues | "form", string>>;
 
 const FIELD_BASE =
-  "w-full p-3 bg-stone-900/50 border rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 ";
+  "glass w-full p-3 bg-stone-900/50 border rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 ";
 
 /**
  * @brief Edit popup for a bot card on /admin/bot-manager.
@@ -180,8 +180,8 @@ function BotEditForm({ bot, onClose, onSaved }: BotEditFormProps) {
     : `flex-1 p-3 ${BLUE_Button} text-white rounded-lg font-medium flex items-center justify-center gap-2 cursor-pointer`;
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/90 border border-stone-800 rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-3 border-b border-stone-800">
           <div className="flex items-center gap-2">

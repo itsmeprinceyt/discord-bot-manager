@@ -209,14 +209,14 @@ export default function BotSelectionPage() {
           </div>
 
           {/* Warning Banner */}
-          <div className="bg-yellow-900/20 border border-yellow-800 rounded-lg p-4 mb-6">
+          <div className="rounded-lg border border-amber-900/40 bg-amber-950/20 p-4 mb-6">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-yellow-400 shrink-0 mt-0.5" />
+              <AlertCircle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-medium text-yellow-300 mb-1">
+                <h3 className="text-sm font-medium text-amber-500 mb-1">
                   Important Notice
                 </h3>
-                <p className="text-yellow-400/80 text-sm">
+                <p className="text-amber-500/90 text-sm">
                   Be careful when selecting or removing bots. All data related
                   to the deselected bot (including transaction history, balance
                   logs, and trade data) for this account will be permanently
@@ -227,7 +227,7 @@ export default function BotSelectionPage() {
           </div>
 
           {/* Stats Card */}
-          <div className="bg-black/30 border border-stone-800 rounded-lg p-6 mb-8">
+          <div className="glass bg-black/30 border border-stone-800 rounded-lg p-6 mb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-lg bg-blue-600/20">
@@ -320,7 +320,7 @@ export default function BotSelectionPage() {
                   return (
                     <div
                       key={bot.id}
-                      className={`bg-stone-950 border rounded-xl p-5 transition-all duration-200 cursor-pointer hover:scale-[1.02] ${borderColor} ${bgColor}`}
+                      className={`glass bg-stone-950 border rounded-xl p-5 transition-all duration-200 cursor-pointer hover:scale-[1.02] ${borderColor} ${bgColor}`}
                       onClick={() => toggleBotSelection(bot.id)}
                     >
                       <div className="flex items-center justify-between mb-4">

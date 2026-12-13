@@ -118,9 +118,6 @@ Install dependencies
 npm install
 ```
 
-Set up environment variables
-Create a `.env` file in the root directory and setup using the `.env.sample`
-
 Start the development server
 
 ```bash

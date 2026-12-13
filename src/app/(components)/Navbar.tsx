@@ -2,8 +2,11 @@
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MyJWT } from "../../types/User/JWT.type";
+import ThemeToggle from "./ThemeToggle";
+import { GLASS_NAV } from "./UI/Glass.util";
 import {
   User,
   Settings,
@@ -21,6 +24,11 @@ export default function Navbar() {
   const { data: session, status } = useSession();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState<boolean>(false);
+  const [menuPos, setMenuPos] = useState<{ top: number; right: number } | null>(
+    null,
+  );
+  const profileBtnRef = useRef<HTMLButtonElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
 
   const isAuthenticated = !!session;
   const user = session?.user as MyJWT | undefined;
@@ -31,12 +39,45 @@ export default function Navbar() {
   };
 
   const toggleUserMenu = () => {
-    setIsUserMenuOpen(!isUserMenuOpen);
+    if (isUserMenuOpen) {
+      setIsUserMenuOpen(false);
+      return;
+    }
+    const rect = profileBtnRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setMenuPos({
+      top: rect.bottom + 8,
+      right: Math.max(8, window.innerWidth - rect.right),
+    });
+    setIsUserMenuOpen(true);
   };
+
+  // The menu is placed in the viewport, so a scroll or resize makes its
+  // position stale. Close it instead of tracking the avatar. A click
+  // anywhere outside the menu and the avatar also closes it.
+  useEffect(() => {
+    if (!isUserMenuOpen) return;
+    const close = () => setIsUserMenuOpen(false);
+    const onPointerDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (userMenuRef.current?.contains(target)) return;
+      if (profileBtnRef.current?.contains(target)) return;
+      setIsUserMenuOpen(false);
+    };
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    document.addEventListener("click", onPointerDown);
+    return () => {
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+      document.removeEventListener("click", onPointerDown);
+    };
+  }, [isUserMenuOpen]);
 
   if (status === "loading") {
     return (
-      <nav className="sticky top-0 z-50 border-b border-stone-800 bg-black backdrop-blur-sm">
+      <nav className={`sticky top-0 z-50 border-b ${GLASS_NAV}`}>
         <div className="mx-auto">
           <div className="flex justify-between items-center h-16">
             {/* Logo skeleton */}
@@ -70,7 +111,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-stone-800 bg-black backdrop-blur-sm">
+    <nav className={`sticky top-0 z-50 border-b ${GLASS_NAV}`}>
       <div className="mx-auto">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -91,10 +132,12 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop - User Profile Dropdown */}
-          <div className="hidden md:block">
+          {/* Desktop - Theme toggle + User Profile Dropdown */}
+          <div className="hidden md:flex items-center">
+            <ThemeToggle />
             <div className="relative px-4">
               <button
+                ref={profileBtnRef}
                 onClick={toggleUserMenu}
                 className="flex items-center space-x-2 rounded-full p-1 hover:bg-stone-950 transition-colors focus:outline-none cursor-pointer"
               >
@@ -112,114 +155,124 @@ export default function Navbar() {
               </button>
 
               {/* User Dropdown Menu */}
-              {isUserMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-stone-950 rounded-md shadow-lg border border-stone-800 z-50 mx-4">
-                  {isAuthenticated ? (
-                    <>
-                      {/* User Info */}
-                      <div className="px-4 py-3 border-b border-stone-800">
-                        <p className="text-sm font-medium text-white truncate select-text">
-                          @
-                          {user?.username ||
-                            user?.email?.split("@")[0] ||
-                            "User"}
-                        </p>
-                        <p className="text-xs text-stone-400 truncate select-text">
-                          {user?.email}
-                        </p>
-                        {isAdmin && (
-                          <div className="mt-2 flex items-center space-x-1">
-                            <Shield className="h-3 w-3 text-blue-400" />
-                            <span className="text-xs text-blue-400">Admin</span>
-                          </div>
-                        )}
-                      </div>
+              {isUserMenuOpen &&
+                menuPos &&
+                createPortal(
+                  <div
+                    ref={userMenuRef}
+                    style={{ top: menuPos.top, right: menuPos.right }}
+                    className="glass-menu fixed w-56 rounded-xl border z-60"
+                  >
+                    {isAuthenticated ? (
+                      <>
+                        {/* User Info */}
+                        <div className="px-4 py-3 border-b border-stone-800">
+                          <p className="text-sm font-medium text-white truncate select-text">
+                            @
+                            {user?.username ||
+                              user?.email?.split("@")[0] ||
+                              "User"}
+                          </p>
+                          <p className="text-xs text-stone-400 truncate select-text">
+                            {user?.email}
+                          </p>
+                          {isAdmin && (
+                            <div className="mt-2 flex items-center space-x-1">
+                              <Shield className="h-3 w-3 text-blue-400" />
+                              <span className="text-xs text-blue-400">
+                                Admin
+                              </span>
+                            </div>
+                          )}
+                        </div>
 
-                      {/* Dashboard/Admin Panel */}
-                      {isAdmin ? (
-                        <>
-                          <Link
-                            href={"/admin"}
-                            onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
-                          >
-                            <LayoutDashboard className="h-4 w-4 mr-3" />
-                            Admin
-                          </Link>
+                        {/* Dashboard/Admin Panel */}
+                        {isAdmin ? (
+                          <>
+                            <Link
+                              href={"/admin"}
+                              onClick={() => setIsUserMenuOpen(false)}
+                              className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
+                            >
+                              <LayoutDashboard className="h-4 w-4 mr-3" />
+                              Admin
+                            </Link>
+                            <Link
+                              href={"/dashboard"}
+                              onClick={() => setIsUserMenuOpen(false)}
+                              className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
+                            >
+                              <LayoutDashboard className="h-4 w-4 mr-3" />
+                              Dashboard
+                            </Link>
+                          </>
+                        ) : (
                           <Link
                             href={"/dashboard"}
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                            className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
                           >
                             <LayoutDashboard className="h-4 w-4 mr-3" />
                             Dashboard
                           </Link>
-                        </>
-                      ) : (
+                        )}
+
+                        {/* Settings */}
                         <Link
-                          href={"/dashboard"}
+                          href="/dashboard/settings"
                           onClick={() => setIsUserMenuOpen(false)}
-                          className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                          className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
                         >
-                          <LayoutDashboard className="h-4 w-4 mr-3" />
-                          Dashboard
+                          <Settings className="h-4 w-4 mr-3" />
+                          Settings
                         </Link>
-                      )}
 
-                      {/* Settings */}
-                      <Link
-                        href="/dashboard/settings"
-                        onClick={() => setIsUserMenuOpen(false)}
-                        className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
-                      >
-                        <Settings className="h-4 w-4 mr-3" />
-                        Settings
-                      </Link>
-
-                      {/* Sign Out */}
-                      <div className="border-t border-stone-800">
-                        <button
-                          onClick={async () => {
-                            setIsUserMenuOpen(false);
-                            await signOut({ callbackUrl: "/" });
-                          }}
-                          className="w-full flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors cursor-pointer"
+                        {/* Sign Out */}
+                        <div className="border-t border-stone-800">
+                          <button
+                            onClick={async () => {
+                              setIsUserMenuOpen(false);
+                              await signOut({ callbackUrl: "/" });
+                            }}
+                            className="w-full flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors cursor-pointer"
+                          >
+                            <LogOut className="h-4 w-4 mr-3" />
+                            Sign out
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        {/* Sign In */}
+                        <Link
+                          href="/login"
+                          onClick={() => setIsUserMenuOpen(false)}
+                          className="flex items-center px-4 py-3 text-sm text-stone-300 hover:text-white transition-colors border-b border-stone-800"
                         >
-                          <LogOut className="h-4 w-4 mr-3" />
-                          Sign out
-                        </button>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      {/* Sign In */}
-                      <Link
-                        href="/login"
-                        onClick={() => setIsUserMenuOpen(false)}
-                        className="flex items-center px-4 py-3 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors border-b border-stone-800"
-                      >
-                        <LogIn className="h-4 w-4 mr-3" />
-                        Sign In
-                      </Link>
+                          <LogIn className="h-4 w-4 mr-3" />
+                          Sign In
+                        </Link>
 
-                      {/* Register */}
-                      <Link
-                        href="/register"
-                        onClick={() => setIsUserMenuOpen(false)}
-                        className="flex items-center px-4 py-3 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
-                      >
-                        <UserPlus className="h-4 w-4 mr-3" />
-                        Create Account
-                      </Link>
-                    </>
-                  )}
-                </div>
-              )}
+                        {/* Register */}
+                        <Link
+                          href="/register"
+                          onClick={() => setIsUserMenuOpen(false)}
+                          className="flex items-center px-4 py-3 text-sm text-stone-300 hover:text-white transition-colors"
+                        >
+                          <UserPlus className="h-4 w-4 mr-3" />
+                          Create Account
+                        </Link>
+                      </>
+                    )}
+                  </div>,
+                  document.body,
+                )}
             </div>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden px-4">
+          <div className="md:hidden flex items-center gap-2 px-4">
+            <ThemeToggle />
             <button
               onClick={toggleMobileMenu}
               className="p-2 rounded-md text-stone-400 hover:text-white hover:bg-stone-800/50 transition-colors focus:outline-none cursor-pointer"
@@ -260,7 +313,7 @@ export default function Navbar() {
                     <Link
                       href={"/admin"}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                      className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
                     >
                       <LayoutDashboard className="h-4 w-4 mr-3" />
                       Admin
@@ -268,7 +321,7 @@ export default function Navbar() {
                     <Link
                       href={"/dashboard"}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                      className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
                     >
                       <LayoutDashboard className="h-4 w-4 mr-3" />
                       Dashboard
@@ -278,7 +331,7 @@ export default function Navbar() {
                   <Link
                     href={"/dashboard"}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                    className="flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors"
                   >
                     <LayoutDashboard className="h-4 w-4 mr-3" />
                     Dashboard
@@ -289,7 +342,7 @@ export default function Navbar() {
                 <Link
                   href="/settings"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center px-4 py-3 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                  className="flex items-center px-4 py-3 text-sm text-stone-300 hover:text-white transition-colors"
                 >
                   <Settings className="h-4 w-4 mr-3" />
                   Settings
@@ -302,7 +355,7 @@ export default function Navbar() {
                       setIsMobileMenuOpen(false);
                       await signOut({ callbackUrl: "/" });
                     }}
-                    className="w-full flex items-center px-4 py-2 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors cursor-pointer"
+                    className="w-full flex items-center px-4 py-2 text-sm text-stone-300 hover:text-white transition-colors cursor-pointer"
                   >
                     <LogOut className="h-4 w-4 mr-3" />
                     Sign out
@@ -315,7 +368,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center px-4 py-3 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                  className="flex items-center px-4 py-3 text-sm text-stone-300 hover:text-white transition-colors"
                 >
                   <LogIn className="h-4 w-4 mr-3" />
                   Sign In
@@ -325,7 +378,7 @@ export default function Navbar() {
                 <Link
                   href="/register"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center px-4 py-3 text-sm text-stone-300 hover:bg-stone-800 hover:text-white transition-colors"
+                  className="flex items-center px-4 py-3 text-sm text-stone-300 hover:text-white transition-colors"
                 >
                   <UserPlus className="h-4 w-4 mr-3" />
                   Create Account
@@ -335,14 +388,6 @@ export default function Navbar() {
           </div>
         )}
       </div>
-
-      {/* Close dropdown when clicking outside */}
-      {isUserMenuOpen && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => setIsUserMenuOpen(false)}
-        />
-      )}
     </nav>
   );
 }

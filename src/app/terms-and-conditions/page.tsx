@@ -31,7 +31,7 @@ export default function TermsAndConditions() {
           {/* Terms Grid */}
           <div className="space-y-6">
             {/* Section 1 */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   1
@@ -47,7 +47,7 @@ export default function TermsAndConditions() {
             </div>
 
             {/* Section 2 */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   2
@@ -104,7 +104,7 @@ export default function TermsAndConditions() {
             </div>
 
             {/* Section 3 */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   3
@@ -139,7 +139,7 @@ export default function TermsAndConditions() {
 
             {/* Section 4 & 5 Combined */}
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     4
@@ -154,7 +154,7 @@ export default function TermsAndConditions() {
                 </p>
               </div>
 
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     5
@@ -171,7 +171,7 @@ export default function TermsAndConditions() {
 
             {/* Section 6 & 7 Combined */}
             <div className="grid gap-6">
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     6
@@ -188,7 +188,7 @@ export default function TermsAndConditions() {
 
             {/* Section 8 & 9 Combined */}
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     7
@@ -202,7 +202,7 @@ export default function TermsAndConditions() {
                 </p>
               </div>
 
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     8

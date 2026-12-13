@@ -104,7 +104,7 @@ export default function AdminDashboard() {
             <p className="text-red-400">Error: {error}</p>
             <button
               onClick={fetchDashboardData}
-              className="mt-2 px-4 py-2 bg-red-800 hover:bg-red-700 rounded text-sm transition-colors"
+              className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500/40 rounded text-sm transition-colors"
             >
               Retry
             </button>
@@ -116,7 +116,7 @@ export default function AdminDashboard() {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {/* Total Users Card */}
-              <div className="bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/30 border border-stone-800 rounded-lg p-6 hover:border-stone-700 transition-colors">
                 <div className="flex items-start justify-between mb-4">
                   <div className="p-2 rounded-lg bg-blue-600/20">
                     <Users className="text-blue-400 h-5 w-5" />
@@ -130,7 +130,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Recent Activity */}
-            <div className="bg-black/30 border border-stone-800 rounded-lg p-4 sm:p-6 select-text">
+            <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4 sm:p-6 select-text">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
                 <h2 className="text-lg sm:text-xl font-medium text-white">
                   Recent Activity
@@ -151,7 +151,7 @@ export default function AdminDashboard() {
                     return (
                       <div
                         key={log.id}
-                        className="flex items-center justify-between p-3 sm:p-4 bg-stone-900/30 rounded border border-stone-800 hover:border-stone-700 transition-colors"
+                        className="glass flex items-center justify-between p-3 sm:p-4 bg-stone-900/30 rounded border border-stone-800 hover:border-stone-700 transition-colors"
                       >
                         <div className="flex items-start space-x-3 w-full">
                           <div

@@ -26,7 +26,7 @@ import type {
 type LookupState = "idle" | "loading" | "not_found" | "error" | "found";
 
 const INPUT_BASE =
-  "w-full p-3 bg-black/30 border rounded-lg text-white placeholder-stone-600 focus:outline-none transition-colors";
+  "glass w-full p-3 bg-black/30 border rounded-lg text-white placeholder-stone-600 focus:outline-none transition-colors";
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState<string>("");
@@ -164,7 +164,7 @@ export default function ResetPasswordPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="w-full bg-stone-900/40 border border-stone-800 rounded-lg overflow-hidden"
+          className="glass w-full bg-stone-900/40 border border-stone-800 rounded-lg overflow-hidden"
         >
           {/* Step 1: find the user */}
           <div className="p-6">
@@ -227,7 +227,7 @@ export default function ResetPasswordPage() {
             </div>
 
             {user && (
-              <div className="mt-4 rounded-lg border border-stone-800 bg-black/30 p-4">
+              <div className="glass mt-4 rounded-lg border border-stone-800 bg-black/30 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-full border border-blue-800/50 bg-blue-600/20 font-medium uppercase text-blue-400">
@@ -239,19 +239,19 @@ export default function ResetPasswordPage() {
                           @{user.username}
                         </h3>
 
-                        {user.is_admin && (
+                        {user.is_admin ? (
                           <span className="flex items-center gap-1 rounded border border-blue-800/50 bg-blue-600/20 px-1.5 py-0.5 text-[10px] font-medium text-blue-400">
                             <ShieldCheck className="h-3 w-3" />
                             Admin
                           </span>
-                        )}
+                        ) : null}
 
-                        {user.is_banned && (
+                        {user.is_banned ? (
                           <span className="flex items-center gap-1 rounded border border-red-900/50 bg-red-950/30 px-1.5 py-0.5 text-[10px] font-medium text-red-400">
                             <Ban className="h-3 w-3" />
                             Banned
                           </span>
-                        )}
+                        ) : null}
                       </div>
                       <p className="mt-0.5 flex items-center gap-1 text-xs text-stone-500">
                         <Mail className="h-3 w-3" />
@@ -269,16 +269,16 @@ export default function ResetPasswordPage() {
                 </div>
 
                 <p className="mt-3 font-mono text-[11px] text-stone-600">
-                  ID {user.id}
+                  USER ID: #{user.id}
                 </p>
 
-                {user.is_self && (
+                                {user.is_self ? (
                   <p className="mt-3 flex items-start gap-1.5 text-xs text-blue-400/90">
                     <Info className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                     This is your own account. You stay signed in on this
                     device; your other sessions will be signed out.
                   </p>
-                )}
+                ) : null}
               </div>
             )}
           </div>
@@ -352,7 +352,7 @@ export default function ResetPasswordPage() {
                   "w-full sm:w-auto sm:min-w-56 flex items-center justify-center gap-2 rounded-lg p-3 text-sm font-medium transition-all " +
                   (!canSubmit || submitting
                     ? "bg-stone-800 text-stone-500 cursor-not-allowed"
-                    : "bg-blue-600 hover:bg-blue-700 text-white cursor-pointer")
+                    : "bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white cursor-pointer")
                 }
               >
                 {submitting ? (

@@ -39,9 +39,9 @@ export default function ChoosePage() {
     return (
       <PageWrapper>
         <div className="min-h-screen flex items-center justify-center px-4">
-          <div className="max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
+          <div className="glass max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
             <div className="text-center">
-              <Loader2 className="h-12 w-12 text-blue-500 animate-spin mx-auto mb-4" />
+              <Loader2 className="h-12 w-12 text-blue-400 animate-spin mx-auto mb-4" />
               <h2 className="text-2xl font-medium text-white mb-2">
                 Authenticating
               </h2>
@@ -65,9 +65,9 @@ export default function ChoosePage() {
     return (
       <PageWrapper>
         <div className="min-h-screen flex items-center justify-center px-4">
-          <div className="max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
+          <div className="glass max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
             <div className="text-center">
-              <Loader2 className="h-12 w-12 text-blue-500 animate-spin mx-auto mb-4" />
+              <Loader2 className="h-12 w-12 text-blue-400 animate-spin mx-auto mb-4" />
               <h2 className="text-2xl font-medium text-white mb-2">
                 Authenticating
               </h2>
@@ -89,11 +89,11 @@ export default function ChoosePage() {
   return (
     <PageWrapper>
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
+        <div className="glass max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
               <div className="p-3 bg-blue-600/20 rounded-full">
-                <Shield className="h-8 w-8 text-blue-500" />
+                <Shield className="h-8 w-8 text-blue-400" />
               </div>
             </div>
             <h2 className="text-2xl font-medium text-white mb-2">
@@ -108,19 +108,19 @@ export default function ChoosePage() {
             <button
               onClick={() => handleRoleSelection("admin")}
               disabled={redirecting}
-              className={`w-full p-4 bg-blue-900 hover:bg-blue-950 border border-blue-800 hover:border-blue-900 rounded-lg text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer group ${
+              className={`w-full p-4 bg-blue-600 hover:bg-blue-500 border border-blue-500/40 hover:border-blue-400/50 rounded-lg text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer group ${
                 selectedRole === "admin"
                   ? "ring-2 ring-blue-500 bg-blue-600/30"
                   : ""
               }`}
             >
               <div className="flex items-center space-x-4">
-                <div className="p-2 bg-blue-800 rounded-lg group-hover:bg-blue-900 transition-all">
-                  <Shield className="h-6 w-6 text-blue-400" />
+                <div className="p-2 bg-white/20 rounded-lg group-hover:bg-white/25 transition-all">
+                  <Shield className="h-6 w-6 text-white" />
                 </div>
                 <div className="flex-1 text-left">
                   <span className="text-lg font-medium block">Admin Panel</span>
-                  <span className="text-sm text-stone-400">
+                  <span className="text-sm text-blue-100">
                     Manage users, games, and system settings
                   </span>
                 </div>
@@ -137,12 +137,12 @@ export default function ChoosePage() {
               }`}
             >
               <div className="flex items-center space-x-4">
-                <div className="p-2 bg-stone-800 rounded-lg group-hover:bg-stone-900 transition-all">
-                  <User className="h-6 w-6 text-stone-400" />
+                <div className="p-2 bg-stone-800 rounded-lg group-hover:bg-stone-700 transition-all">
+                  <User className="h-6 w-6 text-stone-200" />
                 </div>
                 <div className="flex-1 text-left">
                   <span className="text-lg font-medium block">Dashboard</span>
-                  <span className="text-sm text-stone-400">
+                  <span className="text-sm text-stone-300">
                     Continue to your regular dashboard
                   </span>
                 </div>

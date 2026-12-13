@@ -191,7 +191,7 @@ export default function SettingsPage() {
         <div className="space-y-4">
           {/* Change password form */}
           <section>
-            <div className="bg-stone-900/40 border border-stone-800 rounded-lg overflow-hidden">
+            <div className="glass bg-stone-900/40 border border-stone-800 rounded-lg overflow-hidden">
               {/* Section Header */}
               <div className="p-6 border-b border-stone-800">
                 <div className="flex items-center gap-3">
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                       name="currentPassword"
                       value={formData.currentPassword}
                       onChange={handleInputChange}
-                      className="w-full p-3 pr-10 bg-black/30 border border-stone-700 rounded-lg text-white placeholder-stone-600 focus:outline-none focus:border-blue-600 transition-colors"
+                      className="glass w-full p-3 pr-10 bg-black/30 border border-stone-700 rounded-lg text-white placeholder-stone-600 focus:outline-none focus:border-blue-600 transition-colors"
                       placeholder="Enter your current password"
                     />
                     <button
@@ -252,7 +252,7 @@ export default function SettingsPage() {
                       value={formData.newPassword}
                       onChange={handleInputChange}
                       className={
-                        "w-full p-3 pr-10 bg-black/30 border rounded-lg text-white placeholder-stone-600 focus:outline-none transition-colors " +
+                        "glass w-full p-3 pr-10 bg-black/30 border rounded-lg text-white placeholder-stone-600 focus:outline-none transition-colors " +
                         (passwordError
                           ? "border-red-600 focus:border-red-600"
                           : "border-stone-700 focus:border-blue-600")
@@ -290,7 +290,7 @@ export default function SettingsPage() {
                       value={formData.confirmPassword}
                       onChange={handleInputChange}
                       className={
-                        "w-full p-3 pr-10 bg-black/30 border rounded-lg text-white placeholder-stone-600 focus:outline-none transition-colors " +
+                        "glass w-full p-3 pr-10 bg-black/30 border rounded-lg text-white placeholder-stone-600 focus:outline-none transition-colors " +
                         (confirmPasswordError
                           ? "border-red-600 focus:border-red-600"
                           : formData.confirmPassword.length > 0 &&
@@ -344,7 +344,7 @@ export default function SettingsPage() {
                       "w-full sm:w-auto sm:min-w-56 flex items-center justify-center gap-2 p-3 rounded-lg text-sm font-medium transition-all cursor-pointer " +
                       (loading || !isFormValid()
                         ? "bg-stone-800 text-stone-500 cursor-not-allowed"
-                        : "bg-blue-600 hover:bg-blue-700 text-white")
+                        : "bg-blue-600 hover:bg-blue-500 border border-blue-500/40 text-white")
                     }
                   >
                     {loading ? (
@@ -366,7 +366,7 @@ export default function SettingsPage() {
 
           {/* Password rules */}
           <aside className="space-y-4">
-            <div className="bg-stone-900/40 border border-stone-800 rounded-lg p-5">
+            <div className="glass bg-stone-900/40 border border-stone-800 rounded-lg p-5">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-blue-600/10">
                   <ShieldCheck className="h-5 w-5 text-blue-400" />

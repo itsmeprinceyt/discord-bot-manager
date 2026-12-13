@@ -384,7 +384,7 @@ export default function RegisterPage() {
   return (
     <PageWrapper>
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
+        <div className="glass max-w-md w-full p-8 bg-black/30 border border-stone-800 rounded-lg">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-medium text-white mb-2">
               Register Now
@@ -548,7 +548,7 @@ export default function RegisterPage() {
 
             {/* Password Requirements Checklist */}
             {password.length > 0 && (
-              <div className="mt-2 p-4 bg-stone-900/30 border border-stone-800 rounded-lg">
+              <div className="glass mt-2 p-4 bg-stone-900/30 border border-stone-800 rounded-lg">
                 <p className="text-xs text-stone-400 mb-3">
                   Password requirements:
                 </p>

@@ -5,7 +5,7 @@ const AnalyticsTooltip: React.FC<TooltipProps> = ({ active, payload }) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="bg-stone-900 border border-stone-700 rounded-lg p-3 shadow-xl">
+      <div className="glass-menu rounded-lg border p-3">
         <p className="text-white text-sm font-medium mb-1">{data.name}</p>
         <p className="text-stone-300 text-xs">
           Amount: {data.currency === "USD" ? "$" : "₹"}

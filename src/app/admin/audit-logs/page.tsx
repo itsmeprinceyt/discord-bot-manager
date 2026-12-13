@@ -341,7 +341,7 @@ export default function AuditLogsPage() {
         <div className="mb-6 space-y-3">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+              <Search className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
               <input
                 type="text"
                 placeholder="Search @username, email, action or user ID..."
@@ -353,7 +353,7 @@ export default function AuditLogsPage() {
                     searchNow();
                   }
                 }}
-                className="w-full pl-10 pr-10 py-2 bg-black/30 border border-stone-800 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-stone-600 transition-colors"
+                className="glass w-full pl-10 pr-10 py-2 bg-black/30 border border-stone-800 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-stone-600 transition-colors"
               />
               {filters.q && (
                 <button
@@ -397,7 +397,7 @@ export default function AuditLogsPage() {
               {activeChips.map((chip) => (
                 <span
                   key={chip.key}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-900/60 px-3 py-1 text-xs text-stone-300"
+                  className="glass inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-900/60 px-3 py-1 text-xs text-stone-300"
                 >
                   <span className="text-stone-500">{chip.label}:</span>
                   <span className="max-w-64 truncate">{chip.value}</span>
@@ -421,7 +421,7 @@ export default function AuditLogsPage() {
           )}
 
           {showFilters && (
-            <div className="bg-black/30 border border-stone-800 rounded-lg p-4">
+            <div className="glass bg-black/30 border border-stone-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-white font-medium">Advanced Filters</h3>
                 <button
@@ -442,7 +442,7 @@ export default function AuditLogsPage() {
                     onChange={(e) =>
                       handleFilterChange("action", e.target.value)
                     }
-                    className="w-full px-3 py-2 bg-black/30 border border-stone-800 rounded-lg text-white focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
+                    className="glass w-full px-3 py-2 bg-black/30 border border-stone-800 rounded-lg text-white focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
                   >
                     {ACTION_TYPES.map((action) => (
                       <option key={action.value} value={action.value}>
@@ -456,14 +456,14 @@ export default function AuditLogsPage() {
                     From Date
                   </label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+                    <Calendar className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
                     <input
                       type="date"
                       value={filters.fromDate}
                       onChange={(e) =>
                         handleFilterChange("fromDate", e.target.value)
                       }
-                      className="w-full pl-10 pr-4 py-2 bg-black/30 border border-stone-800 rounded-lg text-white focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
+                      className="glass w-full pl-10 pr-4 py-2 bg-black/30 border border-stone-800 rounded-lg text-white focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
                     />
                   </div>
                 </div>
@@ -472,14 +472,14 @@ export default function AuditLogsPage() {
                     To Date
                   </label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
+                    <Calendar className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
                     <input
                       type="date"
                       value={filters.toDate}
                       onChange={(e) =>
                         handleFilterChange("toDate", e.target.value)
                       }
-                      className="w-full pl-10 pr-4 py-2 bg-black/30 border border-stone-800 rounded-lg text-white focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
+                      className="glass w-full pl-10 pr-4 py-2 bg-black/30 border border-stone-800 rounded-lg text-white focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
                     />
                   </div>
                 </div>
@@ -497,7 +497,7 @@ export default function AuditLogsPage() {
             <select
               value={pagination.items_per_page}
               onChange={handleItemsPerPageChange}
-              className="px-3 py-1 bg-black/30 border border-stone-800 rounded-lg text-white text-sm focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
+              className="glass px-3 py-1 bg-black/30 border border-stone-800 rounded-lg text-white text-sm focus:outline-none focus:border-stone-600 transition-colors cursor-pointer"
             >
               {ITEMS_PER_PAGE_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -515,7 +515,7 @@ export default function AuditLogsPage() {
             <p className="text-red-400">Error: {error}</p>
             <button
               onClick={() => fetchLogs(pagination.current_page)}
-              className="mt-2 px-4 py-2 bg-red-800 hover:bg-red-700 rounded text-sm transition-colors"
+              className="mt-2 px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500/40 rounded text-sm transition-colors"
             >
               Retry
             </button>
@@ -524,7 +524,7 @@ export default function AuditLogsPage() {
 
         {!loading && !error && (
           <>
-            <div className="bg-black/30 border border-stone-800 rounded-lg overflow-hidden">
+            <div className="glass bg-black/30 border border-stone-800 rounded-lg overflow-hidden">
               {logs.length === 0 ? (
                 <div className="text-center py-12 text-stone-500 text-sm sm:text-base">
                   {activeFilterCount > 0 ? (
@@ -640,7 +640,7 @@ export default function AuditLogsPage() {
                                   className="mt-3 overflow-hidden transition-all duration-300 ease-in-out select-text cursor-text"
                                   onClick={(e) => e.stopPropagation()}
                                 >
-                                  <div className="p-3 bg-stone-900/50 rounded border border-stone-800 animate-slideDown">
+                                  <div className="glass p-3 bg-stone-900/50 rounded border border-stone-800 animate-slideDown">
                                     <h4 className="text-xs font-medium text-stone-400 mb-2">
                                       Meta Data
                                     </h4>

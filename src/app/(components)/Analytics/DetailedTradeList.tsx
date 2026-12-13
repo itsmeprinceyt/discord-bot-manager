@@ -117,7 +117,7 @@ function TradeRow({
   const showNet = trade.net_amount !== trade.amount_received;
 
   return (
-    <li className="rounded-lg border border-stone-800 bg-stone-900/30 p-3 transition-colors hover:border-stone-700">
+    <li className="glass rounded-lg border border-stone-800 bg-stone-900/30 p-3 transition-colors hover:border-stone-700">
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] text-stone-500">{time}</span>
@@ -127,12 +127,12 @@ function TradeRow({
             {currencyLabel}
           </span>
           {via && (
-            <span className="rounded-md border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-stone-400">
+            <span className="glass rounded-md border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-stone-400">
               {via}
             </span>
           )}
           {trade.bot_account_name && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-stone-300">
+            <span className="glass inline-flex items-center gap-1 rounded-md border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-stone-300">
               <Wallet className="h-2.5 w-2.5 text-stone-500" />
               {trade.bot_account_name}
             </span>
@@ -210,7 +210,7 @@ function TradeRow({
             target="_blank"
             rel="noopener noreferrer"
             title="Open trade link"
-            className="inline-flex items-center gap-1 rounded border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-blue-400 transition-colors hover:border-blue-800 hover:text-blue-300"
+            className="glass inline-flex items-center gap-1 rounded border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-blue-400 transition-colors hover:border-blue-800 hover:text-blue-300"
           >
             <ExternalLink className="h-3 w-3" />
             Trade Link
@@ -246,7 +246,9 @@ export default function DetailedTradeList({
   }
 
   return (
-    <div className="max-h-96 space-y-4 overflow-y-auto pr-2">
+    // Tall enough for about 10 trades before the list starts to scroll.
+    // The box only takes the height it needs, so a short list adds no gap.
+    <div className="max-h-[100rem] space-y-4 overflow-y-auto pr-2">
       {groups.map((group) => (
         <section key={group.key} className="space-y-2">
           <div className="flex items-center justify-between gap-2 border-b border-stone-800 pb-2">

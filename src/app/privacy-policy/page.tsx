@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
           {/* Privacy Grid */}
           <div className="space-y-6">
             {/* Section 1 - Information We Collect */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   1
@@ -116,7 +116,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Section 2 - How We Use Your Information */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   2
@@ -153,7 +153,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Section 3 - What We DON'T Collect */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   3
@@ -189,7 +189,7 @@ export default function PrivacyPolicy() {
 
             {/* Section 4 - Data Protection */}
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     4
@@ -204,7 +204,7 @@ export default function PrivacyPolicy() {
                 </p>
               </div>
 
-              <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+              <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
                 <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                     5
@@ -221,7 +221,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Section 6 - Your Rights */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   6
@@ -248,7 +248,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Section 7 - Third Parties */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   7
@@ -264,7 +264,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Section 8 - Changes to Policy */}
-            <div className="bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
+            <div className="glass bg-black/40 border border-stone-800 rounded-xl p-6 hover:border-stone-700 transition-colors">
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
                   8

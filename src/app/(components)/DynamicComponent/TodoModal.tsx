@@ -89,8 +89,8 @@ export default function TodoModal({
   if (!isOpen || !account_id) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-50">
-      <div className="bg-black/90 border border-stone-800 rounded-xl max-w-2xl w-full max-h-[80vh] overflow-hidden flex flex-col">
+    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+      <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-2xl w-full max-h-[80vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-stone-800">
           <div className="flex items-center gap-3">
@@ -133,7 +133,7 @@ export default function TodoModal({
                       setTodo(e.target.value);
                       setError("");
                     }}
-                    className="w-full flex-1 min-h-64 p-4 bg-stone-900/50 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 cursor-text resize-none font-mono text-sm leading-relaxed"
+                    className="glass w-full flex-1 min-h-64 p-4 bg-stone-900/50 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:border-blue-600 cursor-text resize-none font-mono text-sm leading-relaxed"
                     placeholder={
                       "Write notes in Markdown...\n\n# Heading\n**bold**, *italic*, `code`\n- bullet list\n1. numbered list\n- [x] checked task\n- [ ] unchecked task\n> blockquote\n```\ncode block\n```"
                     }

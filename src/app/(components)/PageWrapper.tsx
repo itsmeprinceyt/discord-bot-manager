@@ -20,13 +20,7 @@ export default function PageWrapper({
         <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
 
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(125% 125% at 50% 10%, #000000 40%, #010133 100%)",
-        }}
-      />
+      <div className="page-backdrop absolute inset-0 -z-10" />
     </div>
   );
 }
