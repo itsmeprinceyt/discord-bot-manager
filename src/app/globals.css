@@ -484,6 +484,49 @@ html.light .mobile-sidebar-backdrop {
     background-color: rgb(255 255 255 / 0.6);
 }
 
+/* Sidebar and page content scroll independently with clear scrollbar tracks. */
+.page-content-scrollbar,
+.sidebar-scrollbar {
+    scrollbar-gutter: stable;
+}
+
+.page-content-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.page-content-scrollbar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.sidebar-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #313131 transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background: #313131;
+    border-radius: 10px;
+}
+
+html.light .sidebar-scrollbar {
+    scrollbar-color: #d6d3d1 transparent;
+}
+
+html.light .sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+}
+
 /* Scrollbars */
 ::-webkit-scrollbar {
     width: 4px;
@@ -508,20 +551,24 @@ html.light .mobile-sidebar-backdrop {
     scrollbar-color: #313131 #000000;
 }
 
-html.light ::-webkit-scrollbar-track {
+html.light,
+html.light body {
+    scrollbar-color: rgb(168 162 158 / 0.35) #f5f4f1;
+}
+
+html.light::-webkit-scrollbar-track,
+html.light body::-webkit-scrollbar-track {
     background: #f5f4f1;
 }
 
-html.light ::-webkit-scrollbar-thumb {
-    background: #d6d3d1;
+html.light::-webkit-scrollbar-thumb,
+html.light body::-webkit-scrollbar-thumb {
+    background: rgb(168 162 158 / 0.35);
 }
 
-html.light ::-webkit-scrollbar-thumb:hover {
-    background: #a8a29e;
-}
-
-html.light * {
-    scrollbar-color: #d6d3d1 #f5f4f1;
+html.light::-webkit-scrollbar-thumb:hover,
+html.light body::-webkit-scrollbar-thumb:hover {
+    background: rgb(120 113 108 / 0.55);
 }
 
 /* ============================================================

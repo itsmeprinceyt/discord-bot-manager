@@ -13,11 +13,11 @@ export default function PageWrapper({
   sidebarRole,
 }: PageWrapperProps) {
   return (
-    <div className="min-h-screen w-full relative flex flex-col">
-      <div className="flex flex-1 overflow-hidden">
+    <div className="h-screen w-full relative flex flex-col overflow-hidden">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
         {withSidebar && <Sidebar role={sidebarRole} />}
 
-        <div className="flex-1 overflow-y-auto">{children}</div>
+        <div className="page-content-scrollbar flex-1 min-h-0 overflow-y-auto">{children}</div>
       </div>
 
       <div className="page-backdrop absolute inset-0 -z-10" />
