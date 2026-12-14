@@ -3,7 +3,7 @@ import { useState } from "react";
 import { X, Save, Loader2, Pencil } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { BLUE_Button } from "../../../utils/CSS/Button.util";
+import { BLUE_Button, STONE_Button } from "../../../utils/CSS/Button.util";
 import getAxiosErrorMessage from "../../../utils/Variables/getAxiosError.util";
 import { isValidUrl } from "../../../utils/Validator/Url.util";
 import { AdminBot } from "../../../types/Admin/BotManager/BotManager.type";
@@ -180,7 +180,7 @@ function BotEditForm({ bot, onClose, onSaved }: BotEditFormProps) {
     : `flex-1 p-3 ${BLUE_Button} text-white rounded-lg font-medium flex items-center justify-center gap-2 cursor-pointer`;
 
   return (
-    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
       <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-3 border-b border-stone-800">
@@ -327,7 +327,7 @@ function BotEditForm({ bot, onClose, onSaved }: BotEditFormProps) {
               type="button"
               onClick={handleClose}
               disabled={loading}
-              className="flex-1 p-3 border border-stone-700 text-stone-300 rounded-lg hover:bg-stone-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className={`flex-1 p-3 ${STONE_Button} text-stone-300 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer`}
             >
               Cancel
             </button>

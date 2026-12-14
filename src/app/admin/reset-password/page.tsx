@@ -227,15 +227,15 @@ export default function ResetPasswordPage() {
             </div>
 
             {user && (
-              <div className="glass mt-4 rounded-lg border border-stone-800 bg-black/30 p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-blue-800/50 bg-blue-600/20 font-medium uppercase text-blue-400">
+                            <div className="glass mt-4 rounded-lg border border-stone-800 bg-black/30 p-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-800/50 bg-blue-600/20 font-medium uppercase text-blue-400">
                       {user.username.charAt(0)}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-medium text-white">
+                        <h3 className="font-medium text-white break-all">
                           @{user.username}
                         </h3>
 
@@ -253,24 +253,24 @@ export default function ResetPasswordPage() {
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-0.5 flex items-center gap-1 text-xs text-stone-500">
-                        <Mail className="h-3 w-3" />
+                      <p className="mt-0.5 flex items-center gap-1 text-xs text-stone-500 break-all">
+                        <Mail className="h-3 w-3 shrink-0" />
                         {user.email}
                       </p>
                     </div>
                   </div>
 
-                  <div className="text-right text-xs">
+                  <div className="text-left sm:text-right text-xs sm:shrink-0">
                     <p className="text-stone-600">Joined</p>
                     <p className="text-stone-400">
                       {formatDateTime(user.created_at)}
                     </p>
                   </div>
-                </div>
+                </div>
 
-                <p className="mt-3 font-mono text-[11px] text-stone-600">
+                                <p className="mt-3 font-mono text-[11px] text-stone-600 break-all">
                   USER ID: #{user.id}
-                </p>
+                </p>
 
                                 {user.is_self ? (
                   <p className="mt-3 flex items-start gap-1.5 text-xs text-blue-400/90">

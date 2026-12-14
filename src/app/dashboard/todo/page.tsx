@@ -734,7 +734,7 @@ export default function TodoPage() {
 
         {/* Delete Confirmation Modal */}
         {noteToDelete && (
-          <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-60">
+          <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-60">
             <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-md w-full p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">

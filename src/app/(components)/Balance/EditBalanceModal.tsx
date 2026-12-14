@@ -89,7 +89,7 @@ export default function EditBalanceModal({
   if (!isOpen || !bot) return null;
 
   return (
-    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
       <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-md w-full">
         {/* Header */}
         <div className="flex items-center justify-between  px-6 py-3 border-b border-stone-800">

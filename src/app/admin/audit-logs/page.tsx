@@ -328,21 +328,49 @@ export default function AuditLogsPage() {
 
   return (
     <PageWrapper withSidebar sidebarRole="admin">
-      <div className="min-h-screen p-4 md:p-6">
+            <div className="min-h-screen p-4 md:p-6">
         <div className="mb-6">
-          <h1 className="text-2xl md:text-3xl font-medium text-white mb-2">
-            Audit Logs
-          </h1>
-          <p className="text-stone-400 text-sm">
-            View and search all system activities and user actions
-          </p>
-        </div>
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <h1 className="text-2xl md:text-3xl font-medium text-white mb-2">
+                Audit Logs
+              </h1>
+              <p className="text-stone-400 text-sm">
+                View and search all system activities and user actions
+              </p>
+            </div>
 
-        <div className="mb-6 space-y-3">
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="flex-1 relative">
+            <div className="flex justify-end flex-wrap gap-3">
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className={`px-4 py-2 ${STONE_Button} text-stone-300 rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}
+              >
+                <Filter className="h-4 w-4" />
+                Filters {showFilters ? "(Hide)" : ""}
+                {activeFilterCount > 0 && (
+                  <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+
+              {activeFilterCount > 0 && (
+                <button
+                  onClick={clearFilters}
+                  className={`px-4 py-2 ${STONE_Button} text-stone-300 rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}
+                >
+                  <X className="h-4 w-4" />
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Search Bar - Always Visible */}
+          <div className="mb-4">
+            <div className="relative">
               <Search className="absolute left-3 top-1/2 z-10 transform -translate-y-1/2 h-4 w-4 text-stone-500" />
-              <input
+              <input
                 type="text"
                 placeholder="Search @username, email, action or user ID..."
                 value={filters.q}
@@ -365,31 +393,6 @@ export default function AuditLogsPage() {
                 </button>
               )}
             </div>
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className={`px-4 py-2 rounded-lg border transition-colors flex items-center justify-center gap-2 cursor-pointer ${
-                showFilters
-                  ? "bg-stone-700 border-stone-600 text-white"
-                  : "border-stone-800 text-stone-400 hover:bg-stone-900"
-              }`}
-            >
-              <Filter className="h-4 w-4" />
-              Filters
-              {activeFilterCount > 0 && (
-                <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-            {activeFilterCount > 0 && (
-              <button
-                onClick={clearFilters}
-                className="px-4 py-2 rounded-lg border border-stone-800 text-stone-400 hover:bg-stone-900 hover:text-white transition-colors flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-                Clear
-              </button>
-            )}
           </div>
 
           {activeChips.length > 0 && (
@@ -400,7 +403,7 @@ export default function AuditLogsPage() {
                   className="glass inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-900/60 px-3 py-1 text-xs text-stone-300"
                 >
                   <span className="text-stone-500">{chip.label}:</span>
-                  <span className="max-w-64 truncate">{chip.value}</span>
+                  <span className="inline-block max-w-64 truncate">{chip.value}</span>
                   <button
                     onClick={() => removeFilter(chip.key)}
                     aria-label={`Remove ${chip.label} filter`}
@@ -591,7 +594,7 @@ export default function AuditLogsPage() {
                                   )}
                               </div>
                               <span
-                                className={`inline-flex items-center rounded px-2 py-1 text-xs ${getAuditStatusBg(
+                                className={`inline-flex items-center self-start rounded px-2 py-1 text-xs ${getAuditStatusBg(
                                   status,
                                 )} ${getAuditStatusColor(status)} whitespace-nowrap`}
                               >

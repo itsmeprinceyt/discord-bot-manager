@@ -23,7 +23,7 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-hot-toast": "^2.6.0",
-    "recharts": "^3.7.0",
+    "recharts": "^3.11.3",
     "uuid": "^14.0.2"
   },
   "devDependencies": {

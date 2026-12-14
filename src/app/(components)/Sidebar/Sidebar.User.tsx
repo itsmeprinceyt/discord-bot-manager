@@ -106,7 +106,7 @@ export default function UserSidebar() {
       <div
         onClick={() => setIsMobileOpen(false)}
         aria-hidden="true"
-        className={`lg:hidden fixed inset-0 z-30 bg-black/80 transition-opacity duration-300 ease-out ${
+        className={`lg:hidden fixed top-16 left-64 right-0 bottom-0 z-30 mobile-sidebar-backdrop transition-opacity duration-300 ease-out ${
           isMobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -122,21 +122,29 @@ export default function UserSidebar() {
         ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
       `}
       >
-        {/* Toggle Button */}
-        <button
-          onClick={setIsCollapsed}
-          className={`hidden lg:flex absolute top-4 -right-3 border border-stone-800 rounded-full p-1 text-stone-400 hover:text-white transition-colors cursor-pointer ${GLASS_SIDEBAR}`}
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-        >
-          {isCollapsed ? (
-            <ChevronRight className="h-4 w-4" />
-          ) : (
-            <ChevronLeft className="h-4 w-4" />
-          )}
-        </button>
-
         {/* Navigation */}
         <nav className="space-y-2">
+          {/* Expand / Unexpand toggle */}
+          <button
+            onClick={setIsCollapsed}
+            className={`hidden lg:flex items-center ${
+              isRailCollapsed ? "justify-center px-2" : "space-x-3 px-4"
+            } py-3 rounded-md transition-colors group text-stone-400 hover:text-white hover:bg-stone-800/30 w-full cursor-pointer`}
+            aria-label={isRailCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {isRailCollapsed ? (
+              <ChevronRight className="h-5 w-5" />
+            ) : (
+              <ChevronLeft className="h-5 w-5" />
+            )}
+
+            {!isRailCollapsed && (
+              <span className="text-sm font-medium">
+                {isRailCollapsed ? "Expand" : "Unexpand"}
+              </span>
+            )}
+          </button>
+
           {userNavItems.map((item) => {
             const isActive =
               item.href === "/dashboard"

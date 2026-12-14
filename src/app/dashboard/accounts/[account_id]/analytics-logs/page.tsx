@@ -18,14 +18,14 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import Link from "next/link";
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import axios from "axios";
 import getAxiosErrorMessage from "../../../../../utils/Variables/getAxiosError.util";
 import toast from "react-hot-toast";
 import { formatDateTime } from "../../../../../utils/main.util";
 import { useParams } from "next/navigation";
 import PageWrapper from "../../../../(components)/PageWrapper";
-import AnalyticsTooltip from "../../../../(components)/Analytics/AnalyticsTooltip";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import PieChartTooltip from "../../../../(components)/Analytics/PieChartTooltip";
 import {
   exportAnalyticsCsv,
   formatAnalyticsCurrency,
@@ -318,7 +318,12 @@ export default function AccountAnalyticsLogs() {
         const name = trade.bot_account_name?.trim() || "Unknown account";
         totals.set(
           name,
-          (totals.get(name) ?? 0) + (trade.combined_inr_value ?? 0),
+          (totals.get(name) ?? 0) +
+            (trade.combined_inr_value ??
+              trade.usd_converted_to_inr ??
+              trade.amount_received ??
+              trade.net_amount ??
+              0),
         );
       });
     });
@@ -637,28 +642,21 @@ export default function AccountAnalyticsLogs() {
                     <PieChart>
                       <Pie
                         data={pieChartData}
+                        dataKey="value"
+                        nameKey="name"
                         cx="50%"
                         cy="50%"
                         innerRadius={60}
                         outerRadius={80}
                         paddingAngle={5}
-                        dataKey="value"
                         stroke="none"
-                        strokeWidth={0}
                       >
-                        {pieChartData.map((entry, index) => (
-                          <Cell
-                            key={`cell-${index}`}
-                            fill={entry.color}
-                            stroke="none"
-                          />
+                        {pieChartData.map((entry) => (
+                          <Cell key={entry.name} fill={entry.color} />
                         ))}
                       </Pie>
                       <Tooltip
-                        content={<AnalyticsTooltip />}
-                        isAnimationActive={false}
-                        animationDuration={0}
-                        offset={12}
+                        content={<PieChartTooltip />}
                         wrapperStyle={{
                           outline: "none",
                           pointerEvents: "none",
