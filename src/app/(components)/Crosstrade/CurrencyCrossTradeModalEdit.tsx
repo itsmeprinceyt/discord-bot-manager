@@ -510,7 +510,7 @@ export default function CurrencyCrossTradeEditModal({
                 className="glass w-full p-2.5 bg-stone-900/50 border rounded-lg text-white text-sm focus:outline-none focus:border-stone-500"
               />
               {showBuyerIdSuggestion && (
-                <div className="glass mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
+                <div className={`glass mt-2 flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 w-fit ${STONE_Button}`}>
                   <button
                     type="button"
                     onClick={() =>
@@ -548,7 +548,7 @@ export default function CurrencyCrossTradeEditModal({
                   {filteredBuyerNameSuggestions.map((s) => (
                     <div
                       key={s.traded_with}
-                      className="glass flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
+                      className={`glass flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 ${STONE_Button}`}
                     >
                       <button
                         type="button"
