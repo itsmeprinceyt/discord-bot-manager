@@ -21,7 +21,10 @@ import Link from "next/link";
 import axios from "axios";
 import getAxiosErrorMessage from "../../../../../utils/Variables/getAxiosError.util";
 import toast from "react-hot-toast";
-import { formatDateTime } from "../../../../../utils/main.util";
+import {
+  accountAnalyticsLogsSelectionKey,
+  formatDateTime,
+} from "../../../../../utils/main.util";
 import { useParams } from "next/navigation";
 import PageWrapper from "../../../../(components)/PageWrapper";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
@@ -290,11 +293,24 @@ export default function AccountAnalyticsLogs() {
       );
       if (response.data.success) {
         setAnalytics(response.data.data);
-        if (response.data.data.monthly_analytics.length > 0) {
-          setSelectedMonth(response.data.data.monthly_analytics[0].month_code);
+        const storageKey = accountAnalyticsLogsSelectionKey(accountId);
+        let saved: Record<string, string> = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        } catch {
+          // Ignore invalid saved settings and use the latest available data.
         }
-        if (response.data.data.yearly_analytics.length > 0) {
-          setSelectedYear(response.data.data.yearly_analytics[0].year_code);
+        const months = response.data.data.monthly_analytics;
+        const years = response.data.data.yearly_analytics;
+        const month = months.find((item) => item.month_code === saved.selectedMonth);
+        const year = years.find((item) => item.year_code === saved.selectedYear);
+        setSelectedMonth(month?.month_code ?? months[0]?.month_code ?? null);
+        setSelectedYear(year?.year_code ?? years[0]?.year_code ?? null);
+        if (saved.viewMode === "summary" || saved.viewMode === "detailed") {
+          setViewMode(saved.viewMode);
+        }
+        if (saved.distributionMode === "currency" || saved.distributionMode === "account") {
+          setDistributionMode(saved.distributionMode);
         }
       }
     } catch (err: unknown) {
@@ -309,6 +325,14 @@ export default function AccountAnalyticsLogs() {
   useEffect(() => {
     if (accountId) fetchAnalytics();
   }, [accountId, fetchAnalytics]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !accountId) return;
+    localStorage.setItem(
+      accountAnalyticsLogsSelectionKey(accountId),
+      JSON.stringify({ selectedMonth, selectedYear, viewMode, distributionMode }),
+    );
+  }, [accountId, selectedMonth, selectedYear, viewMode, distributionMode]);
 
   const getAccountPieChartData = (): PieChartDataPoint[] => {
     if (!analytics) return [];
@@ -1064,7 +1088,6 @@ export default function AccountAnalyticsLogs() {
                 <DetailedTradeList
                   trades={selectedMonthData.trades}
                   formatCurrency={formatAnalyticsCurrency}
-                  formatNumber={formatAnalyticsNumber}
                 />
               )}
             </div>

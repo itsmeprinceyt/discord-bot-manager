@@ -77,6 +77,7 @@ export async function GET(
         ct.note,
         ct.transaction_id,
         ct.sold_currencies,
+        sb.name AS bot_name,
         sb.currency_name AS bot_currency_name,
         ba.name AS bot_account_name
        FROM crosstrades ct
@@ -231,6 +232,8 @@ export async function GET(
           ? Number((parseFloat(trade.rate) || 0).toFixed(2))
           : null,
         note: trade.note,
+        bot_name: trade.bot_name ?? null,
+        bot_account_name: trade.bot_account_name ?? null,
         bot_currency_name: trade.bot_currency_name ?? null,
         transaction_id: trade.transaction_id ?? null,
         sold_currencies:
