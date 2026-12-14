@@ -8,9 +8,18 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { X, Loader2, Plus, Trash2, AlertTriangle, Pencil, Save } from "lucide-react";
+import {
+  X,
+  Loader2,
+  Plus,
+  Trash2,
+  AlertTriangle,
+  Pencil,
+  Save,
+} from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import getAxiosErrorMessage from "../../../utils/Variables/getAxiosError.util";
 import PageWrapper from "../../(components)/PageWrapper";
 import Loader from "../../(components)/Loader";
 import MarkdownRenderer from "../../(components)/MarkdownRenderer";
@@ -258,7 +267,6 @@ export default function TodoPage() {
     return cols;
   }, [notes, columnCount, cardHeights]);
 
-  // Data fetching
   const fetchNotes = useCallback(async () => {
     setFetching(true);
     try {
@@ -267,8 +275,7 @@ export default function TodoPage() {
         setNotes(response.data.data);
       }
     } catch (err) {
-      toast.error("Failed to load your notes");
-      console.error(err);
+      toast.error(getAxiosErrorMessage(err, "Failed to load your notes"));
     } finally {
       setFetching(false);
     }
@@ -306,8 +313,7 @@ export default function TodoPage() {
           if (!silent) toast.success("Note saved");
         }
       } catch (err) {
-        toast.error("Failed to save note");
-        console.error(err);
+        toast.error(getAxiosErrorMessage(err, "Failed to save note"));
       } finally {
         setSaving(false);
       }
@@ -336,8 +342,8 @@ export default function TodoPage() {
         }
         return false;
       } catch (err) {
-        if (!silent) toast.error("Failed to delete note");
-        console.error(err);
+        if (!silent)
+          toast.error(getAxiosErrorMessage(err, "Failed to delete note"));
         return false;
       }
     },
@@ -410,8 +416,7 @@ export default function TodoPage() {
         handleOpenNote(newNote);
       }
     } catch (err) {
-      toast.error("Failed to create note");
-      console.error(err);
+      toast.error(getAxiosErrorMessage(err, "Failed to create note"));
     } finally {
       setCreating(false);
     }
@@ -446,8 +451,7 @@ export default function TodoPage() {
     try {
       await axios.put("/api/dashboard/todo/reorder", { order });
     } catch (err) {
-      toast.error("Failed to save new order");
-      console.error(err);
+      toast.error(getAxiosErrorMessage(err, "Failed to save new order"));
     }
   }, []);
 

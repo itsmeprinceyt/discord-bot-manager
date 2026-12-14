@@ -14,17 +14,13 @@ const HeartbeatContent = () => {
   const pathname = usePathname();
 
   const triggerHeartbeat = async () => {
-    try {
-      const response = await axios.get("/api/heartbeat");
-      if (response.data.success) {
-        sessionStorage.setItem(heartBeatSessionKey(), "true");
-        sessionStorage.setItem(
-          heartBeatSessionExpiryKey(),
-          (Date.now() + HEARTBEAT_SESSION_TTL).toString()
-        );
-      }
-    } catch (error: unknown) {
-      console.error("Heartbeat failed:", error);
+    const response = await axios.get("/api/heartbeat");
+    if (response.data.success) {
+      sessionStorage.setItem(heartBeatSessionKey(), "true");
+      sessionStorage.setItem(
+        heartBeatSessionExpiryKey(),
+        (Date.now() + HEARTBEAT_SESSION_TTL).toString(),
+      );
     }
   };
 

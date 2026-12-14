@@ -201,7 +201,6 @@ export default function GameAccountManager() {
     } catch (err: unknown) {
       const message = getAxiosErrorMessage(err, "Error fetching account data");
       toast.error(message);
-      console.error("Error fetching account data:", err);
     } finally {
       setLoading(false);
     }

@@ -8,6 +8,7 @@ import {
   BarChart3,
   PieChart as PieChartIcon,
   Download,
+  X,
   RefreshCw,
   Info,
   Award,
@@ -24,7 +25,7 @@ import PageWrapper from "../../(components)/PageWrapper";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import PieChartTooltip from "../../(components)/Analytics/PieChartTooltip";
 import {
-  exportAnalyticsCsv,
+  exportAnalyticsExcel,
   formatAnalyticsCurrency,
   formatAnalyticsNumber,
   formatCompactCurrency,
@@ -35,6 +36,7 @@ import {
 } from "../../(components)/Analytics/analytics.util";
 import Loader from "../../(components)/Loader";
 import { BLUE_Button, STONE_Button } from "../../../utils/CSS/Button.util";
+import { useSession } from "next-auth/react";
 import SmoothAreaChart, {
   type ChartPoint,
 } from "../../(components)/Charts/SmoothAreaChart";
@@ -265,6 +267,7 @@ function buildLifetimeChartData(monthly: MonthlyAnalytics[]): {
 }
 
 export default function AnalyticsLogs() {
+  const { data: session } = useSession();
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -323,12 +326,12 @@ export default function AnalyticsLogs() {
   }, [fetchAnalytics]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !analytics) return;
     localStorage.setItem(
       ANALYTICS_LOGS_SELECTION_KEY,
       JSON.stringify({ selectedMonth, selectedYear, viewMode, distributionMode }),
     );
-  }, [selectedMonth, selectedYear, viewMode, distributionMode]);
+  }, [analytics, selectedMonth, selectedYear, viewMode, distributionMode]);
 
   const getAccountPieChartData = (): PieChartDataPoint[] => {
     if (!analytics) return [];
@@ -443,6 +446,24 @@ export default function AnalyticsLogs() {
     distributionMode === "account" ? accountPieData : currencyPieData;
   const additionalStats = getAdditionalStats(analytics);
 
+  const defaultMonthCode = analytics?.monthly_analytics?.[0]?.month_code ?? null;
+  const defaultYearCode = analytics?.yearly_analytics?.[0]?.year_code ?? null;
+  const hasNonDefaultSettings =
+    analytics !== null &&
+    (selectedMonth !== defaultMonthCode ||
+      selectedYear !== defaultYearCode ||
+      viewMode !== "summary" ||
+      distributionMode !== "currency");
+
+  const handleClearAnalyticsSettings = () => {
+    if (typeof window === "undefined") return;
+    localStorage.removeItem(ANALYTICS_LOGS_SELECTION_KEY);
+    setSelectedMonth(defaultMonthCode);
+    setSelectedYear(defaultYearCode);
+    setViewMode("summary");
+    setDistributionMode("currency");
+  };
+
   return (
     <PageWrapper withSidebar sidebarRole="user">
       <div className="min-h-screen p-4 md:p-6">
@@ -479,13 +500,22 @@ export default function AnalyticsLogs() {
             </button>
             <button
               onClick={() =>
-                exportAnalyticsCsv(analytics, "crosstrade-analytics")
+                exportAnalyticsExcel(analytics, session?.user?.email)
               }
               className={` p-2.5 ${STONE_Button} text-stone-300 rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}
-              title="Export to CSV"
+              title="Export to Excel"
             >
               <Download className="h-4 w-4 text-stone-400" />
             </button>
+            {hasNonDefaultSettings && (
+              <button
+                onClick={handleClearAnalyticsSettings}
+                className={` p-2.5 ${STONE_Button} text-stone-300 rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}
+                title="Clear saved settings"
+              >
+                <X className="h-4 w-4 text-stone-400" />
+              </button>
+            )}
             <button
               onClick={fetchAnalytics}
               className={` p-2.5 ${STONE_Button} text-stone-300 rounded-lg text-sm transition-colors cursor-pointer flex items-center gap-2`}

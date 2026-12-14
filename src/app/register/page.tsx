@@ -111,8 +111,7 @@ export default function RegisterPage() {
           message: response.data.message,
           prepared,
         });
-      } catch (err: unknown) {
-        console.error("Error checking username:", err);
+      } catch {
         setUsernameValidation({
           checking: false,
           available: null,

@@ -11,6 +11,7 @@ import {
 import { BLUE_Button, STONE_Button } from "../../../utils/CSS/Button.util";
 import { getCurrencyTextColor } from "../../../utils/Variables/currencyColor.util";
 import axios from "axios";
+import getAxiosErrorMessage from "../../../utils/Variables/getAxiosError.util";
 
 interface BotBalance {
   id: string;
@@ -143,8 +144,7 @@ export default function BulkEditBalanceModal({
         onClose();
       }
     } catch (error) {
-      console.error("Error updating balances:", error);
-      setError("Failed to update balances. Please try again.");
+      setError(getAxiosErrorMessage(error, "Failed to update balances"));
     } finally {
       setLoading(false);
     }
