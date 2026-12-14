@@ -250,17 +250,19 @@ export default function BotSelectionPage() {
                 </div>
               </div>
 
-              {blacklistedCount > 0 && (
-                <div className="flex items-center gap-2 px-3 py-2 bg-red-900/20 border border-red-800 rounded-lg">
-                  <Ban className="h-4 w-4 text-red-400" />
-                  <span className="text-sm text-red-400">
-                    {blacklistedCount} blacklisted bot
-                    {blacklistedCount !== 1 ? "s" : ""}
-                  </span>
-                </div>
-              )}
+                            <div className="flex flex-col sm:flex-row items-center gap-3">
+                {blacklistedCount > 0 && (
+                  <div className="flex items-center gap-2 px-3 py-2 bg-red-900/20 border border-red-800 rounded-lg">
+                    <Ban className="h-4 w-4 text-red-400" />
+                    <span className="text-sm text-red-400">
+                      {blacklistedCount} blacklisted bot
+                      {blacklistedCount !== 1 ? "s" : ""}
+                    </span>
+                  </div>
+                )}
 
-              <div className="flex gap-3">
+                <div className="flex gap-3">
+
                 <button
                   onClick={handleSelectAll}
                   className={`px-4 py-2 ${STONE_Button} text-stone-300 rounded-lg text-sm transition-colors cursor-pointer`}
@@ -274,6 +276,7 @@ export default function BotSelectionPage() {
                   Deselect All
                 </button>
               </div>
+            </div>
             </div>
           </div>
 

@@ -257,7 +257,7 @@ export default function MassUpdateModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
       <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-4xl w-full flex flex-col max-h-[90vh]">
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
           {/* Header - Fixed */}
@@ -356,7 +356,7 @@ export default function MassUpdateModal({
                                   <button
                                     type="button"
                                     onClick={() => handleResetBot(bot.id)}
-                                    className="text-xs text-stone-400 hover:text-white px-2 py-1 rounded hover:bg-stone-800 transition-colors cursor-pointer"
+                                    className={`text-xs ${STONE_Button} text-stone-300 px-2 py-1 rounded transition-colors cursor-pointer`}
                                   >
                                     Reset
                                   </button>

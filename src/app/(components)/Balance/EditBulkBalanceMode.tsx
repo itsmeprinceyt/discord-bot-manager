@@ -166,7 +166,7 @@ export default function BulkEditBalanceModal({
   const hasChanges = editedCount > 0;
 
   return (
-    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
       <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-4xl w-full flex flex-col max-h-[90vh]">
         {/* Header - Fixed */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-stone-800 shrink-0">
@@ -215,7 +215,7 @@ export default function BulkEditBalanceModal({
                         <button
                           type="button"
                           onClick={() => handleReset(bot.id)}
-                          className="text-xs text-stone-400 hover:text-white px-2 py-1 rounded hover:bg-stone-800 transition-colors"
+                          className={`text-xs ${STONE_Button} text-stone-300 px-2 py-1 rounded transition-colors`}
                         >
                           Reset
                         </button>

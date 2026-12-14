@@ -21,6 +21,7 @@ import {
   BLUE_Button,
   BLUE_Text,
   BLUE_Text_Hover,
+  STONE_Button,
 } from "../../../utils/CSS/Button.util";
 import {
   AdminBot,
@@ -683,7 +684,7 @@ export default function AddBotForm() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex-1 p-3 border border-stone-700 text-stone-300 rounded-lg hover:bg-stone-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className={`flex-1 p-3 ${STONE_Button} text-stone-300 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer`}
                   disabled={loading}
                 >
                   Reset
@@ -756,7 +757,7 @@ export default function AddBotForm() {
                       type="button"
                       onClick={() => setEditingBot(bot)}
                       aria-label={`Edit ${bot.name}`}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-stone-700 text-stone-300 rounded-lg hover:bg-stone-800 hover:border-stone-600 transition-colors cursor-pointer shrink-0"
+                      className={`flex items-center gap-1.5 px-3 py-1.5 text-xs ${STONE_Button} text-stone-300 rounded-lg transition-colors cursor-pointer shrink-0`}
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit

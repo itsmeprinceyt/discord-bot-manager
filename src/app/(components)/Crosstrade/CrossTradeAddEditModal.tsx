@@ -938,7 +938,7 @@ export default function CrossTradeAddEditModal({
   };
 
   return (
-    <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
       <div className="glass bg-black/90 border border-stone-800 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-6 border-b border-stone-800">
           <div className="flex items-center gap-3">

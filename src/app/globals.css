@@ -115,25 +115,36 @@ html.light .glass-pill {
 /* A backdrop-filter makes an element a backdrop root, so any tooltip
    inside it can never blur what is behind the panel. Chart cards do not
    need their own blur, so they opt out and the tooltip keeps its own. */
-.glass:has(.recharts-wrapper),
-.glass:has(.smooth-chart) {
+.glass:has(.smooth-chart),
+.glass:has(.recharts-wrapper) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
 /* Menus and popover panels: a dense dark sheet so text behind the
    panel never shows through, plus blur for the glass feel. */
+:root {
+    --tooltip-bg: rgb(0 0 0 / 0.6);
+    --tooltip-blur: blur(48px) saturate(140%);
+    --tooltip-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+}
+
+html.light {
+    --tooltip-bg: rgb(255 255 255 / 0.7);
+    --tooltip-shadow: 0 24px 48px -16px rgb(28 25 23 / 0.18);
+}
+
 .glass-menu {
-    background-color: rgb(0 0 0 / 0.8);
+    background-color: rgb(0 0 0 / 0.9);
     background-image: none;
     border-color: rgb(255 255 255 / 0.1);
     box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7);
-    -webkit-backdrop-filter: blur(32px) saturate(140%);
-    backdrop-filter: blur(32px) saturate(140%);
+    -webkit-backdrop-filter: blur(48px) saturate(140%);
+    backdrop-filter: blur(48px) saturate(140%);
 }
 
 html.light .glass-menu {
-    background-color: rgb(255 255 255 / 0.88);
+    background-color: rgb(255 255 255 / 0.7);
     border-color: rgb(28 25 23 / 0.1);
     box-shadow: 0 24px 48px -16px rgb(28 25 23 / 0.18);
 }
@@ -409,8 +420,8 @@ html.light [class~="border-stone-600"] {
 
 /* Divide utilities colour the children, so the light rule must
    reach the children too, not the wrapper. */
-html.light [class~="divide-stone-800"] > :not(:last-child),
-html.light [class~="divide-stone-900"] > :not(:last-child) {
+html.light [class~="divide-stone-800"]> :not(:last-child),
+html.light [class~="divide-stone-900"]> :not(:last-child) {
     border-color: rgb(28 25 23 / 0.1);
 }
 
@@ -462,6 +473,15 @@ html.light .smooth-chart line[stroke="#57534e"] {
 
 html.light .smooth-chart circle[stroke="#0c0a09"] {
     stroke: #ffffff;
+}
+
+/* Mobile sidebar backdrop: dim the page only, theme-aware */
+.mobile-sidebar-backdrop {
+    background-color: rgb(0 0 0 / 0.8);
+}
+
+html.light .mobile-sidebar-backdrop {
+    background-color: rgb(255 255 255 / 0.6);
 }
 
 /* Scrollbars */

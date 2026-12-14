@@ -95,7 +95,3 @@ export interface PieChartDataPoint {
   color: string;
 }
 
-export interface TooltipProps {
-  active?: boolean;
-  payload?: Array<{ payload: PieChartDataPoint }>;
-}

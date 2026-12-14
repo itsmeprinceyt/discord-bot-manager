@@ -692,7 +692,7 @@ export default function GameAccountManager() {
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
           <div className="glass bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
@@ -771,7 +771,7 @@ export default function GameAccountManager() {
 
       {/* Edit Account Modal */}
       {showEditModal && (
-        <div className="fixed inset-0 glass bg-black/90 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
           <div className="glass bg-black/90 border border-stone-800 rounded-lg max-w-md w-full p-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
@@ -884,7 +884,7 @@ export default function GameAccountManager() {
                 <button
                   type="button"
                   onClick={closeEditModal}
-                  className="flex-1 p-3 border border-stone-700 text-stone-300 rounded hover:bg-stone-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className={`flex-1 p-3 ${STONE_Button} text-stone-300 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer`}
                   disabled={submittingEdit}
                 >
                   Cancel
