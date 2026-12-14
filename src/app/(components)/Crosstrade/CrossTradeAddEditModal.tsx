@@ -1440,6 +1440,23 @@ export default function CrossTradeAddEditModal({
                 <p className="text-xs text-red-500">{errors.conversion_rate}</p>
               )}
 
+              {formData.net_amount > 0 &&
+                parseFloat(formData.conversion_rate) > 0 && (
+                  <p className="text-sm text-stone-300">
+                    {formData.net_amount} × {formData.conversion_rate} ={" "}
+                    <span className="font-medium text-green-400">
+                      ₹
+                      {(
+                        formData.net_amount *
+                        parseFloat(formData.conversion_rate)
+                      ).toLocaleString("en-IN", {
+                        maximumFractionDigits: 2,
+                      })}{" "}
+                      INR
+                    </span>
+                  </p>
+                )}
+
               {formData.conversion_rate &&
                 parseFloat(formData.conversion_rate) > 0 && (
                   <div className="mt-2 p-3 bg-stone-900/30 rounded-lg space-y-1">

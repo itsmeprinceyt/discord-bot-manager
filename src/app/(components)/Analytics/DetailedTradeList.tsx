@@ -10,7 +10,6 @@ export type AnalyticsTrade = Trade;
 interface DetailedTradeListProps {
   trades: AnalyticsTrade[];
   formatCurrency: (amount: number, currency: "USD" | "INR") => string;
-  formatNumber: (value: number) => string;
 }
 
 interface DayGroup {
@@ -91,11 +90,9 @@ function StatusPill({ active, label }: { active: boolean; label: string }) {
 function TradeRow({
   trade,
   formatCurrency,
-  formatNumber,
 }: {
   trade: AnalyticsTrade;
   formatCurrency: (amount: number, currency: "USD" | "INR") => string;
-  formatNumber: (value: number) => string;
 }) {
   const parsed = new Date(trade.date);
   const time = Number.isNaN(parsed.getTime())
@@ -129,6 +126,12 @@ function TradeRow({
           {via && (
             <span className="glass rounded-md border border-stone-800 bg-stone-900/60 px-1.5 py-0.5 text-[10px] text-stone-400">
               {via}
+            </span>
+          )}
+          {trade.bot_name && (
+            <span className="glass inline-flex items-center gap-1 rounded-md border border-blue-900/50 bg-blue-900/20 px-1.5 py-0.5 text-[10px] text-blue-300">
+              <Wallet className="h-2.5 w-2.5 text-blue-400" />
+              {trade.bot_name}
             </span>
           )}
           {trade.bot_account_name && (
@@ -168,7 +171,7 @@ function TradeRow({
           </span>
         )}
         {trade.currency === "usd" && trade.conversion_rate != null && (
-          <span>₹{formatNumber(trade.conversion_rate)}/$</span>
+          <span>₹{trade.conversion_rate}/$</span>
         )}
         {rateNote && (
           <span>
@@ -233,7 +236,6 @@ function TradeRow({
 export default function DetailedTradeList({
   trades,
   formatCurrency,
-  formatNumber,
 }: DetailedTradeListProps) {
   const groups = useMemo(() => groupTradesByDay(trades), [trades]);
 
@@ -273,7 +275,6 @@ export default function DetailedTradeList({
                 key={trade.id}
                 trade={trade}
                 formatCurrency={formatCurrency}
-                formatNumber={formatNumber}
               />
             ))}
           </ul>

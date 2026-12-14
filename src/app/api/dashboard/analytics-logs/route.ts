@@ -50,6 +50,7 @@ export async function GET() {
         ct.note,
         ct.transaction_id,
         ct.sold_currencies,
+        sb.name AS bot_name,
         sb.currency_name AS bot_currency_name,
         ba.name AS bot_account_name
        FROM crosstrades ct
@@ -209,6 +210,7 @@ export async function GET() {
         trade_with_name: trade.trade_with_name,
         trade_link: trade.trade_link,
         bot_account_name: trade.bot_account_name,
+        bot_name: trade.bot_name,
         bot_currency_name: trade.bot_currency_name,
         traded: trade.traded === 1 || trade.traded === true,
         paid: trade.paid === 1 || trade.paid === true,

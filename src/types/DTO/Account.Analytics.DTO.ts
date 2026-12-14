@@ -13,6 +13,7 @@ export interface Trade {
   transaction_id: string | null;
   sold_currencies: number | null;
   bot_currency_name: string | null;
+  bot_name?: string | null;
   /** Extra fields the crosstrade APIs include for the detailed trade list. */
   crosstrade_via?: "upi" | "paypal" | "wise" | null;
   trade_with_name?: string | null;

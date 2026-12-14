@@ -7,6 +7,9 @@ const ACCOUNT_NORMAL_ACCOUNT_KEY: string =
 const ACCOUNT_BLACKLISTED_ACCOUNT_KEY: string =
   "games_manager_pro:accounts_section_blacklisted";
 const CUSTOM_VOTE_STATE_KEY: string = "games_manager_pro:custom_vote:selection";
+const ANALYTICS_LOGS_SELECTION_KEY: string = "games_manager_pro:analytics_logs:selection";
+const accountAnalyticsLogsSelectionKey = (accountId: string): string =>
+  `games_manager_pro:account_analytics_logs:${accountId}:selection`;
 //===================================================================================//
 
 /**
@@ -128,4 +131,6 @@ export {
   ACCOUNT_NORMAL_ACCOUNT_KEY,
   ACCOUNT_BLACKLISTED_ACCOUNT_KEY,
   CUSTOM_VOTE_STATE_KEY,
+  ANALYTICS_LOGS_SELECTION_KEY,
+  accountAnalyticsLogsSelectionKey,
 };
