@@ -161,7 +161,7 @@ export default function AuditLogsPage() {
 
       searchTimerRef.current = setTimeout(() => {
         fetchLogs(1, updatedFilters);
-      }, 350);
+      }, 1500);
     },
     [filters, fetchLogs],
   );
@@ -181,7 +181,10 @@ export default function AuditLogsPage() {
     (field: keyof AuditFilters, value: string) => {
       const newFilters = { ...filters, [field]: value };
       setFilters(newFilters);
-      fetchLogs(1, newFilters);
+      if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+      searchTimerRef.current = setTimeout(() => {
+        fetchLogs(1, newFilters);
+      }, 1500);
     },
     [filters, fetchLogs],
   );

@@ -14,6 +14,7 @@
     "@vercel/speed-insights": "^2.0.0",
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
+    "exceljs": "^4.4.0",
     "framer-motion": "^12.27.5",
     "lucide-react": "^0.562.0",
     "motion": "^12.38.0",
@@ -24,7 +25,8 @@
     "react-dom": "19.2.3",
     "react-hot-toast": "^2.6.0",
     "recharts": "^3.11.3",
-    "uuid": "^14.0.2"
+    "uuid": "^14.0.2",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

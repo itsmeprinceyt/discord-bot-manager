@@ -84,8 +84,7 @@ export default function AddBotForm() {
         setBots(response.data.data);
       }
     } catch (error) {
-      console.error("Error fetching bots:", error);
-      toast.error("Failed to load bots");
+      toast.error(getAxiosErrorMessage(error, "Failed to load bots"));
     } finally {
       setBotsLoading(false);
     }

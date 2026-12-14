@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { X, Check, Loader2 } from "lucide-react";
 import { BLUE_Button } from "../../../utils/CSS/Button.util";
 import axios from "axios";
+import getAxiosErrorMessage from "../../../utils/Variables/getAxiosError.util";
 
 interface BotBalance {
   id: string;
@@ -73,8 +74,7 @@ export default function EditBalanceModal({
 
       onClose();
     } catch (error) {
-      console.error("Error updating balance:", error);
-      setError("Failed to update balance. Please try again.");
+      setError(getAxiosErrorMessage(error, "Failed to update balance"));
     } finally {
       setLoading(false);
     }

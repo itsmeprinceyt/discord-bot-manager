@@ -106,6 +106,14 @@ export default function ManageAccounts() {
   } | null>(null);
   const [deleting, setDeleting] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [debouncedSearch, setDebouncedSearch] = useState<string>("");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
   const [showTodos, setShowTodos] = useState<boolean>(false);
   const todoContainerRef = useRef<HTMLDivElement>(null);
   const [showAllAccountsSection, setShowAllAccountsSection] = useState<boolean>(
@@ -135,7 +143,6 @@ export default function ManageAccounts() {
     } catch (err: unknown) {
       const message = getAxiosErrorMessage(err, "Error fetching accounts");
       toast.error(message);
-      console.error("Error fetching accounts:", err);
     } finally {
       setLoading(false);
     }
@@ -151,7 +158,7 @@ export default function ManageAccounts() {
   const totalAccounts = accounts.length;
 
   const filteredAccounts = accounts.filter((account) =>
-    account.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    account.name.toLowerCase().includes(debouncedSearch.toLowerCase()),
   );
 
   const accountsWithTodos = accounts.filter(
@@ -159,8 +166,8 @@ export default function ManageAccounts() {
   );
 
   const hasSearchResults =
-    searchQuery.trim() !== "" && filteredAccounts.length > 0;
-  const showAllAccounts = searchQuery.trim() === "";
+    debouncedSearch.trim() !== "" && filteredAccounts.length > 0;
+  const showAllAccounts = debouncedSearch.trim() === "";
 
   const blacklistedAccounts = accounts.filter(
     (account) =>
@@ -486,7 +493,7 @@ export default function ManageAccounts() {
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery("")}
+                onClick={() => { setSearchQuery(""); setDebouncedSearch(""); }}
                 className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
               >
                 <X className="h-5 w-5 text-stone-500 hover:text-stone-300 transition-colors" />
@@ -533,7 +540,7 @@ export default function ManageAccounts() {
                 No accounts match &quot;{searchQuery}&quot;
               </p>
               <button
-                onClick={() => setSearchQuery("")}
+                onClick={() => { setSearchQuery(""); setDebouncedSearch(""); }}
                 className="text-blue-400 hover:text-blue-300 text-sm cursor-pointer"
               >
                 Clear search

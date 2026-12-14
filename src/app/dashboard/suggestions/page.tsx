@@ -10,6 +10,7 @@ import React, {
 import Link from "next/link";
 import axios from "axios";
 import toast from "react-hot-toast";
+import getAxiosErrorMessage from "../../../utils/Variables/getAxiosError.util";
 import {
   Loader2,
   Coins,
@@ -312,8 +313,7 @@ export default function SuggestionsPage() {
           setAccounts(res.data.data.accounts);
         }
       } catch (err) {
-        toast.error("Failed to load suggestions");
-        console.error(err);
+        toast.error(getAxiosErrorMessage(err, "Failed to load suggestions"));
       } finally {
         if (isInitial) setLoading(false);
         else setRefreshing(false);
@@ -363,8 +363,7 @@ export default function SuggestionsPage() {
           setShowFilters(storedShowFilters);
         }
       } catch (err) {
-        toast.error("Failed to load suggestions");
-        console.error(err);
+        toast.error(getAxiosErrorMessage(err, "Failed to load suggestions"));
       } finally {
         setLoading(false);
         initialFetchedRef.current = true;

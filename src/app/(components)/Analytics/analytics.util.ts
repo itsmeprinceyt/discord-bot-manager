@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import ExcelJS from "exceljs";
 import type {
   AnalyticsData,
   MonthlyAnalytics,
@@ -63,39 +64,141 @@ export function formatAnalyticsNumber(num: number): string {
   return new Intl.NumberFormat("en-IN").format(num);
 }
 
-/** Downloads every trade as CSV; filenamePrefix is suffixed with the date. */
-export function exportAnalyticsCsv(
+/** Builds a detailed CA-style audit log workbook and downloads it as xlsx. */
+export async function exportAnalyticsExcel(
   analytics: AnalyticsSnapshot | null,
-  filenamePrefix: string,
-): void {
+  email?: string | null,
+): Promise<void> {
   if (!analytics) return;
   const allTrades = analytics.monthly_analytics.flatMap(
     (month) => month.trades,
   );
-  const csvData = allTrades.map((trade) => ({
-    Date: formatDateTime(trade.date),
-    Currency: trade.currency.toUpperCase(),
-    "Amount Received": trade.amount_received,
-    "Net Amount": trade.net_amount,
-    "Conversion Rate": trade.conversion_rate || "N/A",
-    "USD Converted to INR": trade.usd_converted_to_inr || "N/A",
-    "Combined INR Value": trade.combined_inr_value || "N/A",
-    "Traded With": trade.traded_with || "N/A",
-    "Transaction ID": trade.transaction_id || "N/A",
-    "Currency Amount": trade.sold_currencies ?? "N/A",
-    Rate: trade.rate || "N/A",
-    Note: trade.note || "N/A",
+  const safeEmail = (email || (analytics as AnalyticsData).meta?.username || "User")
+    .toString()
+    .trim();
+  const filename = `Crosstrade Report - ${safeEmail}.xlsx`;
+
+  const headers = [
+    "Trade ID",
+    "Date & Time",
+    "Currency",
+    "Payment Method",
+    "Amount Received",
+    "Net Amount",
+    "Conversion Rate",
+    "USD Converted to INR",
+    "Combined INR Value",
+    "Rate",
+    "Traded With (Discord ID)",
+    "Trade With Name",
+    "Transaction ID",
+    "Sold Currencies",
+    "Bot Name",
+    "Bot Account",
+    "Traded",
+    "Paid",
+    "Trade Link",
+    "Note",
+  ];
+
+  const widths = [
+    10, 20, 10, 14, 16, 14, 16, 20, 20, 12, 24, 20, 24, 16, 18, 20, 8, 8,
+    32, 44,
+  ];
+
+  const workbook = new ExcelJS.Workbook();
+  const worksheet = workbook.addWorksheet("Crosstrade Audit Log");
+
+  // Title row
+  const lastCol = headers.length;
+  worksheet.mergeCells(1, 1, 1, lastCol);
+  const titleCell = worksheet.getCell(1, 1);
+  titleCell.value = `Crosstrade Report - ${safeEmail}`;
+  titleCell.font = { size: 16, bold: true, color: { argb: "FFFFFFFF" } };
+  titleCell.fill = {
+    type: "pattern",
+    pattern: "solid",
+    fgColor: { argb: "FF1F2937" },
+  };
+  titleCell.alignment = { horizontal: "center", vertical: "middle" };
+  worksheet.getRow(1).height = 30;
+
+  // Header row
+  const headerRow = worksheet.addRow(headers);
+  headerRow.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 };
+  headerRow.fill = {
+    type: "pattern",
+    pattern: "solid",
+    fgColor: { argb: "FF374151" },
+  };
+  headerRow.alignment = {
+    horizontal: "center",
+    vertical: "middle",
+    wrapText: true,
+    indent: 1,
+  };
+  headerRow.height = 26;
+  headerRow.eachCell((cell) => {
+    cell.border = {
+      top: { style: "thin", color: { argb: "FF4B5563" } },
+      left: { style: "thin", color: { argb: "FF4B5563" } },
+      bottom: { style: "thin", color: { argb: "FF4B5563" } },
+      right: { style: "thin", color: { argb: "FF4B5563" } },
+    };
+  });
+
+  // Data rows
+  allTrades.forEach((trade) => {
+    const row = worksheet.addRow([
+      trade.id,
+      formatDateTime(trade.date),
+      trade.currency.toUpperCase(),
+      trade.crosstrade_via ? trade.crosstrade_via.toUpperCase() : "N/A",
+      trade.amount_received,
+      trade.net_amount,
+      trade.conversion_rate ?? "N/A",
+      trade.usd_converted_to_inr ?? "N/A",
+      trade.combined_inr_value ?? "N/A",
+      trade.rate || "N/A",
+      trade.traded_with || "N/A",
+      trade.trade_with_name || "N/A",
+      trade.transaction_id || "N/A",
+      trade.sold_currencies ?? "N/A",
+      trade.bot_name || "N/A",
+      trade.bot_account_name || "N/A",
+      trade.traded ? "Yes" : "No",
+      trade.paid ? "Yes" : "No",
+      trade.trade_link || "N/A",
+      trade.note || "N/A",
+    ]);
+    row.alignment = { vertical: "top", wrapText: true, indent: 1 };
+    row.height = 18;
+    row.eachCell((cell) => {
+      cell.border = {
+        top: { style: "thin", color: { argb: "FF374151" } },
+        left: { style: "thin", color: { argb: "FF374151" } },
+        bottom: { style: "thin", color: { argb: "FF374151" } },
+        right: { style: "thin", color: { argb: "FF374151" } },
+      };
+    });
+  });
+
+  // Column widths
+  worksheet.columns = headers.map((_, index) => ({
+    width: widths[index] ?? 14,
   }));
-  const headers = Object.keys(csvData[0]).join(",");
-  const rows = csvData.map((obj) => Object.values(obj).join(",")).join("\n");
-  const csv = `${headers}\n${rows}`;
-  const blob = new Blob([csv], { type: "text/csv" });
+
+  // Freeze title + header
+  worksheet.views = [{ state: "frozen", xSplit: 0, ySplit: 2 }];
+
+  const buffer = await workbook.xlsx.writeBuffer();
+  const blob = new Blob([buffer], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  });
   const url = window.URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${filenamePrefix}-${
-    new Date().toISOString().split("T")[0]
-  }.csv`;
+  a.download = filename;
   a.click();
   window.URL.revokeObjectURL(url);
   toast.success("Analytics exported successfully!");

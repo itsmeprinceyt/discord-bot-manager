@@ -94,9 +94,7 @@ export default function MassUpdateModal({
           setLiveAccounts(response.data.data || []);
         }
       })
-      .catch((err: unknown) => {
-        console.error("Error refreshing accounts for mass update:", err);
-      });
+      .catch(() => {});
 
     return () => {
       cancelled = true;

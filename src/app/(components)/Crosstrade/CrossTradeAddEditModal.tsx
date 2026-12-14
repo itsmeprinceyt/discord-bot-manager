@@ -375,8 +375,9 @@ export default function CrossTradeAddEditModal({
           });
         }
       } catch (error) {
-        console.error("Error fetching wallet info:", error);
-        toast.error("Failed to fetch wallet information");
+        toast.error(
+          getAxiosErrorMessage(error, "Failed to fetch wallet information"),
+        );
         setWalletInfo(null);
       } finally {
         setLoadingWalletInfo(false);
@@ -1406,7 +1407,7 @@ export default function CrossTradeAddEditModal({
               </label>
 
               {conversionSuggestion > 0 && !conversionSuggestionDismissed && (
-                <div className={`mb-3 flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 w-fit ${STONE_Button}`}>
+                <div className={`glass mb-3 flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 w-fit ${STONE_Button}`}>
                   <button
                     type="button"
                     onClick={handleConversionSuggestionClick}

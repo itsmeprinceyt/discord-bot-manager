@@ -6,6 +6,7 @@ import { BLUE_Button, STONE_Button } from "../../../utils/CSS/Button.util";
 import axios from "axios";
 import Loader from "../Loader";
 import toast from "react-hot-toast";
+import getAxiosErrorMessage from "../../../utils/Variables/getAxiosError.util";
 import MarkdownRenderer from "../MarkdownRenderer";
 
 interface TodoModalProps {
@@ -39,8 +40,7 @@ export default function TodoModal({
         setTodo(response.data.data.todo || "");
       }
     } catch (error) {
-      console.error("Error fetching todo:", error);
-      setError("Failed to load todo. Please try again.");
+      setError(getAxiosErrorMessage(error, "Failed to load todo"));
     } finally {
       setFetching(false);
     }
@@ -75,8 +75,7 @@ export default function TodoModal({
         toast.success(response.data.message);
       }
     } catch (error) {
-      console.error("Error updating todo:", error);
-      setError("Failed to save todo. Please try again.");
+      setError(getAxiosErrorMessage(error, "Failed to save todo"));
     } finally {
       setSaving(false);
     }

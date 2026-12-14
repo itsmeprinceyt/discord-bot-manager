@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import PageWrapper from "../../(components)/PageWrapper";
 import Link from "next/link";
 import {
@@ -56,7 +56,7 @@ export default function CurrencyCrossTradeLogsPage() {
   );
   const [expandedTradeId, setExpandedTradeId] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState<boolean>(false);
-  const [searchInput, setSearchInput] = useState<string>("");
+  const filterTimerRef = useRef<NodeJS.Timeout | null>(null);
   const [showNewTradeModal, setShowNewTradeModal] = useState<boolean>(false);
   const [allAccounts, setAllAccounts] = useState<
     Array<{ id: string; name: string }>
@@ -76,47 +76,31 @@ export default function CurrencyCrossTradeLogsPage() {
     limit: 20,
   });
 
-  // Debounce inside the timer callback so the filter state is only touched
-  // once typing settles (no extra effect syncing two state variables).
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setFilters((prev) =>
-        prev.search === searchInput && prev.page === 1
-          ? prev
-          : { ...prev, search: searchInput, page: 1 },
-      );
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, [searchInput]);
-
-  const buildQueryString = useCallback(() => {
-    const params = new URLSearchParams();
-    if (filters.from_bot_account_id)
-      params.append("from_bot_account_id", filters.from_bot_account_id);
-    if (filters.to_bot_account_id)
-      params.append("to_bot_account_id", filters.to_bot_account_id);
-    if (filters.from_currency_name)
-      params.append("from_currency_name", filters.from_currency_name);
-    if (filters.to_currency_name)
-      params.append("to_currency_name", filters.to_currency_name);
-    if (filters.from_bot_name)
-      params.append("from_bot_name", filters.from_bot_name);
-    if (filters.to_bot_name) params.append("to_bot_name", filters.to_bot_name);
-    if (filters.start_date) params.append("start_date", filters.start_date);
-    if (filters.end_date) params.append("end_date", filters.end_date);
-    if (filters.search) params.append("search", filters.search);
-    params.append("page", filters.page.toString());
-    params.append("limit", filters.limit.toString());
-    return params.toString();
-  }, [filters]);
-
-  const fetchData = useCallback(async () => {
+  const fetchData = useCallback(async (filterParams: Filters) => {
     try {
       setLoading(true);
-      const queryString = buildQueryString();
+      const params = new URLSearchParams();
+      if (filterParams.from_bot_account_id)
+        params.append("from_bot_account_id", filterParams.from_bot_account_id);
+      if (filterParams.to_bot_account_id)
+        params.append("to_bot_account_id", filterParams.to_bot_account_id);
+      if (filterParams.from_currency_name)
+        params.append("from_currency_name", filterParams.from_currency_name);
+      if (filterParams.to_currency_name)
+        params.append("to_currency_name", filterParams.to_currency_name);
+      if (filterParams.from_bot_name)
+        params.append("from_bot_name", filterParams.from_bot_name);
+      if (filterParams.to_bot_name)
+        params.append("to_bot_name", filterParams.to_bot_name);
+      if (filterParams.start_date)
+        params.append("start_date", filterParams.start_date);
+      if (filterParams.end_date) params.append("end_date", filterParams.end_date);
+      if (filterParams.search) params.append("search", filterParams.search);
+      params.append("page", filterParams.page.toString());
+      params.append("limit", filterParams.limit.toString());
+
       const response = await axios.get(
-        `/api/dashboard/currency-crosstrade-logs?${queryString}`,
+        `/api/dashboard/currency-crosstrade-logs?${params.toString()}`,
       );
       if (response.data.success) {
         setData(response.data.data);
@@ -129,31 +113,35 @@ export default function CurrencyCrossTradeLogsPage() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [buildQueryString]);
+  }, []);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    fetchData(filters);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleRefresh = () => {
     setRefreshing(true);
-    fetchData();
+    fetchData(filters);
   };
 
   const handleFilterChange = (key: string, value: string) => {
-    if (key === "search") {
-      setSearchInput(value);
-    } else {
-      setFilters((prev) => ({ ...prev, [key]: value, page: 1 }));
-    }
+    const newFilters = { ...filters, [key]: value, page: 1 };
+    setFilters(newFilters);
+    if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
+    filterTimerRef.current = setTimeout(() => {
+      fetchData(newFilters);
+    }, 1500);
   };
 
   const handlePageChange = (page: number) => {
-    setFilters((prev) => ({ ...prev, page }));
+    const newFilters = { ...filters, page };
+    setFilters(newFilters);
+    fetchData(newFilters);
   };
 
   const clearFilters = () => {
-    setFilters({
+    const cleared = {
       from_bot_account_id: "",
       to_bot_account_id: "",
       from_currency_name: "",
@@ -165,9 +153,19 @@ export default function CurrencyCrossTradeLogsPage() {
       search: "",
       page: 1,
       limit: 20,
-    });
-    setSearchInput("");
+    };
+    setFilters(cleared);
+    if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
+    fetchData(cleared);
   };
+
+  useEffect(() => {
+    return () => {
+      if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
+    };
+  }, []);
+
+
 
   useEffect(() => {
     const fetchAccounts = async () => {
@@ -258,15 +256,17 @@ export default function CurrencyCrossTradeLogsPage() {
               <input
                 type="text"
                 placeholder="Search by Buyer ID or Buyer Name..."
-                value={searchInput}
+                value={filters.search}
                 onChange={(e) => handleFilterChange("search", e.target.value)}
                 className="glass w-full bg-stone-950 border border-stone-800 rounded-lg pl-10 pr-4 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500/50 transition-colors"
               />
-              {searchInput && (
+              {filters.search && (
                 <button
                   onClick={() => {
-                    setSearchInput("");
-                    handleFilterChange("search", "");
+                    const newFilters = { ...filters, search: "", page: 1 };
+                    setFilters(newFilters);
+                    if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
+                    fetchData(newFilters);
                   }}
                   className="absolute right-3 top-1/2 transform -translate-y-1/2 text-stone-500 hover:text-stone-300"
                 >
@@ -916,7 +916,7 @@ export default function CurrencyCrossTradeLogsPage() {
           <CurrencyCrossTradeModal
             isOpen={showNewTradeModal}
             onClose={() => setShowNewTradeModal(false)}
-            onSuccess={fetchData}
+            onSuccess={() => fetchData(filters)}
             currentAccountId={selectedAccountId}
             currentAccountName={
               allAccounts.find((a) => a.id === selectedAccountId)?.name || ""

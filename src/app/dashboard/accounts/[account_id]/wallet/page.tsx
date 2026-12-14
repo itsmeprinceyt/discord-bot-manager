@@ -59,7 +59,6 @@ export default function AccountWalletPage() {
           "Error fetching balance data",
         );
         toast.error(message);
-        console.error("Error fetching balance data:", err);
       } finally {
         if (showLoading) setLoading(false);
         setRefreshing(false);
