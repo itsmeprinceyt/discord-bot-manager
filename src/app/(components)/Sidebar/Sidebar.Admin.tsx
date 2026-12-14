@@ -92,9 +92,9 @@ export default function AdminSidebar() {
         className={`
         ${
           isRailCollapsed ? "w-16" : "w-64"
-        } h-screen max-h-screen overflow-x-hidden overflow-y-auto overscroll-contain border-r p-2 ${GLASS_SIDEBAR}
+        } h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain border-r p-2 ${GLASS_SIDEBAR}
         sidebar-scrollbar transition-all duration-300
-        fixed left-0 top-0 lg:sticky lg:top-0 z-40
+        fixed left-0 top-16 lg:sticky lg:top-0 lg:h-screen lg:max-h-screen z-40
         ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
       `}
       >
