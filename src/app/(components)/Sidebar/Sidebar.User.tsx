@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { createPortal } from "react-dom";
+import { useState } from "react";
 import {
   LayoutDashboard,
   Settings,
@@ -69,6 +71,11 @@ const userNavItems = [
 
 export default function UserSidebar() {
   const pathname = usePathname();
+  const [tooltip, setTooltip] = useState<{
+    label: string;
+    top: number;
+    left: number;
+  } | null>(null);
   const {
     isCollapsed,
     setIsCollapsed,
@@ -78,18 +85,25 @@ export default function UserSidebar() {
     isInitialized,
   } = useSidebarStateCustom();
 
-  // Prevent flash of incorrect state
-  if (!isInitialized) {
-    return null; // Or return a loading skeleton
-  }
-
-  // The mobile drawer is always expanded (icons + labels); the persisted
-  // collapse preference only applies to the desktop rail.
+  if (!isInitialized) return null;
   const isRailCollapsed = isCollapsed && !isMobile;
+  const showTooltip = (
+    event:
+      | React.MouseEvent<HTMLAnchorElement>
+      | React.FocusEvent<HTMLAnchorElement>,
+    label: string,
+  ) => {
+    if (!isRailCollapsed) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTooltip({
+      label,
+      top: rect.top + rect.height / 2,
+      left: rect.right + 10,
+    });
+  };
 
   return (
     <>
-      {/* Mobile Toggle Button */}
       <button
         onClick={() => setIsMobileOpen(!isMobileOpen)}
         className={`lg:hidden fixed bottom-4 left-4 z-50 p-2 border border-stone-800 rounded text-white cursor-pointer ${GLASS_SIDEBAR}`}
@@ -101,35 +115,18 @@ export default function UserSidebar() {
           <Menu className="h-5 w-5" />
         )}
       </button>
-
-      {/* Mobile backdrop: the blur fades in and out with the drawer */}
       <div
         onClick={() => setIsMobileOpen(false)}
         aria-hidden="true"
-        className={`lg:hidden fixed top-16 left-64 right-0 bottom-0 z-30 mobile-sidebar-backdrop transition-opacity duration-300 ease-out ${
-          isMobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        className={`lg:hidden fixed top-16 left-64 right-0 bottom-0 z-30 mobile-sidebar-backdrop transition-opacity duration-300 ease-out ${isMobileOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
-
-      {/* Sidebar */}
       <div
-        className={`
-        ${
-          isRailCollapsed ? "w-16" : "w-64"
-        } h-screen max-h-screen overflow-x-hidden overflow-y-auto overscroll-contain border-r p-2 ${GLASS_SIDEBAR}
-        sidebar-scrollbar transition-all duration-300
-        fixed left-0 top-0 lg:sticky lg:top-0 z-40
-        ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
-      `}
+        className={`${isRailCollapsed ? "w-20" : "w-64"} h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain border-r p-2 ${GLASS_SIDEBAR} sidebar-scrollbar transition-all duration-300 fixed left-0 top-16 lg:sticky lg:top-0 lg:h-screen lg:max-h-screen z-40 ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
-        {/* Navigation */}
         <nav className="space-y-2">
-          {/* Expand / Unexpand toggle */}
           <button
             onClick={setIsCollapsed}
-            className={`hidden lg:flex items-center ${
-              isRailCollapsed ? "justify-center px-2" : "space-x-3 px-4"
-            } py-3 rounded-md transition-colors group text-stone-400 hover:text-white hover:bg-stone-800/30 w-full cursor-pointer`}
+            className={`hidden lg:flex ${isRailCollapsed ? "aspect-square w-full justify-center p-0" : "w-full space-x-3 px-4"} items-center py-3 rounded-md transition-colors text-stone-400 hover:text-white hover:bg-stone-800/30 cursor-pointer`}
             aria-label={isRailCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isRailCollapsed ? (
@@ -137,51 +134,50 @@ export default function UserSidebar() {
             ) : (
               <ChevronLeft className="h-5 w-5" />
             )}
-
             {!isRailCollapsed && (
-              <span className="text-sm font-medium">
-                {isRailCollapsed ? "Expand" : "Unexpand"}
-              </span>
+              <span className="text-sm font-medium">Unexpand</span>
             )}
           </button>
-
           {userNavItems.map((item) => {
             const isActive =
               item.href === "/dashboard"
                 ? pathname === "/dashboard/"
                 : pathname === item.href ||
                   pathname.startsWith(item.href + "/");
-
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center ${
-                  isRailCollapsed ? "justify-center px-2" : "space-x-3 px-4"
-                } py-3 rounded-md transition-colors group ${
-                  isActive
-                    ? "bg-blue-600/20 text-blue-400 border border-blue-800/50"
-                    : "text-stone-400 hover:text-white hover:bg-stone-800/30"
-                }`}
+                className={`flex w-full items-center ${isRailCollapsed ? "aspect-square justify-center p-0" : "space-x-3 px-4"} py-3 rounded-md transition-colors group ${isActive ? "bg-blue-600/20 text-blue-400 border border-blue-800/50" : "text-stone-400 hover:text-white hover:bg-stone-800/30"}`}
                 onClick={() => setIsMobileOpen(false)}
+                onMouseEnter={(event) => showTooltip(event, item.title)}
+                onMouseLeave={() => setTooltip(null)}
+                onFocus={(event) => showTooltip(event, item.title)}
+                onBlur={() => setTooltip(null)}
               >
                 {item.icon}
-
-                {/* Tooltip for collapsed state */}
-                {isRailCollapsed && (
-                  <div className="glass absolute left-full ml-2 px-2 py-1 bg-black border border-stone-800 rounded text-xs text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                    {item.title}
-                  </div>
-                )}
-
                 {!isRailCollapsed && (
-                  <span className="text-sm font-medium">{item.title}</span>
+                  <span className="min-w-0 flex-1 text-sm font-medium">
+                    {item.title}
+                  </span>
                 )}
               </Link>
             );
           })}
         </nav>
       </div>
+      {tooltip &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="glass-menu fixed z-100 -translate-y-1/2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm text-white shadow-xl pointer-events-none"
+            style={{ top: tooltip.top, left: tooltip.left }}
+          >
+            <span className="sidebar-tooltip-notch" aria-hidden="true" />
+            {tooltip.label}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

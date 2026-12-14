@@ -135,18 +135,56 @@ html.light {
 }
 
 .glass-menu {
-    background-color: rgb(0 0 0 / 0.9);
+    background-color: rgb(0 0 0 / 0.75);
     background-image: none;
     border-color: rgb(255 255 255 / 0.1);
     box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7);
-    -webkit-backdrop-filter: blur(48px) saturate(140%);
-    backdrop-filter: blur(48px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
 }
 
 html.light .glass-menu {
     background-color: rgb(255 255 255 / 0.7);
     border-color: rgb(28 25 23 / 0.1);
     box-shadow: 0 24px 48px -16px rgb(28 25 23 / 0.18);
+}
+
+.sidebar-tooltip-notch {
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateY(-50%) rotate(45deg);
+    background: rgb(0 0 0 / 0.75);
+    border-left: 1px solid rgb(255 255 255 / 0.1);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+html.light .sidebar-tooltip-notch {
+    background: rgb(255 255 255 / 0.7);
+    border-color: rgb(28 25 23 / 0.1);
+}
+
+.sidebar-tooltip-notch {
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateY(-50%) rotate(45deg);
+    background: rgb(0 0 0 / 0.75);
+    border-left: 1px solid rgb(255 255 255 / 0.1);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+html.light .sidebar-tooltip-notch {
+    background: rgb(255 255 255 / 0.7);
+    border-color: rgb(28 25 23 / 0.1);
 }
 
 /* Page backdrop. Was an inline style in PageWrapper. */
@@ -487,7 +525,7 @@ html.light .mobile-sidebar-backdrop {
 /* Sidebar and page content scroll independently with clear scrollbar tracks. */
 .page-content-scrollbar,
 .sidebar-scrollbar {
-    scrollbar-gutter: stable;
+    scrollbar-gutter: auto;
 }
 
 .page-content-scrollbar {
@@ -502,29 +540,14 @@ html.light .mobile-sidebar-backdrop {
 }
 
 .sidebar-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: #313131 transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .sidebar-scrollbar::-webkit-scrollbar {
-    width: 4px;
-}
-
-.sidebar-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.sidebar-scrollbar::-webkit-scrollbar-thumb {
-    background: #313131;
-    border-radius: 10px;
-}
-
-html.light .sidebar-scrollbar {
-    scrollbar-color: #d6d3d1 transparent;
-}
-
-html.light .sidebar-scrollbar::-webkit-scrollbar-thumb {
-    background: #d6d3d1;
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 /* Scrollbars */
