@@ -502,14 +502,14 @@ export default function UserCrossTradeLogs() {
                       <button
                         onClick={() => handlePageChange(1)}
                         disabled={filters.page <= 1}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronsLeft className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handlePageChange(filters.page - 1)}
                         disabled={filters.page <= 1}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -548,14 +548,14 @@ export default function UserCrossTradeLogs() {
                       <button
                         onClick={() => handlePageChange(filters.page + 1)}
                         disabled={filters.page >= data.total_pages}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handlePageChange(data.total_pages)}
                         disabled={filters.page >= data.total_pages}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronsRight className="h-4 w-4" />
                       </button>
@@ -1078,14 +1078,14 @@ export default function UserCrossTradeLogs() {
                       <button
                         onClick={() => handlePageChange(1)}
                         disabled={filters.page <= 1}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronsLeft className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handlePageChange(filters.page - 1)}
                         disabled={filters.page <= 1}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -1124,14 +1124,14 @@ export default function UserCrossTradeLogs() {
                       <button
                         onClick={() => handlePageChange(filters.page + 1)}
                         disabled={filters.page >= data.total_pages}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handlePageChange(data.total_pages)}
                         disabled={filters.page >= data.total_pages}
-                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
+                        className={`p-2 rounded-lg ${STONE_Button} text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer`}
                       >
                         <ChevronsRight className="h-4 w-4" />
                       </button>

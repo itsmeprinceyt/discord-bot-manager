@@ -7,7 +7,7 @@ import { getRedis } from "../../../../lib/Redis/redis";
 import getAnalyticsLogsRedisKey from "../../../../utils/Redis/getAnalyticsLogsRedisKey";
 import { ANALYTICS_LOGS_TTL } from "../../../../utils/Redis/redisTTL";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -20,7 +20,13 @@ export async function GET() {
 
     await initServer();
     const redis = getRedis();
-    const cacheKey = `${getAnalyticsLogsRedisKey()}:${session.user.id}`;
+    const timezoneOffsetMinutes = Number(
+      new URL(request.url).searchParams.get("timezoneOffset") ?? "0",
+    );
+    const timezoneCacheKey = Number.isFinite(timezoneOffsetMinutes)
+      ? timezoneOffsetMinutes
+      : 0;
+    const cacheKey = `${getAnalyticsLogsRedisKey()}:${session.user.id}:${timezoneCacheKey}`;
 
     const cached = await redis.get<typeof responseData>(cacheKey);
     if (cached) {
@@ -125,12 +131,18 @@ export async function GET() {
     let inrTradesCount = 0;
 
     processedTrades.forEach((trade: any) => {
-      const date = new Date(trade.crosstrade_date);
-      const monthYear = `${date.getFullYear()}-${String(
-        date.getMonth() + 1,
+      const utcDate = new Date(trade.crosstrade_date);
+      const date = new Date(
+        utcDate.getTime() - timezoneOffsetMinutes * 60_000,
+      );
+      const monthYear = `${date.getUTCFullYear()}-${String(
+        date.getUTCMonth() + 1,
       ).padStart(2, "0")}`;
-      const monthName = date.toLocaleString("default", { month: "long" });
-      const year_num = date.getFullYear();
+      const monthName = date.toLocaleString("default", {
+        month: "long",
+        timeZone: "UTC",
+      });
+      const year_num = date.getUTCFullYear();
       const yearKey = String(year_num);
 
       if (!monthlyData[monthYear]) {

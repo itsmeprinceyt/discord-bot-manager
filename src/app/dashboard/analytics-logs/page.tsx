@@ -280,7 +280,7 @@ export default function AnalyticsLogs() {
       setLoading(true);
       setError(null);
       const response = await axios.get<AnalyticsResponse>(
-        "/api/dashboard/analytics-logs",
+        `/api/dashboard/analytics-logs?timezoneOffset=${new Date().getTimezoneOffset()}`,
       );
       if (response.data.success) {
         setAnalytics(response.data.data);
