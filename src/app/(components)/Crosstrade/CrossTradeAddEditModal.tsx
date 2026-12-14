@@ -1406,7 +1406,7 @@ export default function CrossTradeAddEditModal({
               </label>
 
               {conversionSuggestion > 0 && !conversionSuggestionDismissed && (
-                <div className="mb-3 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
+                <div className={`mb-3 flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 w-fit ${STONE_Button}`}>
                   <button
                     type="button"
                     onClick={handleConversionSuggestionClick}
@@ -1543,7 +1543,7 @@ export default function CrossTradeAddEditModal({
             )}
 
             {showBuyerIdSuggestion && (
-              <div className="glass mt-2 flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5 w-fit">
+              <div className={`glass mt-2 flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 w-fit ${STONE_Button}`}>
                 <button
                   type="button"
                   onClick={() =>
@@ -1586,7 +1586,7 @@ export default function CrossTradeAddEditModal({
                 {filteredBuyerNameSuggestions.map((s) => (
                   <div
                     key={s.traded_with}
-                    className="glass flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg pl-3 pr-1.5 py-1.5"
+                    className={`glass flex items-center gap-1 rounded-lg pl-3 pr-1.5 py-1.5 ${STONE_Button}`}
                   >
                     <button
                       type="button"
