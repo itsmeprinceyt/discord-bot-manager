@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSidebarStateCustom } from "../../../hooks/useSideBarStateCustom";
-import { GLASS_SIDEBAR } from "../UI/Glass.util";
+import { GLASS_ACTIVE, GLASS_SIDEBAR } from "../UI/Glass.util";
 
 const userNavItems = [
   {
@@ -148,7 +148,7 @@ export default function UserSidebar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex w-full items-center ${isRailCollapsed ? "aspect-square justify-center p-0" : "space-x-3 px-4"} py-3 rounded-md transition-colors group ${isActive ? "bg-blue-600/20 text-blue-400 border border-blue-800/50" : "text-stone-400 hover:text-white hover:bg-stone-800/30"}`}
+                className={`flex w-full items-center ${isRailCollapsed ? "aspect-square justify-center p-0" : "space-x-3 px-4"} py-3 rounded-md transition-colors group ${isActive ? `border text-blue-400 ${GLASS_ACTIVE}` : "text-stone-400 hover:text-white hover:bg-stone-800/30"}`}
                 onClick={() => setIsMobileOpen(false)}
                 onMouseEnter={(event) => showTooltip(event, item.title)}
                 onMouseLeave={() => setTooltip(null)}

@@ -10,3 +10,4 @@ export const GLASS_CARD: string = "glass-card";
 export const GLASS_NAV: string = "glass-nav";
 export const GLASS_SIDEBAR: string = "glass-sidebar";
 export const GLASS_PILL: string = "glass-pill";
+export const GLASS_ACTIVE: string = "glass-active";
