@@ -14,6 +14,7 @@ import {
   KeyRound,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { m, useReducedMotion } from "motion/react";
 import { useSidebarStateCustom } from "../../../hooks/useSideBarStateCustom";
 import { GLASS_ACTIVE, GLASS_SIDEBAR } from "../UI/Glass.util";
 
@@ -47,6 +48,7 @@ const adminNavItems = [
 
 export default function AdminSidebar() {
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
   const [tooltip, setTooltip] = useState<{
     label: string;
     top: number;
@@ -124,16 +126,35 @@ export default function AdminSidebar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex w-full items-center ${isRailCollapsed ? "aspect-square justify-center p-0" : "space-x-3 px-4"} py-3 rounded-md transition-colors group ${isActive ? `border text-blue-400 ${GLASS_ACTIVE}` : "text-stone-400 hover:text-white hover:bg-stone-800/30"}`}
+                className={`relative flex w-full items-center ${isRailCollapsed ? "aspect-square justify-center p-0" : "gap-3 px-4"} py-3 rounded-md transition-colors group ${isActive ? "text-blue-400" : "text-stone-400 hover:text-white hover:bg-stone-800/30"}`}
                 onClick={() => setIsMobileOpen(false)}
                 onMouseEnter={(event) => showTooltip(event, item.title)}
                 onMouseLeave={() => setTooltip(null)}
                 onFocus={(event) => showTooltip(event, item.title)}
                 onBlur={() => setTooltip(null)}
               >
-                {item.icon}
+                {isActive && (
+                  <m.span
+                    layoutId="sidebar-active-tile"
+                    className={`pointer-events-none absolute inset-0 rounded-md border ${GLASS_ACTIVE}`}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 520,
+                            damping: 42,
+                            mass: 0.7,
+                          }
+                    }
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 flex shrink-0 items-center justify-center">
+                  {item.icon}
+                </span>
                 {!isRailCollapsed && (
-                  <span className="min-w-0 flex-1 text-sm font-medium">
+                  <span className="relative z-10 min-w-0 flex-1 text-sm font-medium">
                     {item.title}
                   </span>
                 )}

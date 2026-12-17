@@ -11,7 +11,7 @@ import Footer from "./(components)/Footer";
 import LoaderFullscreen from "./(components)/LoaderFullscreen";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { LazyMotion, domAnimation } from "motion/react";
+import { LazyMotion, domMax } from "motion/react";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://games-manager-pro.vercel.app/"),
@@ -92,7 +92,7 @@ export default function RootLayout({
         />
       </head>
       <body className="select-none">
-        <LazyMotion features={domAnimation}>
+        <LazyMotion features={domMax}>
           <SessionProviderNextAuth>
             <Suspense
               fallback={<LoaderFullscreen text={"Games Manager Pro"} />}
